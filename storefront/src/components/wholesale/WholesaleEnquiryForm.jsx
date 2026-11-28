@@ -8,6 +8,7 @@ import {
 } from '../../utils/wholesaleEnquiry'
 import { trackWhatsAppLead } from '../../utils/whatsapp'
 import { FORMSPREE_ERROR_MESSAGE } from '../../utils/contactForm'
+import posthog from '../../posthog'
 import './WholesaleEnquiryForm.css'
 
 const FIELD_ORDER = [
@@ -78,6 +79,10 @@ export default function WholesaleEnquiryForm({ initialProduct = '' }) {
     setStatus('submitting')
     try {
       await submitWholesaleEnquiry(form)
+      posthog.capture('wholesale_enquiry_submitted', {
+        buyer_type_selected: Boolean(form.buyerType),
+        product_prefilled: Boolean(initialProduct),
+      })
       setStatus('success')
     } catch (error) {
       setSubmitError(error?.message || FORMSPREE_ERROR_MESSAGE)
