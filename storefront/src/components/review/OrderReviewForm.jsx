@@ -74,15 +74,16 @@ export default function OrderReviewForm({ order }) {
       if (hasStoredPhone) payload.phone = order.phone
       else payload.phone = phone
       await api.post('/reviews', payload)
-      posthog.capture('order_review_submitted', {
-        rating,
-        display_consent: consent,
-      })
       try {
         window.localStorage.setItem(orderReviewPostedKey(orderId), '1')
       } catch {
         /* ignore */
       }
+      posthog.capture('order_review_submitted', {
+        rating,
+        display_consent: consent,
+        has_comment: Boolean(text.trim()),
+      })
       setPosted(true)
     } catch (err) {
       const code = Number(err?.status)

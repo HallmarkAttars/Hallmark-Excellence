@@ -80,7 +80,8 @@ export default function WholesaleEnquiryForm({ initialProduct = '' }) {
     try {
       await submitWholesaleEnquiry(form)
       posthog.capture('wholesale_enquiry_submitted', {
-        buyer_type: form.buyerType || 'unspecified',
+        buyer_type_selected: Boolean(form.buyerType),
+        product_prefilled: Boolean(initialProduct),
       })
       setStatus('success')
     } catch (error) {

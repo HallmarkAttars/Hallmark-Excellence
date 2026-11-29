@@ -516,12 +516,6 @@ export default function Contact() {
         clearCart()
         const successResult = { orderNumber: res.orderNumber, order: res.order }
         setResult(successResult)
-        posthog.capture('order_completed', {
-          currency: CURRENCY,
-          value: Number(payload.total) || 0,
-          item_count: Array.isArray(payload.items) ? payload.items.length : 0,
-          payment_method: payload.paymentMethod || null,
-        })
         // GA4 purchase — transaction_id = order number so revenue de-dupes
         // correctly in GA4's reports.
         trackEvent('purchase', {
@@ -529,6 +523,12 @@ export default function Contact() {
           currency: CURRENCY,
           value: Number(payload.total) || 0,
           items: Array.isArray(payload.items) ? payload.items.length : 0,
+          payment_method: payload.paymentMethod || null,
+        })
+        posthog.capture('order_placed', {
+          value: Number(payload.total) || 0,
+          currency: CURRENCY,
+          item_count: Array.isArray(payload.items) ? payload.items.length : 0,
           payment_method: payload.paymentMethod || null,
         })
         try {
@@ -541,10 +541,10 @@ export default function Contact() {
         // the customer's input intact so they can retry.
         await submitContactForm(form)
         setResult({ sent: true })
-        posthog.capture('contact_enquiry_submitted', { channel: 'contact_form' })
         // GA4 generate_lead — the contact form is an enquiry the team
         // chases offline, so it is tracked as a lead, not a conversion.
         trackEvent('generate_lead', { channel: 'contact_form' })
+        posthog.capture('contact_enquiry_submitted', { channel: 'contact_form' })
         setForm({ name: '', email: '', phone: '', house: '', building: '', landmark: '', pincode: '', city: '', addressLabel: 'Home', message: '' })
       }
     } catch (err) {

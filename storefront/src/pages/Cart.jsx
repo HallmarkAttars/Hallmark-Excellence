@@ -129,7 +129,18 @@ function CartLine({ item, inGroup }) {
             <span className="cart-item-bulk-tag is-bulk">✓ Bulk price</span>
           )}
         </div>
-        <button className="cart-item-remove" onClick={() => removeItem(key)}>
+        <button
+          className="cart-item-remove"
+          onClick={() => {
+            posthog.capture('cart_item_removed', {
+              product_id: item.product_id ?? item.productId ?? null,
+              variant_id: item.variant_id ?? item.variantId ?? null,
+              quantity,
+              value: subtotal,
+            })
+            removeItem(key)
+          }}
+        >
           <TrashIcon size={14} /> Remove
         </button>
       </div>
@@ -252,7 +263,7 @@ export default function Cart() {
     setCheckoutError('')
     posthog.capture('checkout_started', {
       item_count: itemCount,
-      cart_total: Number(total) || 0,
+      value: Number(total) || 0,
       currency: 'INR',
     })
     // The resolved snapshot travels to the checkout page — the server still

@@ -11,6 +11,7 @@ import { getProductById } from '../../services/mockApi'
 import { useCart } from '../../context/CartContext'
 import { useToast } from '../../context/ToastContext'
 import { trackEvent, CURRENCY } from '../../utils/analytics'
+import posthog from '../../posthog'
 import './QuickView.css'
 
 // Lightweight Quick View modal - opens over the product card using the SAME
@@ -159,6 +160,14 @@ export default function QuickView({ product, onClose, onNavigate }) {
         item_id: effectiveProduct.id,
         item_name: effectiveProduct.name,
         ...(activeVariant?.id ? { variant: String(variantLabel(activeVariant) || activeVariant.id) } : {}),
+      })
+      posthog.capture('add_to_cart', {
+        product_id: effectiveProduct.id,
+        variant_id: activeVariant?.id ?? null,
+        quantity: 1,
+        value: Number(totalPrice) || 0,
+        currency: CURRENCY,
+        source: 'quick_view',
       })
       notifyAddSuccess(effectiveProduct)
       onClose()

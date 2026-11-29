@@ -6,8 +6,6 @@
 // `savedAt` is the timestamp of the snapshot being shown (ms since epoch), or
 // 0 when nothing was cached and the page is showing a plain error state.
 
-import { storefrontLogger } from '../posthogLogger'
-
 let snapshot = Object.freeze({ offline: false, savedAt: 0 })
 const listeners = new Set()
 
@@ -27,18 +25,9 @@ function publish(next) {
 }
 
 export function reportCatalogOnline() {
-  const wasOffline = snapshot.offline
   publish({ offline: false, savedAt: 0 })
-  if (wasOffline) {
-    storefrontLogger.info('catalog_api_recovered')
-  }
 }
 
 export function reportCatalogOffline(savedAt = 0) {
-  const snapshotAvailable = Boolean(savedAt)
-  const wasOffline = snapshot.offline
   publish({ offline: true, savedAt: Number(savedAt) || 0 })
-  if (!wasOffline) {
-    storefrontLogger.warn('catalog_api_unavailable', { snapshot_available: snapshotAvailable })
-  }
 }

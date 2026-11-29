@@ -1,49 +1,36 @@
 import posthog from 'posthog-js'
 
-const posthogKey = import.meta.env.VITE_POSTHOG_PROJECT_TOKEN
-const posthogHost = import.meta.env.VITE_POSTHOG_HOST || 'https://eu.i.posthog.com'
+const apiKey = import.meta.env.VITE_POSTHOG_KEY
+const apiHost = import.meta.env.VITE_POSTHOG_HOST
 
-export const posthogLogsEnabled = Boolean(posthogKey)
-export { posthog }
-
-function reportMissingConfiguration(variableName) {
+if (!apiKey || !apiHost) {
   if (import.meta.env.DEV) {
-    console.error(
-      new Error(
-        `${variableName} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once ${variableName} is configured`,
-      ),
-    )
+    if (!apiKey) {
+      console.error('VITE_POSTHOG_KEY variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once VITE_POSTHOG_KEY is configured')
+    }
+    if (!apiHost) {
+      console.error('VITE_POSTHOG_HOST variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once VITE_POSTHOG_HOST is configured')
+    }
   }
-}
-
-if (!posthogKey) {
-  reportMissingConfiguration('VITE_POSTHOG_PROJECT_TOKEN')
 } else {
-  posthog.init(posthogKey, {
-    api_host: posthogHost,
+  posthog.init(apiKey, {
+    api_host: apiHost,
     defaults: '2026-08-30',
-    autocapture: false,
-    capture_pageview: false,
-    disable_session_recording: true,
-    person_profiles: 'never',
-    respect_dnt: true,
     logs: {
       serviceName: 'perfume-storefront',
       environment: import.meta.env.MODE,
     },
+    capture_exceptions: {
+      capture_unhandled_errors: true,
+      capture_unhandled_rejections: true,
+      capture_console_errors: false,
+    },
+  })
+
+  posthog.logger.info('storefront client initialized', {
+    runtime: 'browser',
+    environment: import.meta.env.MODE,
   })
 }
 
-const posthogClient = {
-  capture(...args) {
-    if (!posthogLogsEnabled) return
-    try {
-      posthog.capture(...args)
-    } catch {
-      // Analytics must never break an application flow.
-    }
-  },
-  logger: posthog.logger,
-}
-
-export default posthogClient
+export default posthog

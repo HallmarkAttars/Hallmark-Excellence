@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BUSINESS } from '../../data/content'
+import posthog from '../../posthog'
 import './ReviewPrompt.css'
 
 // Inline, dismissible "review us on Google" prompt.
@@ -85,6 +86,7 @@ export default function ReviewPrompt({ placement = 'order-success', orderId }) {
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'google_review_click', { placement, source })
     }
+    posthog.capture('google_review_started', { placement, source })
   }
 
   const fallbackUrl =
