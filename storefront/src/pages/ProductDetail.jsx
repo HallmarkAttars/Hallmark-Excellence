@@ -18,6 +18,7 @@ import {
 import { getStockStatus, isProductInStock } from '../utils/stock'
 import { getDefaultVariant } from '../utils/productPricing'
 import { trackEvent, CURRENCY } from '../utils/analytics'
+import posthog from '../posthog'
 import ProductGrid from '../components/product/ProductGrid'
 import SkeletonProductDetail from '../components/skeleton/SkeletonProductDetail'
 import SkeletonProductGrid from '../components/skeleton/SkeletonProductGrid'
@@ -504,6 +505,10 @@ export default function ProductDetail({ onAddToCart }) {
 
   // Frontend-only wishlist toggle — no backend, no cart changes.
   const toggleWishlist = () => {
+    posthog.capture('wishlist_updated', {
+      product_id: product.id,
+      action: inWishlist ? 'removed' : 'added',
+    })
     setWishlistIds((prev) => {
       const pid = String(product.id)
       const next = prev.includes(pid)
@@ -612,6 +617,15 @@ export default function ProductDetail({ onAddToCart }) {
         variantInfo,
         exactPiecesMode ? totalPieces : null
       )
+      posthog.capture('add_to_cart', {
+        product_id: product.id,
+        variant_id: activeVariant?.id ?? null,
+        quantity: lineQuantity,
+        total_pieces: totalPieces,
+        value: Number(lineTotal) || 0,
+        currency: CURRENCY,
+        source: 'product_detail',
+      })
       setSelectionInCart(true)
       addingRef.current = false
       setAdding(false)

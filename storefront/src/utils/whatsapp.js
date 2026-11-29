@@ -1,5 +1,6 @@
 import { SHOP, WHOLESALE_CONTACT } from '../data/content'
 import { trackEvent } from './analytics'
+import posthog from '../posthog'
 
 // Two WhatsApp destinations, kept separate so retail shoppers reach the shop
 // and trade buyers reach the Hikma Exports wholesale desk.
@@ -33,4 +34,5 @@ export const WHOLESALE_WHATSAPP_URL = buildWholesaleWhatsAppUrl()
 // (header, footer, product pages, and the wholesale desk).
 export function trackWhatsAppLead(source) {
   trackEvent('generate_lead', { channel: 'whatsapp', source })
+  posthog.capture('whatsapp_lead_started', { source })
 }

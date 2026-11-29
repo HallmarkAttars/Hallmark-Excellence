@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../../services/api'
+import posthog from '../../posthog'
 import './OrderReviewForm.css'
 
 // "Rate your experience" — on-site order review form (Phase B).
@@ -78,6 +79,11 @@ export default function OrderReviewForm({ order }) {
       } catch {
         /* ignore */
       }
+      posthog.capture('order_review_submitted', {
+        rating,
+        display_consent: consent,
+        has_comment: Boolean(text.trim()),
+      })
       setPosted(true)
     } catch (err) {
       const code = Number(err?.status)

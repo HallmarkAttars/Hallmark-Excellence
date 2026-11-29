@@ -8,6 +8,7 @@ import { brandSavings } from '../utils/brandBulk'
 import { sortBrandsByDisplayOrder } from '../utils/brandOrder'
 import { LockIcon, TrashIcon } from '../components/icons'
 import SEO from '../components/seo/SEO'
+import posthog from '../posthog'
 import './Cart.css'
 
 // One cart line — compact card: image | info (name, size, per-piece price) |
@@ -128,7 +129,18 @@ function CartLine({ item, inGroup }) {
             <span className="cart-item-bulk-tag is-bulk">✓ Bulk price</span>
           )}
         </div>
-        <button className="cart-item-remove" onClick={() => removeItem(key)}>
+        <button
+          className="cart-item-remove"
+          onClick={() => {
+            posthog.capture('cart_item_removed', {
+              product_id: item.product_id ?? item.productId ?? null,
+              variant_id: item.variant_id ?? item.variantId ?? null,
+              quantity,
+              value: subtotal,
+            })
+            removeItem(key)
+          }}
+        >
           <TrashIcon size={14} /> Remove
         </button>
       </div>
@@ -249,6 +261,11 @@ export default function Cart() {
       return
     }
     setCheckoutError('')
+    posthog.capture('checkout_started', {
+      item_count: itemCount,
+      value: Number(total) || 0,
+      currency: 'INR',
+    })
     // The resolved snapshot travels to the checkout page — the server still
     // recomputes everything authoritatively from the database.
     navigate('/checkout', { state: { checkoutItems: pricedItems, total } })

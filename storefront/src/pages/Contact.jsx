@@ -10,6 +10,7 @@ import { submitContactForm } from '../utils/contactForm'
 import { paymentMethodLabel } from '../utils/invoice'
 import { getEmailError } from '../utils/email'
 import { trackEvent, CURRENCY } from '../utils/analytics'
+import posthog from '../posthog'
 import {
   UserIcon,
   HomeIcon,
@@ -524,6 +525,12 @@ export default function Contact() {
           items: Array.isArray(payload.items) ? payload.items.length : 0,
           payment_method: payload.paymentMethod || null,
         })
+        posthog.capture('order_placed', {
+          value: Number(payload.total) || 0,
+          currency: CURRENCY,
+          item_count: Array.isArray(payload.items) ? payload.items.length : 0,
+          payment_method: payload.paymentMethod || null,
+        })
         try {
           sessionStorage.setItem(LAST_ORDER_KEY, JSON.stringify(successResult))
         } catch {}
@@ -537,6 +544,7 @@ export default function Contact() {
         // GA4 generate_lead — the contact form is an enquiry the team
         // chases offline, so it is tracked as a lead, not a conversion.
         trackEvent('generate_lead', { channel: 'contact_form' })
+        posthog.capture('contact_enquiry_submitted', { channel: 'contact_form' })
         setForm({ name: '', email: '', phone: '', house: '', building: '', landmark: '', pincode: '', city: '', addressLabel: 'Home', message: '' })
       }
     } catch (err) {
