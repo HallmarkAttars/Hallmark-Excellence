@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Every agent in this project is required to read the shared rules.
+  "instructions": ["seo/rules.md"],
+  "permissions": [
+    // No website code or live content may be changed from the SEO workflow.
+    { "action": "edit", "resource": "storefront/**", "effect": "deny" },
+    { "action": "edit", "resource": "admin/**", "effect": "deny" },
+    { "action": "edit", "resource": "netlify.toml", "effect": "deny" },
+    { "action": "edit", "resource": "vercel.json", "effect": "deny" },
+    { "action": "edit", "resource": "wrangler.jsonc", "effect": "deny" },
+    { "action": "edit", "resource": ".env*", "effect": "deny" },
+    { "action": "edit", "resource": "storefront/.env*", "effect": "deny" },
+    { "action": "edit", "resource": "tools/gsc/key.json", "effect": "deny" },
+    { "action": "edit", "resource": "tools/ga4/key.json", "effect": "deny" },
+    // Publishing / committing / pushing always requires the owner's approval.
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git commit *", "effect": "deny" },
+    { "action": "shell", "resource": "npm publish *", "effect": "deny" },
+    { "action": "shell", "resource": "netlify deploy *", "effect": "deny" },
+    { "action": "shell", "resource": "vercel deploy *", "effect": "deny" },
+    { "action": "shell", "resource": "wrangler deploy *", "effect": "deny" }
+  ]
+}

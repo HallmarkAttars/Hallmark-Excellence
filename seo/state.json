@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "site": "https://www.areesperfumes.in/",
+  "dry_run": true,
+  "opencode": "v2",
+  "paid_service": {
+    "enabled": false,
+    "monthly_limit_inr": 0,
+    "spent_inr": 0
+  },
+  "schedule": {
+    "enabled": false
+  },
+  "confirmed_settings": {
+    "languages": ["en"],
+    "export_markets": ["UAE", "Singapore", "Malaysia", "Sri Lanka", "Saudi Arabia", "Maldives"],
+    "third_party_brand_targeting": false,
+    "publisher": "person with edit rights",
+    "catalogue": {
+      "path": "seo/inputs/catalogue.csv",
+      "source": "C:/Users/acer/Downloads/Arees-Fragrance-Book.html",
+      "rows": 401,
+      "stock": "MISSING"
+    }
+  },
+  "pipeline": {
+    "audit": "not_started",
+    "research": "not_started",
+    "plan": "not_started",
+    "write": "not_started",
+    "review": "not_started",
+    "publish": "not_started",
+    "links": "not_started",
+    "track": "not_started"
+  },
+  "approvals": [],
+  "processed": {
+    "pages": [],
+    "emails": [],
+    "paid_requests": []
+  },
+  "failures": 0,
+  "last_updated": "2026-11-30"
+}

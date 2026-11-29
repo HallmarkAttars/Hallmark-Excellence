@@ -1,0 +1,48 @@
+# Example configuration — names only, no secrets, no invented facts.
+# Copy to seo/config.yaml and fill in only verified values.
+
+site:
+  url: https://www.areesperfumes.in
+  canonical_host: www.areesperfumes.in
+  sitemap: https://www.areesperfumes.in/sitemap.xml
+
+markets:
+  primary: ["India", "South India"]
+  export: ["UAE", "Singapore", "Malaysia", "Sri Lanka", "Saudi Arabia", "Maldives"]
+  languages: ["en"]          # owner: English only — no Tamil/Hindi pages in this workflow
+
+priority: wholesale_export
+
+third_party_brands:
+  target: false              # owner: NO — designer names are scent direction only
+  note: "Flag existing designer-named URLs for review; never expand them."
+
+sources:
+  catalogue: seo/inputs/catalogue.csv        # owner-supplied fragrance book, confirmed
+  catalogue_source: C:/Users/acer/Downloads/Arees-Fragrance-Book.html
+  catalogue_rows: 401
+  catalogue_stock: MISSING   # never state stock
+  gsc_queries_pages: seo/inputs/gsc-queries-pages-90d.csv
+  ga4_landing_pages: seo/inputs/ga4-landing-pages-90d.csv
+
+tools:
+  gsc_report: tools/gsc/report.js
+  gsc_status: tools/gsc/status.js
+  ga4_report: tools/ga4/report.js
+  ga4_status: tools/ga4/status.js
+
+credentials:
+  # Paths are read by the existing tools; keys are never printed or committed.
+  gsc_key_path_env: GSC_KEY_PATH
+  ga4_key_path_env: GA4_KEY_PATH
+
+spending:
+  paid_seo_service: disabled
+  monthly_limit_inr: 0
+  guard_script: seo/scripts/spend-guard.js
+
+schedule:
+  enabled: false
+  local_time: "Monday 06:00 Asia/Kolkata"
+  cron_utc: "30 0 * * 1"     # 06:00 IST = 00:30 UTC Monday
+  note: "Keep disabled until owner approves. Scheduled run writes local reports only."

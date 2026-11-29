@@ -1,0 +1,10 @@
+# Private exports, logs, secrets, unsent emails — never commit.
+# README files are documentation and are safe to commit.
+inputs/*
+!inputs/README.md
+logs/*
+!logs/README.md
+.env
+.env.*
+reports/*.private.*
+drafts/emails/
