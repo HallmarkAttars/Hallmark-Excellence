@@ -128,6 +128,7 @@ export function createNodeResponse() {
 export async function adapt(handler, request, env, extraQuery = {}) {
   installEnv(env)
   const req = await toNodeRequest(request, extraQuery)
+  req.env = env
   const res = createNodeResponse()
 
   try {

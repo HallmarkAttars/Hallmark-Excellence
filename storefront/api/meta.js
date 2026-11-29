@@ -964,7 +964,25 @@ function shellCandidates(req) {
   return [...new Set(candidates)]
 }
 
+async function fetchAssetShell(req) {
+  const assets = req?.env?.ASSETS
+  if (!assets || typeof assets.fetch !== 'function') return null
+  try {
+    const res = await assets.fetch(
+      new Request('https://assets.local/index.html', { headers: { accept: 'text/html' } })
+    )
+    if (!res.ok) return null
+    const html = await res.text()
+    return html.includes('id="root"') ? html : null
+  } catch {
+    return null
+  }
+}
+
 async function fetchShell(req) {
+  const assetShell = await fetchAssetShell(req)
+  if (assetShell) return assetShell
+
   const candidates = shellCandidates(req)
 
   let lastError = null
