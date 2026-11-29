@@ -5,6 +5,7 @@
 
 import { useState } from 'react'
 import { INVOICE_LOGO } from './invoiceAssets'
+import posthog from '../../posthog'
 import './InvoiceActions.css'
 
 const GENERIC_ERROR = 'Unable to generate the invoice. Please try again.'
@@ -21,6 +22,7 @@ export function InvoiceDownloadButton({ order, className = '' }) {
       // Lazy-load jsPDF only when actually needed — keeps the main bundle lean.
       const { downloadInvoicePdf } = await import('./invoicePdf')
       await downloadInvoicePdf(order, { logoUrl: INVOICE_LOGO })
+      posthog.capture('invoice_downloaded')
     } catch (err) {
       // Real error logged for diagnosis; customers see only the safe message.
       console.error('[invoice] download failed:', err)

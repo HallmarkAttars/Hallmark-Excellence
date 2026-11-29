@@ -25,13 +25,13 @@ const MAP_DIRECTIONS_URL =
   'https://www.google.com/maps/dir/?api=1&destination=Arees%20Attars%20%26%20Perfumes%2C%2083%20Moore%20Street%2C%20Mannady%2C%20Chennai'
 const GOOGLE_PLACE_ID = 'ChIJa5hHrcdvUjoRdEjj7LYXrvs'
 
-// The shop and the wholesale desk are separate public contacts. Keep their
-// names, phone numbers and hours distinct so schema and page copy never mix
-// the retail shop with the Hikma Exports trading desk.
+// The shop and the wholesale desk share one public phone number. Keep their
+// names and hours distinct so schema and page copy never mix the retail shop
+// with the Hikma Exports trading desk.
 export const SHOP = {
   name: 'Arees Attars & Perfumes',
-  phoneDisplay: '+91 98400 78909',
-  phoneTel: '+919840078909',
+  phoneDisplay: '+91 98407 50467',
+  phoneTel: '+919840750467',
   hours: [
     'Monday - Saturday: 10:00 AM - 9:30 PM',
     'Sunday: Closed',
@@ -213,7 +213,7 @@ export const HOME_FAQS = [
     group: 'store-orders',
     question: 'Where is Arees Perfumes located?',
     answer:
-      `Our shop is at 83 & 84, Moore St, Mannadi, George Town, Chennai 600001. The shop is open Monday to Saturday from 10:00 AM to 9:30 PM and closed on Sunday. Call or WhatsApp the shop on ${SHOP.phoneDisplay} for directions. Wholesale enquiries are handled separately by ${WHOLESALE_CONTACT.name} on ${WHOLESALE_CONTACT.phoneDisplay}.`,
+      `Our shop is at 83 & 84, Moore St, Mannadi, George Town, Chennai 600001. The shop is open Monday to Saturday from 10:00 AM to 9:30 PM and closed on Sunday. Call or WhatsApp us on ${SHOP.phoneDisplay} for directions. Retail and wholesale enquiries are handled by the same Chennai team.`,
   },
   {
     group: 'store-orders',
@@ -854,7 +854,7 @@ export const SOUTH_INDIA = {
     {
       question: 'Where can I buy attar in Chennai?',
       answer:
-        `Visit the ${SHOP.name} shop at 83 & 84, Moore Street, Mannadi, George Town, Chennai 600001. You can also order online for delivery across India. The shop is open Monday to Saturday, 10:00 AM to 9:30 PM and closed on Sunday. Call or WhatsApp the shop on ${SHOP.phoneDisplay}; wholesale enquiries are handled by ${WHOLESALE_CONTACT.name} on ${WHOLESALE_CONTACT.phoneDisplay}.`,
+        `Visit the ${SHOP.name} shop at 83 & 84, Moore Street, Mannadi, George Town, Chennai 600001. You can also order online for delivery across India. The shop is open Monday to Saturday, 10:00 AM to 9:30 PM and closed on Sunday. Call or WhatsApp us on ${SHOP.phoneDisplay} for retail or wholesale enquiries.`,
     },
     {
       question: 'Do you sell attar wholesale in Chennai?',

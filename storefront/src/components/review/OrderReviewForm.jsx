@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../../services/api'
+import posthog from '../../posthog'
 import './OrderReviewForm.css'
 
 // "Rate your experience" — on-site order review form (Phase B).
@@ -73,6 +74,10 @@ export default function OrderReviewForm({ order }) {
       if (hasStoredPhone) payload.phone = order.phone
       else payload.phone = phone
       await api.post('/reviews', payload)
+      posthog.capture('order_review_submitted', {
+        rating,
+        display_consent: consent,
+      })
       try {
         window.localStorage.setItem(orderReviewPostedKey(orderId), '1')
       } catch {

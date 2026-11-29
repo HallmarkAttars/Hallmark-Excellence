@@ -8,6 +8,7 @@ import { brandSavings } from '../utils/brandBulk'
 import { sortBrandsByDisplayOrder } from '../utils/brandOrder'
 import { LockIcon, TrashIcon } from '../components/icons'
 import SEO from '../components/seo/SEO'
+import posthog from '../posthog'
 import './Cart.css'
 
 // One cart line — compact card: image | info (name, size, per-piece price) |
@@ -249,6 +250,11 @@ export default function Cart() {
       return
     }
     setCheckoutError('')
+    posthog.capture('checkout_started', {
+      item_count: itemCount,
+      cart_total: Number(total) || 0,
+      currency: 'INR',
+    })
     // The resolved snapshot travels to the checkout page — the server still
     // recomputes everything authoritatively from the database.
     navigate('/checkout', { state: { checkoutItems: pricedItems, total } })

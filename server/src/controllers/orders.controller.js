@@ -22,6 +22,7 @@ const {
   deductOrderStock,
   restoreOrderStock,
 } = require('../utils/stockDeduction')
+const { assertMinimumPieceQuantity } = require('../utils/orderMinimums')
 
 function generateOrderNumber() {
   const randomSixDigits = Math.floor(100000 + Math.random() * 900000)
@@ -514,6 +515,12 @@ async function createOrder(req, res) {
           if (explicitPieces != null && (!Number.isFinite(explicitPieces) || explicitPieces < 1)) {
             throw new Error(`Invalid piece quantity for ${product.name}.`)
           }
+          assertMinimumPieceQuantity({
+            productName: product.name,
+            explicitPieces,
+            quantity,
+            productVariants,
+          })
 
           // The brand rule is the source of truth for the brand's
           // piece-priced lines: for Pieces-unit variants the brand's standard

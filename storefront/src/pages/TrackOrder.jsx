@@ -12,6 +12,7 @@ import { paymentMethodLabel, itemSizeLabel } from '../utils/invoice'
 import SEO from '../components/seo/SEO'
 import ReviewPrompt from '../components/review/ReviewPrompt'
 import OrderReviewForm from '../components/review/OrderReviewForm'
+import posthog from '../posthog'
 import './TrackOrder.css'
 
 // Canonical admin workflow — the tracker only ever reflects the EXISTING
@@ -515,6 +516,12 @@ export default function TrackOrder() {
       }
       setOrders(results)
       setError('')
+      if (submitMode === 'submit' && results.length > 0) {
+        posthog.capture('order_tracking_succeeded', {
+          lookup_method: type === 'phone' ? 'phone' : 'order_id',
+          result_count: results.length,
+        })
+      }
       return results.length > 0 ? 'ok' : 'empty'
     } catch (err) {
       // Log the REAL error in development so the exact failure can be

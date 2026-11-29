@@ -66,16 +66,31 @@ function bandPricePerPiece(band) {
   return Number.isFinite(ppu) && ppu > 0 ? ppu : null
 }
 
+function lowestVariantPieceSize(item) {
+  if (!Array.isArray(item?.variants)) return null
+  let lowest = null
+  for (const variant of item.variants) {
+    const unit = String(variant?.quantity_unit ?? '').trim().toLowerCase()
+    if (unit !== 'pieces') continue
+    const value = Math.floor(Number(variant?.quantity_value))
+    if (!Number.isFinite(value) || value < 1) continue
+    if (lowest == null || value < lowest) lowest = value
+  }
+  return lowest
+}
+
 // Resolves the lower-bound minimum quantity for a cart line.
 // Piece-adjustable lines derive their minimum from min_quantity / min_qty,
 // or fallback to the variant's original minimum quantity / 1.
 export function getLineMinQuantity(item) {
   if (item == null) return 1
   const min = item.min_quantity ?? item.min_qty
-  if (min != null && Number.isFinite(Number(min)) && Number(min) >= 1) {
-    return Math.max(1, Math.floor(Number(min)))
-  }
-  return 1
+  const storedMin =
+    min != null && Number.isFinite(Number(min)) && Number(min) >= 1
+      ? Math.max(1, Math.floor(Number(min)))
+      : 1
+  const variantMin = isExactPieceLine(item) ? lowestVariantPieceSize(item) : null
+  return Math.max(storedMin, variantMin ?? 1)
 }
 
 // The next piece count for `delta` (+1 / −1) on a piece-adjustable line.
@@ -129,11 +144,24 @@ export function adjustLinePieces(item, delta) {
   }
 }
 
+function reconcileLineMinimum(item) {
+  if (!isExactPieceLine(item)) return item
+  const minQty = getLineMinQuantity(item)
+  const current = item.pieces != null
+    ? Math.floor(Number(item.pieces) || 0)
+    : linePieces(item)
+  if (!Number.isFinite(current) || current < 1) return item
+  if (current >= minQty) {
+    return item.min_quantity === minQty ? item : { ...item, min_quantity: minQty }
+  }
+  return adjustLinePieces(item, minQty - current) ?? { ...item, min_quantity: minQty }
+}
+
 export function mergeCartLines(items) {
   const out = []
   for (const raw of items || []) {
     if (!raw || typeof raw !== 'object') continue
-    const item = raw
+    const item = reconcileLineMinimum(raw)
     const key = cartLineKey(item)
     if (!key) continue
     const idx = out.findIndex((i) => cartLineKey(i) === key)

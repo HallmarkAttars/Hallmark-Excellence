@@ -18,6 +18,7 @@ import {
 import { getStockStatus, isProductInStock } from '../utils/stock'
 import { getDefaultVariant } from '../utils/productPricing'
 import { trackEvent, CURRENCY } from '../utils/analytics'
+import posthog from '../posthog'
 import ProductGrid from '../components/product/ProductGrid'
 import SkeletonProductDetail from '../components/skeleton/SkeletonProductDetail'
 import SkeletonProductGrid from '../components/skeleton/SkeletonProductGrid'
@@ -514,6 +515,10 @@ export default function ProductDetail({ onAddToCart }) {
       } catch {
         // Storage unavailable — the in-memory toggle still works for the session.
       }
+      posthog.capture('wishlist_updated', {
+        product_id: String(product.id),
+        is_saved: next.includes(pid),
+      })
       return next
     })
   }
@@ -552,6 +557,15 @@ export default function ProductDetail({ onAddToCart }) {
       item_id: product.id,
       item_name: cleanProductName(product.name),
       ...(activeVariant?.id ? { variant: String(variantLabel(activeVariant) ?? activeVariant.id) } : {}),
+    })
+
+    posthog.capture('add_to_cart', {
+      product_id: String(product.id),
+      variant_id: activeVariant?.id ? String(activeVariant.id) : null,
+      quantity: lineQuantity,
+      total_pieces: totalPieces,
+      value: Number(lineTotal) || 0,
+      currency: CURRENCY,
     })
 
     if (typeof onAddToCart === 'function') {

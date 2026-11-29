@@ -1,12 +1,12 @@
-// Guards the two WhatsApp contact links: retail shoppers use the shop number,
-// while wholesale buyers use the Hikma Exports trade desk. Both messages are
+// Guards the two WhatsApp contact links. Retail and wholesale share one public
+// number, while their prefilled messages stay distinct. Both messages are
 // ASCII-safe so no client mangles the pre-filled text.
 import { describe, it, expect } from 'vitest'
 import { WHATSAPP_URL, WHOLESALE_WHATSAPP_URL } from './whatsapp'
 
 describe('WHATSAPP_URL', () => {
   it('targets the shop WhatsApp number with an encoded message', () => {
-    expect(WHATSAPP_URL).toContain('wa.me/919840078909?text=')
+    expect(WHATSAPP_URL).toContain('wa.me/919840750467?text=')
     const text = decodeURIComponent(new URL(WHATSAPP_URL).searchParams.get('text'))
     expect(text).toContain('Arees Perfumes')
     expect(text).not.toContain('Hikma Exports')

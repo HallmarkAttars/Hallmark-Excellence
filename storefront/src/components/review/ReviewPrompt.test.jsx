@@ -19,13 +19,13 @@ import ReviewPrompt, {
 import { BUSINESS } from '../../data/content'
 
 const REVIEW_URL =
-  'https://search.google.com/local/writereview?placeid=ChIJa5hHrcdvUjoRdEjj7LYXrvs'
-const FALLBACK_URL = 'https://www.google.com/maps?cid=18135458823893370996'
+  'https://search.google.com/local/writereview?placeid=ChIJdUwtDc5vUjoRm2iTsaHA2xg'
+const FALLBACK_URL = 'https://www.google.com/maps?cid=1791237077511399579'
 
 vi.mock('../../data/content', () => {
   const state = {
-    url: 'https://search.google.com/local/writereview?placeid=ChIJa5hHrcdvUjoRdEjj7LYXrvs',
-    fallback: 'https://www.google.com/maps?cid=18135458823893370996',
+    url: 'https://search.google.com/local/writereview?placeid=ChIJdUwtDc5vUjoRm2iTsaHA2xg',
+    fallback: 'https://www.google.com/maps?cid=1791237077511399579',
   }
   return {
     BUSINESS: {

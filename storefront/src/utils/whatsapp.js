@@ -1,8 +1,8 @@
 import { SHOP, WHOLESALE_CONTACT } from '../data/content'
 import { trackEvent } from './analytics'
 
-// Two WhatsApp destinations, kept separate so retail shoppers reach the shop
-// and trade buyers reach the Hikma Exports wholesale desk.
+// Retail and wholesale both use the same public WhatsApp number; the
+// prefilled messages stay separate so each enquiry reaches the right queue.
 export const WHATSAPP_NUMBER = SHOP.phoneTel.replace(/\D/g, '')
 export const WHOLESALE_WHATSAPP_NUMBER = WHOLESALE_CONTACT.phoneTel.replace(/\D/g, '')
 

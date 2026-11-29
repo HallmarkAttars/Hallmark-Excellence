@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getProducts } from '../../services/mockApi'
 import ProductCard from '../product/ProductCard'
+import posthog from '../../posthog'
 import './SearchOverlay.css'
 
 const SUGGESTIONS = ['Attar', 'Oud', 'Musk', 'Bakhoor']
@@ -111,6 +112,16 @@ export default function SearchOverlay({ open, onClose }) {
     inputRef.current?.focus()
   }
 
+  const handleSearchSubmit = (event) => {
+    event.preventDefault()
+    if (!query.trim()) return
+    posthog.capture('search_performed', {
+      results_count: results.length,
+      category_filter_applied: Boolean(selectedCategory),
+      sort_order: sortBy,
+    })
+  }
+
   return (
     <div
       className={`search-overlay ${open ? 'is-open' : ''}`}
@@ -145,7 +156,7 @@ export default function SearchOverlay({ open, onClose }) {
       <form
         className="search-overlay-form"
         role="search"
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={handleSearchSubmit}
       >
         <span className="search-overlay-icon" aria-hidden="true">
           <svg

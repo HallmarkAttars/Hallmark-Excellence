@@ -387,6 +387,48 @@ describe('mergeCartLines — load normalization', () => {
     expect(mergeCartLines(null)).toEqual([])
     expect(mergeCartLines([])).toEqual([])
   })
+
+  it('raises a legacy exact-piece line to the current variant minimum and reprices it', () => {
+    const variants = [
+      { id: 'v6', quantity_value: 6, quantity_unit: 'Pieces', total_price: 300 },
+      { id: 'v12', quantity_value: 12, quantity_unit: 'Pieces', total_price: 600 },
+    ]
+    const stale = {
+      product_id: 'pink-musk',
+      brand_id: 'brand-arees',
+      name: 'Pink Musk',
+      quantity: 1,
+      pieces: 1,
+      totalPieces: 1,
+      quantity_unit: 'Pieces',
+      variant_id: 'v12',
+      variant_price_per_unit: 50,
+      unitPrice: 50,
+      unit_price: 50,
+      selected_price: 50,
+      variant_total_price: 50,
+      min_quantity: 1,
+      variants,
+      sell_exact_pieces: true,
+    }
+
+    const merged = mergeCartLines([stale])
+    expect(merged).toHaveLength(1)
+    expect(merged[0]).toMatchObject({
+      pieces: 6,
+      totalPieces: 6,
+      quantity: 1,
+      variantPieces: 6,
+      quantity_value: 6,
+      min_quantity: 6,
+      variant_label: '6 Pieces',
+      unitPrice: 50,
+      unit_price: 300,
+      totalPrice: 300,
+      selected_price: 300,
+      variant_total_price: 300,
+    })
+  })
 })
 
 describe('getLineMinQuantity', () => {
@@ -405,5 +447,14 @@ describe('getLineMinQuantity', () => {
     expect(getLineMinQuantity({ min_quantity: 0 })).toBe(1)
     expect(getLineMinQuantity({ min_quantity: -5 })).toBe(1)
     expect(getLineMinQuantity({ min_quantity: 'invalid' })).toBe(1)
+  })
+
+  it('uses the highest of the stored minimum and the current piece variants', () => {
+    const variants = [
+      { quantity_value: 12, quantity_unit: 'Pieces' },
+      { quantity_value: 6, quantity_unit: 'Pieces' },
+    ]
+    expect(getLineMinQuantity({ pieces: 1, sell_exact_pieces: true, min_quantity: 1, variants })).toBe(6)
+    expect(getLineMinQuantity({ pieces: 20, sell_exact_pieces: true, min_quantity: 12, variants })).toBe(12)
   })
 })
