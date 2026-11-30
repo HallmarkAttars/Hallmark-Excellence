@@ -770,17 +770,23 @@ export const GUIDES = [
   },
   {
     slug: 'roll-on-attar-guide',
-    title: 'Roll-On Attars: Sizes, Longevity and How to Buy',
-    seoTitle: 'Roll-On Attars: Sizes, How Long They Last & Buying Tips | Arees Perfumes',
+    title: 'Roll-On Attar Guide: Choosing and Using 6ml & 8ml Attars',
+    seoTitle: 'Roll-On Attar Guide: Choosing and Using 6ml & 8ml Attars | Arees Perfumes',
     description:
-      'A practical guide to roll-on attars: common 6ml and 8ml sizes, how long they last, how to apply roll-on perfume oil, and what to check before buying.',
+      'A practical guide to roll-on attars: choose a scent family, apply it with the steel-ball applicator and store it properly. Based on the Arees and Dahab ranges.',
     excerpt:
-      'The roll-on is how most people first meet an attar. Here is what those little vials offer, how long they actually last, and how to buy them well.',
+      'A 6ml roll-on is a concentrated alcohol-free oil with a steel-ball applicator. Here is how to choose a family, apply it and store it.',
     category: 'Buying Guides',
     readTime: '5 min read',
     published: '2026-11-02',
     updated: '2026-11-02',
     sections: [
+      {
+        heading: 'How Long Does a 6ml Roll-On Last?',
+        paragraphs: [
+          'A 6ml roll-on is a concentrated perfume oil in a glass bottle with a steel-ball applicator. The fragrance book describes our 6ml and 8ml roll-on oils as 100% alcohol-free, skin-close and long-lasting. How a scent wears depends on the blend, skin type and how much is applied, so we do not give a fixed number of hours.',
+        ],
+      },
       {
         heading: 'What a Roll-On Attar Is',
         paragraphs: [
@@ -789,17 +795,23 @@ export const GUIDES = [
         ],
       },
       {
-        heading: 'Sizes and How Long They Actually Last',
+        heading: 'Choosing a Scent Family',
         paragraphs: [
-          'The common sizes are 6ml and 8ml with a few 12ml gift formats. Because attar oils are concentrated, usage is a few drops at a time: a 6ml vial of a typical daily-wear attar can keep a regular user going for weeks, while an 8ml of a favourite scent is a whole season for many people.',
-          'On skin, expect a few hours for light florals and musks and far longer for dense amber and oud blends - the family matters more than the format. Roll-on format has no effect on longevity: the oil does.',
+          'Our confirmed roll-on notes fall into recognisable families. Soft floral: Sumaiya and Royal Marriage, with rose, jasmine and clean musk. Fresh woody: Cr7, with lemon, ginger and dry cedar. Musk and powder: White Musk and Soft. Warm oud: Oudh Kuwaiti and Shahi Oudh. Fruity musk: Litchi and Blue Berry.',
+          'Arees roll-ons are 8ml and Dahab roll-ons are 6ml. Arees leans bold and smoky, while Dahab leans golden and floral. Choose the family that matches how you want to wear the scent, then test it on your own skin.',
         ],
       },
       {
         heading: 'How to Apply a Roll-On Perfume Oil',
         paragraphs: [
-          'Apply to clean, slightly moisturised skin: the wrists, behind the ears, the base of the neck. One thin roll per point is enough - the oil spreads as your skin warms. Resist rubbing your wrists together; friction crushes the top notes. For a lighter lift, a small touch on clothing hem or scarf carries without staining (test a hidden spot first).',
+          'Use the steel-ball applicator on pulse points and start with a small amount. Let the oil settle before adding another scent. If you layer with a spray, apply the oil first. This is general fragrance practice, not a product promise.',
           'Refilling your own style of vial is common in attar culture - decant from a canter bottle, or top up branded roll-ons from loose oil where the shop offers it.',
+        ],
+      },
+      {
+        heading: 'Storing Attar',
+        paragraphs: [
+          'Keep the cap closed and store the bottle away from heat and direct sunlight. This is general care advice for concentrated oils.',
         ],
       },
       {
@@ -822,15 +834,18 @@ export const GUIDES = [
         'Yes. The ball applicator and vial are reusable: decant attar oil from a larger container through a small funnel or pipette, cap, and roll to distribute. Keep the vial clean and dry between scents, or dedicate one vial per scent.',
       },
       {
-        question: 'How many weeks does a 6ml roll-on last?',
+        question: 'How long does a 6ml roll-on last?',
         answer:
-          'With daily pulse-point use of a concentrated attar, a few weeks to a couple of months depending on the oil density and how generously you apply. Rich ouds, applied sparingly, stretch furthest.',
+          'The fragrance book describes our roll-on oils as long-lasting. How long a scent wears depends on the blend, skin type and application, so we do not give a fixed number of hours or weeks.',
       },
     ],
     related: [
       { label: 'Browse roll-on attars', to: '/categories/roll-on-attars' },
-      { label: 'Roll-on bottles and caps', to: '/categories/roll-on-bottles' },
-      { label: 'How to choose an attar', to: '/guides/how-to-choose-attar' },
+      { label: 'Sumaiya', to: '/product/sumaiya' },
+      { label: 'Royal Marriage', to: '/product/royal-marriage' },
+      { label: 'Dahab', to: '/brand/dahab' },
+      { label: 'Arees', to: '/brand/arees' },
+      { label: 'Wholesale enquiries', to: '/wholesale' },
     ],
   },
   {

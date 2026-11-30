@@ -940,7 +940,7 @@ export function buildWholesaleSeo({ origin = CANONICAL_ORIGIN } = {}) {
   return {
     title: 'Perfume & Attar Wholesale in Chennai | Hikma Exports',
     description:
-      'Perfume and attar wholesale in Chennai from Hikma Exports. Loose oils from 100 g, separate Arees and Dahab packs from 6 pieces, private label, export support.',
+      'Wholesale attars, oils and roll-ons from Chennai. Loose oils from 100 g, separate Arees and Dahab packs from 6 pieces, private label and written quotations.',
     canonical: '/wholesale',
     image: DEFAULT_OG_IMAGE,
     type: 'website',
@@ -963,7 +963,7 @@ export function buildHikmaExportsSeo({ origin = CANONICAL_ORIGIN, sameAs = HIKMA
   return {
     title: 'Perfume Exporter in Chennai | Hikma Exports & Hikma Perfumes',
     description:
-      'Chennai perfume wholesaler and exporter Hikma Exports, trading as Hikma Perfumes. Attars, oud, fragrance oils, private label and export support across India.',
+      'Hikma Exports supplies alcohol-free attars, oils, roll-ons and bakhoor from Chennai. GST invoice, IEC documents and written export quotations.',
     canonical: '/hikma-exports',
     image: DEFAULT_OG_IMAGE,
     type: 'website',

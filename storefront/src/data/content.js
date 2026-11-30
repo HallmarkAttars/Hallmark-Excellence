@@ -394,7 +394,7 @@ export const HIKMA_EXPORTS = {
   eyebrow: 'Hikma Exports',
   title: 'Hikma Exports: Perfume Wholesaler & Exporter in Chennai',
   intro:
-    'Hikma Exports is the Chennai-based parent company of the separate Arees and Dahab fragrance brands and the fragrance house behind Hikma Perfumes. From Mannadi, George Town, we supply alcohol-free attars, oud oils, fragrance oils, bakhoor, roll-on perfumes and perfume packaging to retailers, perfumers, distributors and export buyers in India and international markets.',
+    'Hikma Exports is the Chennai-based parent company of the separate Arees and Dahab fragrance brands and the fragrance house behind Hikma Perfumes. From Chennai, we supply alcohol-free attars, oud oils, fragrance oils, bakhoor, roll-on perfumes and perfume packaging to retailers, perfumers, distributors and export buyers in India and international markets.',
   quickFacts: [
     { label: 'Loose attar / fragrance oil MOQ', value: '100g - 10kg' },
     { label: 'Branded Arees / Dahab packs', value: 'From 6 pieces, per brand' },
@@ -403,11 +403,11 @@ export const HIKMA_EXPORTS = {
     { label: 'Private label', value: 'Own-brand, event and function orders' },
     { label: 'Business documents', value: 'GST-registered business with IEC' },
   ],
-  exportMarkets: ['Singapore', 'Malaysia', 'UAE', 'Sri Lanka', 'Maldives'],
+  exportMarkets: ['Singapore', 'Malaysia', 'UAE', 'Sri Lanka', 'Saudi Arabia', 'Maldives'],
   introParagraphs: [
-    'Hikma Exports operates from 83 & 84, Moore Street, Mannadi, George Town, Chennai. The company combines three decades of perfumery experience with wholesale distribution and international export support.',
+    'Hikma Exports is based in Chennai. The company combines three decades of perfumery experience with wholesale distribution and international export support.',
     'Hikma Perfumes is the fragrance identity used by Hikma Exports. Arees Perfumes and Dahab are the group\'s retail brands, giving trade buyers and individual customers access to the same fragrance standards.',
-    'Current buyer markets include Singapore, Malaysia, the UAE, Sri Lanka and the Maldives, alongside customers across India. GST and IEC documentation are available for trade and export orders; registration numbers are shared directly with buyers when required.',
+    'Current buyer markets include Singapore, Malaysia, the UAE, Sri Lanka and the Maldives, with Saudi Arabia also confirmed, alongside customers across India. GST and IEC documentation are available for trade and export orders; registration numbers are shared directly with buyers when required.',
   ],
   sections: [
     {
@@ -421,7 +421,7 @@ export const HIKMA_EXPORTS = {
       heading: 'Wholesale Supply & International Export from Chennai',
       paragraphs: [
         'Hikma Exports supplies retailers, perfumers, distributors, gift shops and fragrance brands across India. We also handle international export orders for buyers who need Chennai-made fragrance oils, attars and packaging.',
-        'Current buyer markets include Singapore, Malaysia, the UAE, Sri Lanka and the Maldives. Share your destination, product list and quantities so the team can confirm availability, pricing and dispatch options from Mannadi.',
+        'Current buyer markets include Singapore, Malaysia, the UAE, Sri Lanka, Saudi Arabia and the Maldives. Share your destination, product list and quantities so the team can confirm availability, pricing and dispatch options from Chennai.',
       ],
     },
     {
@@ -502,7 +502,7 @@ export const HIKMA_EXPORTS = {
     {
       question: 'What is Hikma Exports?',
       answer:
-        'Hikma Exports is a Chennai-based perfume wholesaler and exporter, and the parent company of the separate Arees and Dahab fragrance brands. It trades as Hikma Perfumes and supplies attars, oud oils, fragrance oils, bakhoor and packaging from Mannadi, George Town.',
+        'Hikma Exports is a Chennai-based perfume wholesaler and exporter, and the parent company of the separate Arees and Dahab fragrance brands. It trades as Hikma Perfumes and supplies attars, oud oils, fragrance oils, bakhoor and packaging from Chennai.',
     },
     {
       question: 'Is Hikma Perfumes the same company as Hikma Exports?',
@@ -517,7 +517,7 @@ export const HIKMA_EXPORTS = {
     {
       question: 'Where is Hikma Exports located?',
       answer:
-        'Hikma Exports operates from 83 & 84, Moore Street, Mannadi, George Town, Chennai, Tamil Nadu 600001, the same location as Arees Perfumes and Dahab.',
+        'Hikma Exports is based in Chennai, Tamil Nadu, India, alongside Arees Perfumes and Dahab.',
     },
     {
       question: 'What is the minimum order quantity?',
@@ -532,7 +532,7 @@ export const HIKMA_EXPORTS = {
     {
       question: 'Does Hikma Exports handle international export orders?',
       answer:
-        'Yes. Hikma Exports supplies buyers across India and international markets including Singapore, Malaysia, the UAE, Sri Lanka and the Maldives. Share your destination, product list and quantities so the team can confirm pricing and logistics.',
+        'Yes. Hikma Exports supplies buyers across India and international markets including Singapore, Malaysia, the UAE, Sri Lanka, Saudi Arabia and the Maldives. Share your destination, product list and quantities so the team can confirm pricing and logistics.',
     },
     {
       question: 'What products can I buy wholesale from Hikma Exports?',
@@ -542,7 +542,7 @@ export const HIKMA_EXPORTS = {
     {
       question: 'How do I place a wholesale or export enquiry?',
       answer:
-        `Use the wholesale enquiry form, call ${WHOLESALE_CONTACT.phoneDisplay}, email ${WHOLESALE_CONTACT.email}, or visit the Moore Street office in Mannadi, Chennai.`,
+        `Use the wholesale enquiry form, call ${WHOLESALE_CONTACT.phoneDisplay}, email ${WHOLESALE_CONTACT.email}, or visit our Chennai office.`,
     },
     {
       question: 'What information should export buyers send?',
@@ -573,10 +573,10 @@ export const WHOLESALE = {
   eyebrow: 'B2B & Commercial Supply',
   title: 'Perfume & Attar Wholesale in Chennai',
   intro:
-    'Hikma Exports supplies alcohol-free attars, concentrated fragrance oils, roll-on perfumes and perfume packaging through its separate Arees and Dahab fragrance brands to retailers, perfumers, distributors and export buyers from Mannadi, George Town, Chennai.',
+    'Hikma Exports supplies alcohol-free attars, concentrated fragrance oils, roll-on perfumes and perfume packaging through its separate Arees and Dahab fragrance brands to retailers, perfumers, distributors and export buyers from Chennai.',
   overviewHeading: 'Wholesale Perfume Supply from Chennai',
   overviewParagraphs: [
-    'Hikma Exports, the parent company of the separate Arees and Dahab fragrance brands, supplies wholesale attars and bulk perfume oils to perfumers, retailers, gift shops, event buyers and boutique fragrance brands. Based in Mannadi, George Town, Chennai, the team combines traditional Arabian perfumery with commercial order support.',
+    'Hikma Exports, the parent company of the separate Arees and Dahab fragrance brands, supplies wholesale attars and bulk perfume oils to perfumers, retailers, gift shops, event buyers and boutique fragrance brands. Based in Chennai, the team combines traditional Arabian perfumery with commercial order support.',
     'Loose attar and fragrance oil orders start at 100 g. Arees and Dahab are separate brands under Hikma Exports, each with its own bulk minimums and live per-brand tiers — minimum quantities start from 6 pieces depending on the line. Export orders are handled for buyers in India and international markets.',
   ],
   guideCta: {
@@ -588,7 +588,7 @@ export const WHOLESALE = {
     { label: 'Branded Arees / Dahab packs', value: 'From 6 pieces, per brand' },
     { label: 'Bulk pricing', value: 'Live per-brand tiers' },
     { label: 'Wholesale desk hours', value: 'Mon–Sat: 9:00 AM – 9:30 PM; Sun closed' },
-    { label: 'Export', value: 'India + Singapore, Malaysia, UAE, Sri Lanka, Maldives' },
+    { label: 'Export', value: 'India + Singapore, Malaysia, UAE, Sri Lanka, Saudi Arabia, Maldives' },
     { label: 'Business documents', value: 'GST-registered business with IEC' },
   ],
   productRange: [
@@ -628,7 +628,7 @@ export const WHOLESALE = {
     {
       title: 'Export & Domestic Supply',
       description:
-        'Wholesale supply across India and export orders to buyers in Singapore, Malaysia, the UAE, Sri Lanka, the Maldives and other confirmed destinations.',
+        'Wholesale supply across India and export orders to buyers in Singapore, Malaysia, the UAE, Sri Lanka, Saudi Arabia, the Maldives and other confirmed destinations.',
       links: [{ label: 'Export Enquiry', to: '/hikma-exports' }],
     },
   ],
@@ -702,7 +702,7 @@ export const WHOLESALE = {
       heading: 'Packaging, Labelling and Order Support',
       paragraphs: [
         'Wholesale buyers can ask about roll-on bottles, spray bottles, caps, pumps and display bottles alongside fragrance oils and finished roll-ons. Custom labelling and packaging requirements are reviewed per order.',
-        'Orders are coordinated from the Moore Street office in Mannadi, with support for pack-size planning, invoice documentation and dispatch through Chennai courier and transport networks.',
+        'Orders are coordinated from Chennai, with support for pack-size planning, invoice documentation and dispatch through courier and transport networks.',
       ],
     },
   ],
@@ -741,7 +741,7 @@ export const WHOLESALE = {
     {
       question: 'Do you handle export enquiries?',
       answer:
-        'Yes. Hikma Exports supplies buyers across India and international markets including Singapore, Malaysia, the UAE, Sri Lanka and the Maldives. Include the destination country, product list, quantities, labelling requirements and preferred shipping terms in your enquiry.',
+        'Yes. Hikma Exports supplies buyers across India and international markets including Singapore, Malaysia, the UAE, Sri Lanka, Saudi Arabia and the Maldives. Include the destination country, product list, quantities, labelling requirements and preferred shipping terms in your enquiry.',
     },
     {
       question: 'Do you support private label, events and functions?',
@@ -761,7 +761,7 @@ export const WHOLESALE = {
     {
       question: 'Where is the wholesale office?',
       answer:
-        'The wholesale desk operates from 83 & 84, Moore Street, Mannadi, George Town, Chennai, Tamil Nadu 600001. It is available Monday to Saturday from 9:00 AM to 9:30 PM and is closed on Sunday.',
+        'The wholesale desk is based in Chennai, Tamil Nadu, India. It is available Monday to Saturday from 9:00 AM to 9:30 PM and is closed on Sunday.',
     },
   ],
 }

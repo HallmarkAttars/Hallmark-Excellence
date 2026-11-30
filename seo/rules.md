@@ -22,4 +22,6 @@ Source: the owner's SEO workflow brief. These rules bind `seo-lead` and all suba
 - Paid SEO data: **No**. Effective monthly spending limit: **0**. Never call a paid API.
 - Credentials: existing read-only GSC and GA4 CLIs in `tools/gsc` and `tools/ga4`. Key files are never opened or printed in chat.
 - Website code: `Hallmark-Excellence-1` (React/Vite, Netlify). The `seo/` tree is outside the deployed `storefront/dist` and is gitignored where private.
+- Public-facing SEO and Business Profile copy must refer to **Chennai only** — do **not** include "Moore Street, Mannadi" in descriptions, posts or page copy.
+- The Google Business Profile website field must remain the **homepage** `https://www.areesperfumes.in/` so customers go straight to the main website, not a sub-page. Do not change it again without owner approval.
 - Publishing is done by **a person with edit rights**, not by any SEO agent. No schedule is enabled. Publishing, sitemap submission, commits and deployment require separate owner approval.
