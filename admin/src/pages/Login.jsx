@@ -45,7 +45,7 @@ export default function Login() {
     <div className="login-page">
       <form className="login-card" onSubmit={handleSubmit}>
         <div className="login-brand">
-          <img src="/HE color Logo.png" alt="HE Logo" className="login-logo-img" />
+          <img src={`${import.meta.env.BASE_URL}HE color Logo.png`} alt="HE Logo" className="login-logo-img" />
         </div>
 
         <div className="form-field">
