@@ -8,7 +8,7 @@ export const GUIDES = [
     title: 'Attar vs Perfume Oil: What Is the Difference?',
     seoTitle: 'Attar vs Perfume Oil: Key Differences Explained | Arees Perfumes',
     description:
-      'Learn how traditional attar differs from modern perfume oil, including ingredients, concentration, longevity, application and buying considerations.',
+      'A practical comparison of attar and perfume oil using confirmed Arees and Dahab facts: alcohol-free concentrates, formats and scent families.',
     excerpt:
       'Attar and perfume oil are often used interchangeably, but they are not always the same product. Here is how to tell them apart before you buy.',
     category: 'Fragrance Basics',
@@ -19,7 +19,7 @@ export const GUIDES = [
       {
         heading: 'The Short Answer',
         paragraphs: [
-          'Attar is a traditional fragrance oil with a long history in India and the Middle East. It is usually alcohol-free and may be made from natural floral, woody, resinous or animalic materials, often through distillation or careful blending. The word is sometimes used broadly for any concentrated oil perfume, which is why the distinction can feel blurred.',
+          'At Arees Perfumes and Dahab, every attar, oud and fragrance oil we sell is an alcohol-free concentrate. Attar is the traditional Indian oil format; perfume oil is a broader commercial term for a concentrated fragrance mixture. The label alone does not tell you the ingredients or method. Attar is usually alcohol-free and may be made from natural floral, woody, resinous or animalic materials, often through distillation or careful blending. The word is sometimes used broadly for any concentrated oil perfume, which is why the distinction can feel blurred.',
           'Perfume oil is a wider commercial term. It describes a concentrated fragrance mixture that may be natural, synthetic or a combination of both. A perfume oil can be an attar, but not every perfume oil is made in the traditional attar style. The label alone does not tell you the ingredients, concentration or production method.',
         ],
       },
@@ -83,7 +83,7 @@ export const GUIDES = [
       {
         heading: 'Start With Scent Families',
         paragraphs: [
-          'Most attars fall into a few broad families: floral, woody, amber-resinous, musky, fresh and oud-led. Floral attars such as rose and jasmine feel expressive and classic. Woods such as sandalwood and cedar feel dry and grounded. Amber, resins and bakhoor-inspired blends feel warm and dense.',
+          'Our catalogue groups confirmed scents into families such as soft floral (Sumaiya, Royal Marriage), fresh woody (Cr7), musk and powder (White Musk, Soft), warm oud (Oudh Kuwaiti, Shahi Oudh), fruity musk (Litchi, Blue Berry) and traditional herbal (Kasturi Musk). Javadhu belongs to the traditional herbal family but its individual notes are MISSING, so ask the desk for a description. Most attars fall into a few broad families: floral, woody, amber-resinous, musky, fresh and oud-led. Floral attars such as rose and jasmine feel expressive and classic. Woods such as sandalwood and cedar feel dry and grounded. Amber, resins and bakhoor-inspired blends feel warm and dense.',
           'If you are new to attars, begin with two or three families rather than ten. Notice which direction you reach for in the morning and which scents you enjoy on other people. That pattern is usually more reliable than a description alone.',
         ],
       },
@@ -520,7 +520,7 @@ export const GUIDES = [
     title: 'Bakhoor: What It Is and How to Use It',
     seoTitle: 'Bakhoor Perfume: Benefits, Meaning & How to Use | Arees',
     description:
-      'What bakhoor perfume is, its benefits and meaning, plus how to burn chips, powder and spray safely at home. Buy bakhoor online from Chennai.',
+      'Bakhoor is a scented resin and oil incense with benefits at home and events. Learn how to use it and explore six Arees bakhoor scents from Chennai.',
     excerpt:
       'Bakhoor turns an ordinary room into a fragrant space. Here is what bakhoor actually is, how homes in India and the Gulf use it, and how to burn and buy it well.',
     shopCta: {
@@ -535,7 +535,7 @@ export const GUIDES = [
       {
         heading: 'What Is Bakhoor?',
         paragraphs: [
-          'Bakhoor (also spelled bukhoor) is fragrant wood chips, or a dense blended brick, soaked in scented oils and resins. A small piece is heated on a burner, and the smoke - not the wood itself - carries the fragrance. Within minutes, the scent settles into curtains, upholstery, clothing and even walls, which is why bakhoor is the room fragrance of choice for weddings and guests across India and the Gulf.',
+          'The Arees bakhoor range has six 50g scents: Ameer Al Oudh, Bait Al Oud, Bait Alzawaj, Ad Dawli, Jannathul Firdous and Noora. Packs are ₹220 each or three for ₹660; wholesale tiers start at 12 packs. Bakhoor (also spelled bukhoor) is fragrant wood chips, or a dense blended brick, soaked in scented oils and resins. A small piece is heated on a burner, and the smoke - not the wood itself - carries the fragrance. Within minutes, the scent settles into curtains, upholstery, clothing and even walls, which is why bakhoor is the room fragrance of choice for weddings and guests across India and the Gulf.',
           'Bakhoor sits in the same family as oud, amber and musk. It is not usually worn on skin; its job is to scent spaces and fabric, and to add ceremony and welcome to an occasion.',
         ],
       },

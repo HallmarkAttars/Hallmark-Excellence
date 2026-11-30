@@ -16,6 +16,8 @@
     "export_markets": ["UAE", "Singapore", "Malaysia", "Sri Lanka", "Saudi Arabia", "Maldives"],
     "third_party_brand_targeting": false,
     "publisher": "person with edit rights",
+    "gbp_hours": "Mon-Sat 10:00-20:00, Sunday closed (owner confirmed: keep current)",
+    "gbp_review_link": "https://g.page/r/CXRI4-y2F677EBM/review",
     "catalogue": {
       "path": "seo/inputs/catalogue.csv",
       "source": "C:/Users/acer/Downloads/Arees-Fragrance-Book.html",
@@ -47,6 +49,21 @@
       "rows": ["P-001", "P-002", "P-003"],
       "approved_by": "owner",
       "date": "2026-11-30"
+    },
+    {
+      "id": "APR-2026-11-30-03",
+      "action": "write",
+      "rows": ["P-004", "P-005", "P-006", "P-007"],
+      "approved_by": "owner",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "APR-2026-11-30-04",
+      "action": "publish",
+      "rows": ["P-004", "P-006", "P-007"],
+      "approved_by": "owner",
+      "date": "2026-11-30",
+      "note": "P-005 blocked: product pages are API-fed; no local copy file to edit."
     }
   ],
   "processed": {

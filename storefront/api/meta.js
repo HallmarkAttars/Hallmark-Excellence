@@ -1014,11 +1014,40 @@ function redirectLocation(canonical, query) {
   return `${CANONICAL_ORIGIN}${canonical}${suffix ? `?${suffix}` : ''}`
 }
 
+// Legacy category aliases that must 301 to their canonical keyword URLs.
+// Enforced here so the redirect works regardless of which platform rewrite serves the route.
+const LEGACY_CATEGORY_REDIRECTS = {
+  '1': '/categories/roll-on-attars',
+  '3': '/categories/spray-bottles',
+  '10': '/categories/fragrance-oils',
+  'Display bottles ': '/categories/display-bottles',
+  'Display bottles': '/categories/display-bottles',
+  'display bottles ': '/categories/display-bottles',
+  'display bottles': '/categories/display-bottles',
+  'Face wash': '/categories/face-wash',
+  'face wash': '/categories/face-wash',
+  'Bakhoor ': '/categories/bakhoor',
+  'Bakhoor': '/categories/bakhoor',
+  'Roll on': '/categories/fancy-attar-bottles',
+  'Caps': '/categories/roll-on-bottle-caps',
+  'Caps ': '/categories/roll-on-bottle-caps',
+  'Pump': '/categories/spray-bottle-pumps',
+  'Pump ': '/categories/spray-bottle-pumps',
+}
+
 export default async function handler(req, res) {
   const query = readQuery(req)
   const type = String(query.type || '')
   const id = String(query.id || '')
   const slug = String(query.slug || '')
+  const legacyCategory = LEGACY_CATEGORY_REDIRECTS[slug]
+  if (type === 'category' && legacyCategory) {
+    res.statusCode = 301
+    res.setHeader('Location', redirectLocation(legacyCategory, query))
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600')
+    res.end()
+    return
+  }
   const cacheKey = seoCacheKey({ type, id, slug })
 
   let status = 200
