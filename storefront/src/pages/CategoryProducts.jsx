@@ -10,6 +10,7 @@ import SEO from '../components/seo/SEO'
 import { buildCategorySeo } from '../utils/seo'
 import { normalizeCategorySlug } from '../utils/categorySlug'
 import { getCategoryContent } from '../data/categoryContent'
+import { cloudinarySrc, cloudinarySrcSet } from '../utils/productImage'
 import './CategoryProducts.css'
 
 export default function CategoryProducts() {
@@ -92,6 +93,9 @@ export default function CategoryProducts() {
 
   const { title: seoTitle, description: seoDesc, introDesc, schema } = buildCategorySeo(category, slug, { products })
   const editorial = category ? getCategoryContent(category) : null
+  const categoryImage = category?.image || null
+  const categoryHeroSrc = categoryImage ? cloudinarySrc(categoryImage, { width: 520 }) : null
+  const categoryHeroSrcSet = categoryImage ? cloudinarySrcSet(categoryImage, [300, 500, 800]) : undefined
 
   return (
     <div className="category-page">
@@ -103,19 +107,46 @@ export default function CategoryProducts() {
         schema={schema}
       />
       {/* Premium category header — back link + large serif title */}
-      <header className="category-hero">
-        <Link to="/categories" className="category-hero-back">
-          <span className="category-hero-back-arrow" aria-hidden="true">←</span> All Categories
-        </Link>
-        <h1>{category ? category.name : 'Category'}</h1>
-        {introDesc && <p className="category-hero-desc">{introDesc}</p>}
-        {(slug === '1' || slug === '10') && (
-          <p className="category-wholesale-link">
-            Buying in bulk? <Link to="/wholesale">Request wholesale pricing</Link> or{' '}
-            <Link to="/hikma-exports">explore export support</Link>.
-          </p>
-        )}
-        <span className="category-hero-rule" aria-hidden="true" />
+      <header className={`category-hero${categoryImage ? ' category-hero--with-image' : ''}`}>
+        <div className="category-hero-inner">
+          <div className="category-hero-head">
+            <Link to="/categories" className="category-hero-back">
+              <span className="category-hero-back-arrow" aria-hidden="true">←</span> All Categories
+            </Link>
+            <h1>{category ? category.name : 'Category'}</h1>
+          </div>
+          {categoryImage && (
+            <div className="category-hero-media" aria-hidden="true">
+              <img
+                className="category-hero-media-fill"
+                src={categoryHeroSrc}
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+              />
+              <img
+                className="category-hero-media-img"
+                src={categoryHeroSrc}
+                srcSet={categoryHeroSrcSet}
+                sizes="(max-width: 767px) 104px, (max-width: 1023px) 200px, 260px"
+                alt=""
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </div>
+          )}
+          <div className="category-hero-body">
+            {introDesc && <p className="category-hero-desc">{introDesc}</p>}
+            {(slug === '1' || slug === '10') && (
+              <p className="category-wholesale-link">
+                Buying in bulk? <Link to="/wholesale">Request wholesale pricing</Link> or{' '}
+                <Link to="/hikma-exports">explore export support</Link>.
+              </p>
+            )}
+            <span className="category-hero-rule" aria-hidden="true" />
+          </div>
+        </div>
       </header>
 
       <div className="container category-body">

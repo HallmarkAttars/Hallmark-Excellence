@@ -8,9 +8,33 @@
 /* ---------- Premium hero header ---------- */
 .category-hero {
   text-align: center;
-  padding: 56px 24px 34px;
+  padding: 32px 24px 24px;
   border-bottom: 1px solid var(--line);
 }
+
+.category-hero-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.category-hero--with-image .category-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 260px);
+  grid-template-areas:
+    "head media"
+    "body media";
+  column-gap: 40px;
+  align-items: center;
+  text-align: left;
+}
+
+.category-hero-head,
+.category-hero-body {
+  min-width: 0;
+}
+
+.category-hero--with-image .category-hero-head { grid-area: head; }
+.category-hero--with-image .category-hero-body { grid-area: body; }
 
 .category-hero-back {
   display: inline-flex;
@@ -23,16 +47,16 @@
   font-weight: 600;
   color: var(--gold-deep);
   text-decoration: none;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   transition: color 0.18s ease;
 }
 .category-hero-back:hover { color: var(--gold); }
 .category-hero-back-arrow { font-size: 1rem; line-height: 1; }
 
 .category-hero h1 {
-  margin: 0 0 18px;
+  margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 3.4rem); /* 38–54px luxury serif */
+  font-size: clamp(2.1rem, 4vw, 2.9rem);
   line-height: 1.08;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -40,18 +64,18 @@
 
 .category-hero-desc {
   max-width: 680px;
-  margin: 0 auto 18px;
+  margin: 0 auto 12px;
   font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 0.92rem;
+  line-height: 1.5;
   color: var(--muted);
 }
 
 .category-wholesale-link {
   max-width: 680px;
-  margin: 0 auto 18px;
+  margin: 0 auto 12px;
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -76,9 +100,88 @@
   border-radius: 2px;
 }
 
+.category-hero--with-image .category-hero-desc,
+.category-hero--with-image .category-wholesale-link {
+  margin-left: 0;
+  margin-right: 0;
+  max-width: 620px;
+}
+
+.category-hero--with-image .category-hero-rule {
+  margin-left: 0;
+}
+
+.category-hero-media {
+  grid-area: media;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f4eee5;
+  border: 1px solid rgba(184, 137, 56, 0.18);
+  border-radius: 2px;
+}
+
+.category-hero-media-fill {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  filter: blur(14px);
+  opacity: 0.26;
+  transform: scale(1.05);
+}
+
+.category-hero-media-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 10px;
+  z-index: 1;
+}
+
+@media (max-width: 1023px) {
+  .category-hero { padding: 30px 24px 22px; }
+  .category-hero--with-image .category-hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 200px);
+    column-gap: 28px;
+  }
+  .category-hero h1 { font-size: clamp(2rem, 4.5vw, 2.6rem); }
+}
+
 @media (max-width: 767px) {
-  .category-hero { padding: 40px 16px 26px; }
-  .category-hero h1 { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+  .category-hero { padding: 24px 16px 20px; }
+  .category-hero--with-image .category-hero-inner {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    grid-template-areas:
+      "head media"
+      "body body";
+    column-gap: 16px;
+    row-gap: 8px;
+    align-items: start;
+  }
+  .category-hero-media {
+    aspect-ratio: 1 / 1;
+    align-self: start;
+  }
+  .category-hero-media-img { padding: 6px; }
+  .category-hero-back { margin-bottom: 8px; }
+  .category-hero h1 {
+    font-size: clamp(1.8rem, 8vw, 2.2rem);
+    margin-bottom: 10px;
+  }
+  .category-hero-desc { font-size: 0.88rem; line-height: 1.45; margin-bottom: 10px; }
+  .category-wholesale-link { font-size: 0.84rem; margin-bottom: 10px; }
+}
+
+@media (max-width: 360px) {
+  .category-hero--with-image .category-hero-inner {
+    grid-template-columns: minmax(0, 1fr) 88px;
+  }
 }
 
 /* ---------- Body ---------- */

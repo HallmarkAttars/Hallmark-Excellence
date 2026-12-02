@@ -3,7 +3,7 @@
    Header → toolbar → product grid · no giant hero, no dead space
    ============================================================ */
 
-/* ---------- Compact collection header (200px tablet · 300px desktop) ----------
+/* ---------- Compact collection header (190px tablet · 260px desktop) ----------
    The brand's hero image fills the header when one exists (background
    image set inline from the brand name); a subtle dark overlay sits on
    top so the existing text stays readable while the image stays clearly
@@ -15,12 +15,12 @@
   color: var(--cream);
   text-align: center;
   border-bottom: 1px solid rgba(198, 154, 75, 0.25);
-  min-height: 200px;
+  min-height: 190px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 44px 24px;
+  padding: 32px 24px;
 }
 
 /* Responsive hero artwork. <img srcSet> lets browsers download the mobile
@@ -31,7 +31,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 40%;
   z-index: 0;
 }
 
@@ -45,7 +45,7 @@
   pointer-events: none;
   z-index: 1;
 }
-.brand-header > * {
+.brand-header > *:not(.brand-header-image) {
   position: relative;
   z-index: 2;
 }
@@ -57,35 +57,33 @@
   text-transform: uppercase;
   font-weight: 500;
   color: var(--gold-light);
-  margin: 0 0 12px;
+  margin: 0 0 8px;
 }
 
 .brand-header h1 {
   color: var(--cream);
-  font-size: clamp(2.5rem, 4vw, 3rem); /* 40–48px luxury serif */
+  font-size: clamp(2.2rem, 3.4vw, 2.8rem);
   line-height: 1.1;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
 }
 
 .brand-header-desc {
   color: rgba(232, 225, 214, 0.82); /* muted warm cream */
-  font-size: 0.95rem; /* 15.2px */
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.5;
   max-width: 500px;
   margin: 0 auto;
 }
 
 @media (max-width: 767px) {
-  .brand-header { min-height: 160px; padding: 36px 20px; }
-  .brand-header h1 { font-size: clamp(1.9rem, 9vw, 2.4rem); }
-  .brand-header-desc { font-size: 0.88rem; }
+  .brand-header { min-height: 150px; padding: 26px 18px; }
+  .brand-header h1 { font-size: clamp(1.8rem, 8.5vw, 2.2rem); }
+  .brand-header-desc { font-size: 0.86rem; }
 }
 
-/* Desktop-only: slightly taller hero for more visual presence (+50% over
-   the base 200px). Scoped to the brand page header; tablet keeps the base
-   height and mobile keeps its own 160px — this rule cannot touch them. */
+/* Desktop keeps a compact banner while preserving the image-backed look. */
 @media (min-width: 1024px) {
-  .brand-header { min-height: 350px; }
+  .brand-header { min-height: 260px; }
 }
 
 /* ---------- Body: 1440px container with scaled gutters ---------- */

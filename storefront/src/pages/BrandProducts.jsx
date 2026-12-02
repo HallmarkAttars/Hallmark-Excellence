@@ -11,6 +11,7 @@ import SEO from '../components/seo/SEO'
 import { buildBrandSeo } from '../utils/seo'
 import { brandPublicSlug } from '../utils/brandSlug'
 import { brandDisplay } from '../utils/brandDisplay'
+import { cloudinarySrc, cloudinarySrcSet } from '../utils/productImage'
 import './BrandProducts.css'
 
 export default function BrandProducts() {
@@ -107,16 +108,22 @@ export default function BrandProducts() {
 
   // Active-state badge on the combined control — purely presentational.
   const activeCount = (categoryFilter !== 'all' ? 1 : 0) + (sort !== 'default' ? 1 : 0)
-  // Brand hero banner background — resolved from the brand name (see
-  // content.js BRAND_HERO_IMAGES). null keeps the plain dark header.
-  const heroImage = brandHeroImage(brandName) || brandHeroImage(brand?.name) || (isDahab ? '/Dahab-hero.webp' : null)
-  const heroMobileImage = brandHeroMobileImage(brandName) || brandHeroMobileImage(brand?.name) || (isDahab ? '/Dahab-hero-mobile.webp' : null)
-  const heroSrcSet = heroImage
-    ? [
-        heroMobileImage ? `${heroMobileImage} 800w` : null,
-        `${heroImage} 1600w`,
-      ].filter(Boolean).join(', ')
-    : undefined
+  // Brand hero banner background — an admin cover image takes precedence,
+  // otherwise the curated brand artwork is used. null keeps the plain header.
+  const adminCoverImage = brand?.cover_image_url || null
+  const heroImage = adminCoverImage || brandHeroImage(brandName) || brandHeroImage(brand?.name) || (isDahab ? '/Dahab-hero.webp' : null)
+  const heroMobileImage = adminCoverImage
+    ? null
+    : brandHeroMobileImage(brandName) || brandHeroMobileImage(brand?.name) || (isDahab ? '/Dahab-hero-mobile.webp' : null)
+  const heroSrc = adminCoverImage ? cloudinarySrc(adminCoverImage, { width: 1600 }) : heroImage
+  const heroSrcSet = adminCoverImage
+    ? cloudinarySrcSet(adminCoverImage, [800, 1200, 1600])
+    : heroImage
+      ? [
+          heroMobileImage ? `${heroMobileImage} 800w` : null,
+          `${heroImage} 1600w`,
+        ].filter(Boolean).join(', ')
+      : undefined
 
   return (
     <div className="brand-page">
@@ -131,10 +138,10 @@ export default function BrandProducts() {
           background (subtle dark overlay keeps the text readable); the plain
           dark header remains when the brand has no image. */}
       <header className="brand-header">
-        {heroImage && (
+        {heroSrc && (
           <img
             className="brand-header-image"
-            src={heroImage}
+            src={heroSrc}
             srcSet={heroSrcSet}
             sizes="100vw"
             alt=""
