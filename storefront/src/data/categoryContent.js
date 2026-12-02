@@ -20,7 +20,7 @@
 // caller keeps its current behaviour.
 
 const CTA_LINE =
-  'Shop retail and wholesale enquiries on +91 98407 50467. Or visit the shop at 83 & 84, Moore St, Mannadi, George Town, Chennai 600001.'
+  'Shop retail and wholesale enquiries on +91 98407 50467. Or visit our Chennai counter.'
 
 export const CATEGORY_CONTENT = {
   bakhoor: {
@@ -72,7 +72,7 @@ export const CATEGORY_CONTENT = {
       {
         heading: 'Wholesale for Shops and Distributors',
         paragraphs: [
-          'Roll-on attars are supplied wholesale by Hikma Exports from Mannadi, Chennai. Arees and Dahab are separate brands with their own minimums, starting from 6 pieces depending on the line; mixed scents are available. Loose attar oil for refilling your own vials starts at 100 g. Share your counter mix and quantities for a formal quotation.',
+          'Roll-on attars are supplied wholesale by Hikma Exports from Chennai. Arees and Dahab are separate brands with their own minimums, starting from 6 pieces depending on the line; mixed scents are available. Loose attar oil for refilling your own vials starts at 100 g. Share your counter mix and quantities for a formal quotation.',
         ],
       },
     ],
@@ -287,7 +287,7 @@ export const CATEGORY_CONTENT = {
       {
         heading: 'Availability',
         paragraphs: [
-          'Face wash is stocked at the Mannadi shop and ships across India with the rest of the catalogue. For counter stocking, enquire about pack sizes and quantities.',
+          'Face wash is stocked in Chennai and ships across India with the rest of the catalogue. For counter stocking, enquire about pack sizes and quantities.',
           CTA_LINE,
         ],
       },
