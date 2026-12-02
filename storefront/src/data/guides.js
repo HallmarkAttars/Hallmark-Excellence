@@ -6,7 +6,7 @@ export const GUIDES = [
   {
     slug: 'attar-vs-perfume-oil',
     title: 'Attar vs Perfume Oil: What Is the Difference?',
-    seoTitle: 'Attar vs Perfume Oil: Key Differences Explained | Arees Perfumes',
+    seoTitle: 'Attar vs Perfume Oil: What Is the Difference? | Arees',
     description:
       'A practical comparison of attar and perfume oil using confirmed Arees and Dahab facts: alcohol-free concentrates, formats and scent families.',
     excerpt:
@@ -69,8 +69,8 @@ export const GUIDES = [
   },
   {
     slug: 'how-to-choose-attar',
-    title: 'How to Choose an Attar: A Practical Guide',
-    seoTitle: 'How to Choose an Attar: Scent, Skin & Occasion | Arees Perfumes',
+    title: 'How to Choose an Attar: Scent Families Explained',
+    seoTitle: 'How to Choose an Attar: Scent Families Explained | Arees',
     description:
       'A practical guide to choosing an attar by scent family, skin chemistry, occasion, concentration and testing method, with tips for first-time buyers.',
     excerpt:
@@ -517,8 +517,8 @@ export const GUIDES = [
   },
   {
     slug: 'bakhoor-guide',
-    title: 'Bakhoor: What It Is and How to Use It',
-    seoTitle: 'Bakhoor Perfume: Benefits, Meaning & How to Use | Arees',
+    title: 'What Is Bakhoor? A Practical Guide to Arees Bakhoor',
+    seoTitle: 'Bakhoor Perfume: Six Arees Scents and How to Use',
     description:
       'Bakhoor is a scented resin and oil incense with benefits at home and events. Learn how to use it and explore six Arees bakhoor scents from Chennai.',
     excerpt:
