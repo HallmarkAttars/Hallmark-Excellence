@@ -145,6 +145,13 @@ export const GUIDES = [
     updated: '2026-10-26',
     sections: [
       {
+        heading: 'How to Apply Attar Correctly',
+        paragraphs: [
+          'Use the steel-ball applicator on pulse points and start with a small amount. Let the oil settle before adding another scent, and judge the dry-down on your own skin. This is general fragrance practice, not a product promise. Arees roll-ons are 8ml and Dahab roll-ons are 6ml, filled with alcohol-free concentrate as confirmed in the fragrance book.',
+          'Keep the cap closed and store the bottle away from heat and direct sunlight. If you layer with a spray, apply the oil first. No fixed number of hours is claimed; wear depends on the blend, skin type and amount applied.',
+        ],
+      },
+      {
         heading: 'Store Away From Heat and Light',
         paragraphs: [
           'Keep attar bottles tightly closed in a cool, dark place. Heat and direct sunlight can accelerate changes in the fragrance, especially in a warm climate. A cupboard away from the stove, bathroom and sunny windowsill is usually better than a display shelf.',
@@ -209,6 +216,14 @@ export const GUIDES = [
     updated: '2026-10-26',
     sections: [
       {
+        heading: 'How to Verify a Genuine Attar or Fragrance Oil Supplier',
+        paragraphs: [
+          'Ask for the exact oil name and fragrance family, written price tiers, pack sizes, and business documents. Our catalogue records family and notes per oil; where notes are absent they are marked MISSING rather than guessed. Designer names in the oil list indicate scent direction only — all oils are Arees interpretations.',
+          'Check GST registration for domestic orders and IEC documentation for export orders. A written quotation should confirm minimum order quantity, unit price, lead time, packing, shipping terms, payment terms and destination documents.',
+          'Confirmed formats: loose attar and fragrance oils from 100 g up to 10 kg, and branded Arees and Dahab roll-on packs from 6 pieces per brand. Alcohol-free is confirmed for the attar, oud and oil lines in our fragrance book; any other claim should be confirmed in writing.',
+        ],
+      },
+      {
         heading: 'Plan the Range Before the Price List',
         paragraphs: [
           'Start with the customers you already serve. A gift shop, a perfume counter and a regional distributor need different assortments. Build a small core range of proven scent families, then add a few distinctive oils that give your shelves a point of difference.',
@@ -272,6 +287,14 @@ export const GUIDES = [
     published: '2026-10-26',
     updated: '2026-10-26',
     sections: [
+      {
+        heading: 'How to Start a Perfume Business with Attars',
+        paragraphs: [
+          'Choose a scent family, pick a format (8ml Arees roll-ons, 6ml Dahab roll-ons, or loose oils from 100 g), decide your bottle, cap and pack requirements, then request a written quotation with minimums, lead time and documents. Private-label artwork, bottles, caps and packs are reviewed per order by the Chennai desk.',
+          'Confirmed building blocks: Arees 8ml and Dahab 6ml roll-ons; loose attar and fragrance oils from 100 g up to 10 kg; roll-on bottles, spray bottles, caps, pumps and display bottles; private-label labels and gift packs; GST invoice and IEC documentation. Branded roll-on packs start from 6 pieces per brand.',
+          'We do not claim third-party brand manufacturing, certifications or export destinations beyond the confirmed list.',
+        ],
+      },
       {
         heading: 'What Private Label Means',
         paragraphs: [
@@ -709,6 +732,14 @@ export const GUIDES = [
     published: '2026-11-02',
     updated: '2026-11-02',
     sections: [
+      {
+        heading: 'Where to Buy Oud Oil Online',
+        paragraphs: [
+          'Buy from a supplier that names the exact oud oil, records its family and notes, states pack sizes, and gives written tier prices and documents. Our confirmed catalogue lists Oud Kuwait 1st (resinous oud, smoke and dry woods), Oudh Omani and Shahi Oudh. Arees fragrance oils are alcohol-free concentrates as confirmed in the fragrance book.',
+          'Oud Kuwait 1st is listed at ₹3,000 / ₹7,000 / ₹11,000 / ₹20,000 for 100 g / 250 g / 500 g / 1 kg. Loose oils run from 100 g up to 10 kg; larger quantities are quoted per order. GST invoice and IEC documentation are available, with terms confirmed in writing.',
+          'Here "authentic" means the product is listed under its exact catalogue name and family — not that it is a third-party designer product. Where a designer name appears, it indicates scent direction only.',
+        ],
+      },
       {
         heading: 'What Exactly Is Oud?',
         paragraphs: [

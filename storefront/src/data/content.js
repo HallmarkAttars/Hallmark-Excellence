@@ -746,6 +746,11 @@ export const WHOLESALE = {
         'Loose attar and fragrance oil orders start at 100 g. Arees and Dahab have separate bulk rules, starting from 6 pieces depending on the brand and line. Each brand is priced independently.',
     },
     {
+      question: 'Can I get attar samples before a bulk order?',
+      answer:
+        'Our catalogue and fragrance book do not publish a sample policy for attars, fragrance oils or roll-on packs. Ask the Chennai wholesale desk on WhatsApp +91 98407 50467 for availability, quantity and any charges, and get the terms in writing before you plan a bulk order. Do not assume free samples.',
+    },
+    {
       question: 'What are the wholesale desk hours and lead time?',
       answer:
         'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday. Production and dispatch lead time is confirmed in the written quotation because it depends on the product mix, quantities and destination.',
