@@ -411,6 +411,14 @@ export const HIKMA_EXPORTS = {
   ],
   sections: [
     {
+      heading: 'Exporting Attars from India',
+      paragraphs: [
+        'Hikma Exports is the Chennai wholesale and export desk of Arees Perfumes and Dahab. We supply alcohol-free attars, oud and fragrance oils, 6ml and 8ml roll-on perfumes, bakhoor and perfume packaging to retailers, perfumers, distributors and export partners.',
+        'Confirmed export markets include UAE, Singapore, Malaysia, Sri Lanka, Saudi Arabia and the Maldives. Each quotation confirms minimum order quantity, unit price, lead time, packing, shipping terms, payment terms and destination documents. GST invoice and IEC documentation are available.',
+        'Share your destination country, product list, pack sizes, quantities, labelling requirements and preferred shipping terms. Loose oils start at 100 g; branded Arees and Dahab packs start from 6 pieces. Contact the Chennai desk on +91 98407 50467.',
+      ],
+    },
+    {
       heading: 'Hikma Perfumes: The Fragrance Identity of Hikma Exports',
       paragraphs: [
         'Hikma Perfumes is the name behind Hikma Exports\' wholesale fragrance supply. It covers traditional attars, concentrated oud and fragrance oils, ready-to-retail roll-ons, bakhoor and the packaging components needed to bring a fragrance line to market.',
@@ -663,6 +671,14 @@ export const WHOLESALE = {
   ],
   sections: [
     {
+      heading: 'Where to Buy Attar in Bulk for Resale',
+      paragraphs: [
+        'Retailers and distributors buy loose attar and fragrance oils from the Chennai wholesale desk. Loose oils start at 100 g and run up to 10 kg, with lower per-gram rates at 250 g, 500 g and 1 kg. Branded Arees 8ml and Dahab 6ml roll-on packs start from 6 pieces per brand; brands are priced separately.',
+        'Send your scent list, pack sizes and quantities on WhatsApp +91 98407 50467 or use the wholesale enquiry form. You receive a written quotation with GST invoice details, lead time and documentation.',
+        'Confirmed tiers: Arees 8ml MRP ₹60, 12+ ₹50, 120+ ₹46, 180+ ₹45, 216+ ₹43; Dahab 6ml MRP ₹40, 120+ ₹38, 180+ ₹37, 216+ ₹36. Loose oil example: Oud Kuwait 1st ₹3,000 / ₹7,000 / ₹11,000 / ₹20,000 at 100 g / 250 g / 500 g / 1 kg.',
+      ],
+    },
+    {
       heading: 'Wholesale Fragrance Supply for Trade Buyers',
       paragraphs: [
         'Our wholesale range covers ready-to-retail 6ml and 8ml roll-on attars, concentrated fragrance oils and attar bases, bakhoor, and glass packaging components. Retailers, perfume brands, gift shops and distributors can source multiple lines from one Chennai supplier.',
@@ -673,6 +689,7 @@ export const WHOLESALE = {
       heading: 'MOQ, Wholesale Desk Hours & Order Terms',
       paragraphs: [
         'Loose attar and fragrance oil orders start at 100 g. Arees and Dahab are separate brands with separate bulk rules; minimum quantities start from 6 pieces depending on the line.',
+        'Minimum order quantities: loose attar and fragrance oils start at 100 g, with larger tiers at 250 g, 500 g and 1 kg up to 10 kg. Branded Arees and Dahab roll-on packs start from 6 pieces per brand. Arees 8ml has a 12-piece minimum with MRP ₹60 and 12+ ₹50; Dahab 6ml is available from 6 pieces at MRP ₹40. Each brand is priced independently.',
         'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday. Production and dispatch lead time is confirmed in the quotation because it depends on the product mix, quantities and destination.',
         'GST invoicing is available for domestic orders. For export orders, IEC and destination-specific documentation are confirmed with the quotation.',
       ],

@@ -64,6 +64,20 @@
       "approved_by": "owner",
       "date": "2026-11-30",
       "note": "P-005 blocked: product pages are API-fed; no local copy file to edit."
+    },
+    {
+      "id": "APR-2026-12-02-01",
+      "action": "write",
+      "rows": ["P-008", "P-009", "P-010", "P-011", "P-012"],
+      "approved_by": "owner",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "APR-2026-12-02-02",
+      "action": "publish",
+      "rows": ["P-008", "P-009", "P-010", "P-011", "P-012"],
+      "approved_by": "owner",
+      "date": "2026-12-02"
     }
   ],
   "processed": {

@@ -51,6 +51,13 @@ export const CATEGORY_CONTENT = {
           CTA_LINE,
         ],
       },
+      {
+        heading: 'Wholesale Bakhoor for Retailers',
+        paragraphs: [
+          'The Arees bakhoor range has six confirmed 50g scents: Ameer Al Oudh (regal agarwood, warm spice, amber woods), Bait Al Oud (oud-forward, resinous, softly smoky), Bait Alzawaj (celebratory amber and sweet resin), Ad Dawli (warm spice, amber, smooth woods), Jannathul Firdous (floral-fruity over warm musk) and Noora (powdery floral-musk, soft amber).',
+          'Retail pricing is ₹220 per 50g pack or three for ₹660. Wholesale tiers are 12+ packs at ₹200, 24+ at ₹195 and 36+ at ₹180 per pack. Minimums, rates, lead time and documents are confirmed in writing per enquiry.',
+        ],
+      },
     ],
     relatedGuides: [
       { label: 'Read the full bakhoor guide', to: '/guides/bakhoor-guide' },
@@ -91,6 +98,14 @@ export const CATEGORY_CONTENT = {
         paragraphs: [
           'Fragrance oils here are alcohol-free concentrates - the liquids we fill into roll-ons and retail bottles, sold exactly as blended. Scents run the full spread: florals such as rose and jasmine, dry sandalwood-type woods, ambers, resins, musks, gourmand and fresh lines.',
           'Because they are concentrates, a little goes a long way on skin, and the same oil can be diluted for soaps, candles, incense sticks and cosmetics by makers.',
+        ],
+      },
+      {
+        heading: 'How to Choose a Wholesale Fragrance Oil Supplier',
+        paragraphs: [
+          'Ask for the exact oil name, confirmed family, scent notes, pack sizes and written price tiers. Our catalogue records these per oil; where notes are absent they are marked MISSING rather than guessed. Every Arees fragrance oil is an alcohol-free concentrate, as confirmed in the fragrance book.',
+          'Confirmed tier examples: Oud Kuwait 1st ₹3,000 / ₹7,000 / ₹11,000 / ₹20,000 at 100 g / 250 g / 500 g / 1 kg; Musk Rizali Extreme ₹1,400 / ₹3,300 / ₹6,250 / ₹12,000; Nazneen ₹525 / ₹1,100 / ₹1,900 / ₹3,500. Loose oils are supplied from 100 g up to 10 kg.',
+          'Ask the Chennai desk to confirm lead time, GST invoice and export documents in writing before you order.',
         ],
       },
       {
