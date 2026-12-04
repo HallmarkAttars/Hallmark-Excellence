@@ -387,6 +387,47 @@ describe('ProductDetail Component Pricing & Variant Logic', () => {
     expect(policy).toBeTruthy()
   })
 
+  it('hides the Brand spec and uses the approved authenticity copy for category products', async () => {
+    getProductById.mockResolvedValueOnce({
+      ...mockSampleProduct,
+      id: 12,
+      name: 'Generic Attar',
+      brand_id: null,
+      brand_name: null,
+    })
+
+    const { container } = renderProductDetail()
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: 'Generic Attar' })).toBeTruthy()
+    })
+
+    const specs = container.querySelector('.pd-specs-grid')
+    expect(specs).toBeTruthy()
+    const labels = Array.from(specs.querySelectorAll('.pd-spec-label')).map((el) => el.textContent)
+    expect(labels).not.toContain('Brand')
+    expect(specs.textContent).toContain('Alcohol-Free Perfume Oil / Attar')
+    expect(specs.textContent).toContain('George Town, Chennai - 600001, Tamil Nadu')
+    expect(specs.textContent).not.toContain('Mannadi')
+
+    const fulfilment = container.querySelector('.pd-fulfilment')
+    expect(fulfilment.textContent).toContain('From our Chennai store')
+    expect(fulfilment.textContent).not.toContain('Mannadi')
+  })
+
+  it('keeps the Brand spec link for branded products', async () => {
+    const { container } = renderProductDetail()
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: 'Royal Musk' })).toBeTruthy()
+    })
+
+    const specs = container.querySelector('.pd-specs-grid')
+    const labels = Array.from(specs.querySelectorAll('.pd-spec-label')).map((el) => el.textContent)
+    expect(labels).toContain('Brand')
+    expect(container.querySelector('.pd-specs-grid a[href="/brand/arees"]')).toBeTruthy()
+  })
+
   it('shows the selected quantity against its bulk milestone (24 → 120 → 36 → 180 → 60 → 72 → 216 → 96)', async () => {
     const areesBrand = {
       id: 'brand-arees',

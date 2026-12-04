@@ -985,18 +985,16 @@ export default function ProductDetail({ onAddToCart }) {
         <div className="pd-specs-grid">
           <div className="pd-spec-item">
             <span className="pd-spec-label">Fragrance Formulation</span>
-            <span className="pd-spec-value">100% Alcohol-Free Pure Perfume Oil / Attar</span>
+            <span className="pd-spec-value">Alcohol-Free Perfume Oil / Attar</span>
           </div>
-          <div className="pd-spec-item">
-            <span className="pd-spec-label">Brand</span>
-            <span className="pd-spec-value">
-              {product.brand_name ? (
+          {product.brand_name && (
+            <div className="pd-spec-item">
+              <span className="pd-spec-label">Brand</span>
+              <span className="pd-spec-value">
                 <Link to={brandPath}>{brandTitle}</Link>
-              ) : (
-                'Arees Perfumes'
-              )}
-            </span>
-          </div>
+              </span>
+            </div>
+          )}
           {catTitle && (
             <div className="pd-spec-item">
               <span className="pd-spec-label">Category</span>
@@ -1017,7 +1015,7 @@ export default function ProductDetail({ onAddToCart }) {
           </div>
           <div className="pd-spec-item">
             <span className="pd-spec-label">Boutique Origin</span>
-            <span className="pd-spec-value">Mannadi, George Town, Chennai - 600001, Tamil Nadu</span>
+            <span className="pd-spec-value">George Town, Chennai - 600001, Tamil Nadu</span>
           </div>
         </div>
 
@@ -1026,7 +1024,7 @@ export default function ProductDetail({ onAddToCart }) {
         <div className="pd-fulfilment">
           <div className="pd-fulfilment-item">
             <span className="pd-fulfilment-label">Dispatch</span>
-            <span>From our Mannadi, Chennai store — timing depends on stock and packing, and we contact you if there is an expected delay.</span>
+            <span>From our Chennai store — timing depends on stock and packing, and we contact you if there is an expected delay.</span>
           </div>
           <div className="pd-fulfilment-item">
             <span className="pd-fulfilment-label">Delivery</span>
