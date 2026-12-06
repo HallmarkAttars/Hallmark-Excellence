@@ -135,13 +135,31 @@
 }
 
 .guide-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
   margin-bottom: 18px;
   color: var(--charcoal-soft);
   font-size: 0.82rem;
+}
+
+.guide-breadcrumb > ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.guide-breadcrumb > ol > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guide-breadcrumb > ol > li + li::before {
+  content: "/" / "";
+  opacity: 0.55;
 }
 
 .guide-breadcrumb a {
@@ -151,6 +169,25 @@
 
 .guide-breadcrumb a:hover {
   text-decoration: underline;
+}
+
+.guide-breadcrumb a:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.guide-breadcrumb a[aria-current="page"] {
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+@media (forced-colors: active) {
+  .guide-breadcrumb a[aria-current="page"] {
+    text-decoration: underline;
+  }
 }
 
 .guide-meta {

@@ -35,20 +35,36 @@ function removeMeta(attrName, attrValue) {
 }
 
 function setOrCreateJsonLd(schema) {
-  const existing = document.head.querySelectorAll('script[type="application/ld+json"][data-seo="true"]')
+  const existing = [...document.head.querySelectorAll('script[type="application/ld+json"][data-seo="true"]')]
+  const schemas = schema
+    ? (Array.isArray(schema) ? schema.filter(Boolean) : [schema])
+    : []
+  const serialized = schemas.map((item) => JSON.stringify(item))
+
+  // Skip DOM churn when the head already contains the exact same JSON-LD set
+  // (e.g. matching server-rendered / index.html schemas on initial mount).
+  if (
+    existing.length === serialized.length &&
+    existing.every((node, i) => {
+      try {
+        return JSON.stringify(JSON.parse(node.textContent || '')) === serialized[i]
+      } catch {
+        return false
+      }
+    })
+  ) {
+    return
+  }
+
   existing.forEach((node) => node.remove())
+  if (serialized.length === 0) return
 
-  if (!schema) return
-
-  const schemas = Array.isArray(schema) ? schema.filter(Boolean) : [schema]
-  if (schemas.length === 0) return
-
-  schemas.forEach((item, index) => {
+  serialized.forEach((json, index) => {
     const script = document.createElement('script')
     script.type = 'application/ld+json'
     script.setAttribute('data-seo', 'true')
     script.setAttribute('data-index', String(index))
-    script.textContent = JSON.stringify(item)
+    script.textContent = json
     document.head.appendChild(script)
   })
 }

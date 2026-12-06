@@ -32,17 +32,29 @@
   opacity: 1;
 }
 
-/* Outgoing slide (bottom layer during crossfade) — keeps running its motion */
+/* Outgoing slide (bottom layer during transition) — glides out subtly */
 .cinematic-hero-slide--outgoing {
   z-index: 1;
   opacity: 1;
 }
+.cinematic-hero-slide--outgoing-next {
+  animation: cinematic-slide-out-next var(--fade-duration, 1400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cinematic-hero-slide--outgoing-prev {
+  animation: cinematic-slide-out-prev var(--fade-duration, 1400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 
-/* Incoming slide (top layer during crossfade) — smoothly dissolves in */
+/* Incoming slide (top layer during transition) — smooth directional glide + dissolve */
 .cinematic-hero-slide--incoming {
   z-index: 2;
   opacity: 0;
-  animation: cinematic-fade-in var(--fade-duration, 1800ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: cinematic-fade-in var(--fade-duration, 1400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cinematic-hero-slide--incoming-next {
+  animation: cinematic-slide-in-next var(--fade-duration, 1400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cinematic-hero-slide--incoming-prev {
+  animation: cinematic-slide-in-prev var(--fade-duration, 1400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cinematic-fade-in {
@@ -51,6 +63,50 @@
   }
   100% {
     opacity: 1;
+  }
+}
+
+@keyframes cinematic-slide-in-next {
+  0% {
+    opacity: 0;
+    transform: translate3d(4.5%, 0, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cinematic-slide-out-next {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translate3d(-3%, 0, 0) scale(0.985);
+  }
+}
+
+@keyframes cinematic-slide-in-prev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-4.5%, 0, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cinematic-slide-out-prev {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translate3d(3%, 0, 0) scale(0.985);
   }
 }
 

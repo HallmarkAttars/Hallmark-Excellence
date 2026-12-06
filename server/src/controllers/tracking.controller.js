@@ -98,15 +98,12 @@ function toSafeTrackingOrder(row) {
     payment_method: row.payment_method || 'Cash On Delivery',
     payment_status: row.payment_status || 'Pending',
     items,
-    // BILL-TO fields so the customer's own invoice can be rendered from the
-    // resolved order (tracking / view-order). Only the resolved order's own
-    // saved data — never another customer's, never admin/internal fields.
-    customer_name: notesInfo.customer_name || '',
-    phone: notesInfo.phone || '',
-    email: notesInfo.email || '',
-    address: notesInfo.address || '',
-    pincode: notesInfo.pincode || '',
-    locality: notesInfo.locality || '',
+    // Mask customer name and omit sensitive PII (phone, email, street address,
+    // locality, pincode) on single-factor public tracking lookups so an
+    // unauthenticated caller cannot harvest customer contact/address details.
+    customer_name: notesInfo.customer_name
+      ? String(notesInfo.customer_name).trim().split(/\s+/)[0]
+      : '',
     city: notesInfo.city || '',
     state: notesInfo.state || '',
   }

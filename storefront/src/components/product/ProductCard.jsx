@@ -148,6 +148,8 @@ export default function ProductCard({
               srcSet={cloudinarySrcSet(product.image, [300, 450, 600, 900], { quality: 'eco' })}
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               alt={`${product.name} | ${product.brand_name || 'Arees Perfumes'}`}
+              width={600}
+              height={450}
               loading={priority ? 'eager' : 'lazy'}
               fetchpriority={priority ? 'high' : undefined}
               decoding="async"

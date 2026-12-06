@@ -136,7 +136,7 @@ describe('CinematicHero Component', () => {
     expect(mobileSource.getAttribute('srcset')).toBe('/brand-a-mobile.webp')
   })
 
-  it('falls back to the curated catalogue hero instead of database imagery', () => {
+  it('falls back to the curated brand-product hero instead of database imagery', () => {
     const { container } = render(
       <MemoryRouter>
         <CinematicHero />
@@ -144,64 +144,65 @@ describe('CinematicHero Component', () => {
     )
 
     const img = container.querySelector(
-      '.cinematic-hero-slide--active .cinematic-showcase-art'
+      '.cinematic-hero-slide--active .cinematic-hero-img'
     )
-    expect(img.getAttribute('src')).toBe('/hero/rollon-8ml.webp')
+    expect(img.getAttribute('src')).toBe('/hero/hero-attars.webp')
 
     const mobileSource = container.querySelector(
-      '.cinematic-hero-slide--active .cinematic-showcase-picture source[media]'
+      '.cinematic-hero-slide--active .cinematic-hero-picture source[media]'
     )
-    expect(mobileSource.getAttribute('srcset')).toBe('/hero/rollon-8ml-mobile.webp')
+    expect(mobileSource.getAttribute('srcset')).toBe('/hero/hero-attars-mobile.webp')
   })
 
-  it('renders the curated hero as framed showcase slides', () => {
+  it('renders the curated hero as full-bleed editorial photo slides with kicker', () => {
     const { container } = render(
       <MemoryRouter>
         <CinematicHero />
       </MemoryRouter>
     )
 
-    expect(container.querySelector('.hero--showcase')).toBeTruthy()
-    expect(container.querySelector('.cinematic-showcase')).toBeTruthy()
+    expect(container.querySelector('.hero--photo')).toBeTruthy()
+    expect(container.querySelector('.hero-slide-kicker')).toBeTruthy()
 
     const img = container.querySelector(
-      '.cinematic-hero-slide--active .cinematic-showcase-art'
+      '.cinematic-hero-slide--active .cinematic-hero-img'
     )
     expect(img).toBeTruthy()
-    expect(img.getAttribute('src')).toBe('/hero/rollon-8ml.webp')
+    expect(img.getAttribute('src')).toBe('/hero/hero-attars.webp')
     expect(img.getAttribute('fetchpriority')).toBe('high')
     expect(img.style.getPropertyValue('--hero-mobile-focus')).toBe('50% 42%')
 
     const mobileSource = container.querySelector(
-      '.cinematic-hero-slide--active .cinematic-showcase-picture source[media]'
+      '.cinematic-hero-slide--active .cinematic-hero-picture source[media]'
     )
-    expect(mobileSource.getAttribute('srcset')).toBe('/hero/rollon-8ml-mobile.webp')
+    expect(mobileSource.getAttribute('srcset')).toBe('/hero/hero-attars-mobile.webp')
   })
 
-  it('renders slide controls and links the active slide to its page', () => {
+  it('renders named slide controls with progress bar and links the active slide to its page', () => {
     const { container } = render(
       <MemoryRouter>
         <CinematicHero />
       </MemoryRouter>
     )
 
-    // Stretched whole-slide link points at the first graphic's page.
+    // Stretched whole-slide link points at the first collection page.
     const slideLink = container.querySelector('.hero-slide-link')
     expect(slideLink).toBeTruthy()
     expect(slideLink.getAttribute('href')).toBe('/brand/arees')
-    expect(slideLink.getAttribute('aria-label')).toMatch(/Arees 8ml Roll-On/i)
+    expect(slideLink.getAttribute('aria-label')).toMatch(/Arees 8ml/i)
 
-    // One dot per curated slide; the first is current.
+    // Four named slide tabs; first is active with progress bar.
     const dots = container.querySelectorAll('.hero-dot')
-    expect(dots).toHaveLength(5)
+    expect(dots).toHaveLength(4)
     expect(dots[0].classList.contains('is-active')).toBe(true)
+    expect(dots[0].querySelector('.hero-dot-progress')).toBeTruthy()
 
     // Arrow buttons exist (hidden on mobile via CSS, still in the DOM).
     expect(screen.getByRole('button', { name: /previous slide/i })).toBeTruthy()
     expect(screen.getByRole('button', { name: /next slide/i })).toBeTruthy()
   })
 
-  it('jumps to a slide via its dot and updates the slide link', () => {
+  it('jumps to a slide via its tab with directional animation and updates the slide link', () => {
     const { container } = render(
       <MemoryRouter>
         <CinematicHero />
@@ -210,20 +211,36 @@ describe('CinematicHero Component', () => {
 
     const dots = container.querySelectorAll('.hero-dot')
     act(() => {
-      dots[3].click()
+      dots[2].click()
     })
 
     expect(
       container
-        .querySelector('.cinematic-hero-slide--active .cinematic-showcase-art')
+        .querySelector('.cinematic-hero-slide--active .cinematic-hero-img')
         .getAttribute('src')
-    ).toBe('/hero/luxury-12ml.webp')
+    ).toBe('/hero/hero-luxury-oud.webp')
+    expect(
+      container.querySelector('.cinematic-hero-slide--incoming-next')
+    ).toBeTruthy()
     expect(container.querySelector('.hero-slide-link').getAttribute('href')).toBe(
-      '/brand/arees-12ml'
+      '/brand/arees-luxury'
     )
+
+    // Moving backwards triggers the reverse directional animation.
+    act(() => {
+      dots[1].click()
+    })
+    expect(
+      container.querySelector('.cinematic-hero-slide--incoming-prev')
+    ).toBeTruthy()
+    expect(
+      container
+        .querySelector('.cinematic-hero-slide--active .cinematic-hero-img')
+        .getAttribute('src')
+    ).toBe('/hero/hero-bakhoor.webp')
   })
 
-  it('cycles through the five curated catalogue graphics with crossfade', () => {
+  it('cycles through the four curated brand-product slides with crossfade', () => {
     const { container } = render(
       <MemoryRouter>
         <CinematicHero displayDuration={7000} fadeDuration={1800} />
@@ -231,17 +248,16 @@ describe('CinematicHero Component', () => {
     )
 
     const expectedSlides = [
-      '/hero/rollon-8ml.webp',
-      '/hero/bakhoor.webp',
-      '/hero/bulk-1kg.webp',
-      '/hero/luxury-12ml.webp',
-      '/wholesale/rollon-bottle-range.webp',
+      '/hero/hero-attars.webp',
+      '/hero/hero-bakhoor.webp',
+      '/hero/hero-luxury-oud.webp',
+      '/hero/hero-wholesale.webp',
     ]
 
     for (let i = 0; i < expectedSlides.length; i += 1) {
       expect(
         container
-          .querySelector('.cinematic-hero-slide--active .cinematic-showcase-art')
+          .querySelector('.cinematic-hero-slide--active .cinematic-hero-img')
           .getAttribute('src')
       ).toBe(expectedSlides[i])
 
@@ -250,10 +266,10 @@ describe('CinematicHero Component', () => {
       })
     }
 
-    // After the last slide the rotation loops back to the first graphic.
+    // After the last slide the rotation loops back to the first slide.
     expect(
       container
-        .querySelector('.cinematic-hero-slide--active .cinematic-showcase-art')
+        .querySelector('.cinematic-hero-slide--active .cinematic-hero-img')
         .getAttribute('src')
     ).toBe(expectedSlides[0])
   })

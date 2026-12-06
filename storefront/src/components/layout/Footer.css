@@ -9,6 +9,9 @@
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
+  /* Strictly below-the-fold: skip off-screen layout/paint while reserving space. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 480px;
 }
 
 /* Centered content container (never stretches full monitor) */

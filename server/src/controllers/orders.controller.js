@@ -1,3 +1,4 @@
+const crypto = require('crypto')
 const supabase = require('../config/supabase')
 const { sendOrderEmails, sendOrderStatusEmail } = require('../services/orderEmailService')
 const { sendOrderStatusWhatsApp } = require('../services/whatsappStatusService')
@@ -25,9 +26,15 @@ const {
 const { assertMinimumPieceQuantity } = require('../utils/orderMinimums')
 
 function generateOrderNumber() {
-  const randomSixDigits = Math.floor(100000 + Math.random() * 900000)
+  const randomSixDigits = crypto.randomInt(100000, 1000000)
   return `ORD-${randomSixDigits}`
 }
+
+// Bounded 24h in-memory cache for Indian PIN code lookups so repeated
+// checkouts don't hammer api.postalpincode.in.
+const PINCODE_CACHE_TTL_MS = 24 * 60 * 60 * 1000
+const PINCODE_CACHE_MAX = 2000
+const pincodeCache = new Map()
 
 // Round monetary values to 2 decimals (the orders table stores numeric(10,2)).
 function round2(n) {
@@ -117,6 +124,12 @@ async function lookupPincode(req, res) {
       return res.status(400).json({ error: 'Enter a valid 6-digit PIN code.' })
     }
 
+    const cached = pincodeCache.get(pincode)
+    if (cached && cached.expiresAt > Date.now()) {
+      res.setHeader('Cache-Control', 'public, max-age=86400')
+      return res.json(cached.payload)
+    }
+
     const upstream = await fetch(`https://api.postalpincode.in/pincode/${pincode}`, {
       // Never let a hanging upstream stall the checkout lookup.
       signal: AbortSignal.timeout(8000),
@@ -137,14 +150,23 @@ async function lookupPincode(req, res) {
       country: o.Country || 'India',
     }))
 
-    return res.json({
+    const payload = {
       pincode,
       status: localities.length ? 'found' : 'not_found',
       localities,
       city: localities[0]?.district || '',
       state: localities[0]?.state || '',
       country: localities[0]?.country || 'India',
-    })
+    }
+
+    if (pincodeCache.size >= PINCODE_CACHE_MAX) {
+      const oldestKey = pincodeCache.keys().next().value
+      if (oldestKey !== undefined) pincodeCache.delete(oldestKey)
+    }
+    pincodeCache.set(pincode, { payload, expiresAt: Date.now() + PINCODE_CACHE_TTL_MS })
+    res.setHeader('Cache-Control', 'public, max-age=86400')
+
+    return res.json(payload)
   } catch (err) {
     console.error('lookupPincode error:', err)
     return res.status(502).json({ error: 'Unable to verify this PIN code. Please try again.' })

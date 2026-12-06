@@ -52,20 +52,55 @@
 .js .page-heading > *:nth-child(2) { animation-delay: 80ms; }
 .js .page-heading > *:nth-child(3) { animation-delay: 160ms; }
 
-/* ---------- Route page transition (subtle, 200–300ms) ----------
-   Opacity ONLY — deliberately no transform. animation-fill-mode: both
-   keeps the final keyframe applied after the animation ends, and a
-   persisted transform (even the identity matrix a transform→none
-   interpolation computes to) establishes a containing block. That
-   re-anchors every position:fixed descendant — the product page's
-   sticky Add to Cart bar, Shop's filter drawer, Quick View, the Brand
-   menu — to the page instead of the viewport. Fade alone avoids this. */
+/* ---------- Route / next-page transition (320ms editorial glide + gold sweep) ----------
+   IMPORTANT: `.page-fade` uses `animation-fill-mode: backwards` (NOT `both` or
+   `forwards`). When the 320ms animation completes, the browser completely
+   releases `transform` so no containing block persists and every `position:fixed`
+   descendant (sticky mobile Add-to-Cart bar, filter drawer, Quick View) stays
+   anchored to the viewport. */
 @keyframes page-enter {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 .js .page-fade {
-  animation: page-enter 0.28s ease-out both;
+  animation: page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Brushed-gold top route-progress shimmer on every next-page navigation */
+@keyframes route-bar-sweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.95;
+  }
+  65% {
+    transform: scaleX(0.86);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.route-transition-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 999;
+  pointer-events: none;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--gold-deep, #8A6626), var(--gold-light, #C69A4B), #F1E4CC);
+  opacity: 0;
+}
+.js .route-transition-bar {
+  animation: route-bar-sweep 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* ---------- Hero entrance (above the fold, mount-time stagger) ---------- */
@@ -131,6 +166,7 @@
   .js .fade-up,
   .js .page-heading > *,
   .js .page-fade,
+  .js .route-transition-bar,
   .js .hero-reveal,
   .js .hero-bg-anim,
   .js .success-fade,

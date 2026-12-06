@@ -2,6 +2,9 @@
 .customer-love-section {
   padding: 34px 0 44px;
   background: var(--cream-deep);
+  /* Strictly below-the-fold: skip off-screen layout/paint while reserving space. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 380px;
 }
 
 .customer-love-head {

@@ -70,15 +70,15 @@ async function login(req, res) {
       return res.status(401).json({ error: 'Invalid email or password.' })
     }
 
-    // Deactivated employees must NOT be able to sign in. (A deleted account
-    // is simply "not found" above; a deactivated one gets an explicit notice.)
-    if (admin.is_active === false) {
-      return res.status(403).json({ error: 'Your account has been deactivated. Contact an administrator.' })
-    }
-
     const passwordMatches = await bcrypt.compare(password, admin.password_hash)
     if (!passwordMatches) {
       return res.status(401).json({ error: 'Invalid email or password.' })
+    }
+
+    // Check deactivation ONLY after verifying the password so an unauthenticated
+    // caller cannot enumerate deactivated admin accounts by email alone.
+    if (admin.is_active === false) {
+      return res.status(403).json({ error: 'Your account has been deactivated. Contact an administrator.' })
     }
 
     const name = [admin.first_name, admin.last_name].filter(Boolean).join(' ') || admin.email

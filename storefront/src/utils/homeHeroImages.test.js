@@ -2,53 +2,51 @@ import { describe, it, expect } from 'vitest'
 import { buildHomeHeroImages } from './homeHeroImages'
 
 describe('buildHomeHeroImages', () => {
-  it('returns the five supplied catalogue graphics in a fixed order', () => {
+  it('returns the four brand-authentic product hero slides in fixed order', () => {
     const images = buildHomeHeroImages()
 
-    expect(images).toHaveLength(5)
+    expect(images).toHaveLength(4)
     expect(images.map((img) => img.src)).toEqual([
-      '/hero/rollon-8ml.webp',
-      '/hero/bakhoor.webp',
-      '/hero/bulk-1kg.webp',
-      '/hero/luxury-12ml.webp',
-      '/wholesale/rollon-bottle-range.webp',
+      '/hero/hero-attars.webp',
+      '/hero/hero-bakhoor.webp',
+      '/hero/hero-luxury-oud.webp',
+      '/hero/hero-wholesale.webp',
     ])
     expect(images.map((img) => img.brandName)).toEqual([
-      'Arees 8ml Roll-On',
+      'Arees 8ml & Dahab Roll-Ons',
       'Arees Bakhoor',
-      'Arees 1kg Bulk',
-      'Arees 12ml',
-      'Arees Roll-On Range',
+      'Arees Luxury 12ml',
+      'Arees 1kg Bulk Oils',
     ])
   })
 
-  it('starts with the supplied 8ml roll-on graphic and its mobile asset', () => {
+  it('starts with the roll-on attars hero and its mobile asset', () => {
     const [first] = buildHomeHeroImages()
 
-    expect(first.src).toBe('/hero/rollon-8ml.webp')
-    expect(first.mobileWebp).toBe('/hero/rollon-8ml-mobile.webp')
+    expect(first.src).toBe('/hero/hero-attars.webp')
+    expect(first.mobileWebp).toBe('/hero/hero-attars-mobile.webp')
   })
 
-  it('uses only local supplied assets', () => {
+  it('uses only local optimized WebP assets', () => {
     const images = buildHomeHeroImages()
 
     for (const image of images) {
-      expect(image.src.startsWith('/')).toBe(true)
+      expect(image.src.startsWith('/hero/')).toBe(true)
       expect(image.src.endsWith('.webp')).toBe(true)
-      expect(image.mobileWebp.startsWith('/')).toBe(true)
+      expect(image.mobileWebp.startsWith('/hero/')).toBe(true)
       expect(image.mobileWebp.endsWith('.webp')).toBe(true)
       expect(image.src).not.toContain('unsplash')
       expect(image.mobileWebp).not.toContain('unsplash')
     }
   })
 
-  it('renders every slide as a framed showcase that preserves the baked-in artwork', () => {
+  it('renders every slide as a full-bleed photo banner with cover fit', () => {
     const images = buildHomeHeroImages()
 
     for (const image of images) {
-      expect(image.layout).toBe('showcase')
-      expect(image.fit).toBe('contain')
-      expect(image.mobileFit).toBe('contain')
+      expect(image.layout).toBe('photo')
+      expect(image.fit).toBe('cover')
+      expect(image.mobileFit).toBe('cover')
       expect(image.duration).toBe(6000)
     }
   })
@@ -59,8 +57,7 @@ describe('buildHomeHeroImages', () => {
     expect(images.map((img) => img.href)).toEqual([
       '/brand/arees',
       '/brand/bakhoor',
-      '/wholesale',
-      '/brand/arees-12ml',
+      '/brand/arees-luxury',
       '/wholesale',
     ])
 
@@ -69,7 +66,7 @@ describe('buildHomeHeroImages', () => {
     }
   })
 
-  it('supplies focal points, alt text and uniform brightness per slide', () => {
+  it('supplies focal points, kickers, short labels, alt text and uniform brightness per slide', () => {
     for (const image of buildHomeHeroImages()) {
       expect(image.focus).toMatch(/^\d+% \d+%$/)
       expect(image.mobileFocus).toMatch(/^\d+% \d+%$/)
@@ -77,12 +74,14 @@ describe('buildHomeHeroImages', () => {
       expect(image.brightness).toBeGreaterThan(0)
       expect(image.alt.length).toBeGreaterThan(0)
       expect(image.brandName.length).toBeGreaterThan(0)
+      expect(image.shortLabel.length).toBeGreaterThan(0)
+      expect(image.kicker.length).toBeGreaterThan(0)
     }
   })
 
   it('returns fresh copies so consumers cannot mutate the curated set', () => {
     const first = buildHomeHeroImages()
     first[1].src = '/mutated.webp'
-    expect(buildHomeHeroImages()[1].src).toBe('/hero/bakhoor.webp')
+    expect(buildHomeHeroImages()[1].src).toBe('/hero/hero-bakhoor.webp')
   })
 })

@@ -51,13 +51,16 @@ app.use((req, res, next) => {
 // browser works no matter which host the visitor uses; env vars remain the
 // source of truth for custom/local deployments.
 const allowedOrigins = [
-  process.env.FRONTEND_URL,
-  'https://areesperfumes.in',
-  'https://www.areesperfumes.in',
-  'https://admin3210.areesperfumes.in',
-  process.env.ADMIN_URL,
-  'https://admin3210.areesperfumes.in',
-].filter(Boolean)
+  ...new Set(
+    [
+      process.env.FRONTEND_URL,
+      'https://areesperfumes.in',
+      'https://www.areesperfumes.in',
+      'https://admin3210.areesperfumes.in',
+      process.env.ADMIN_URL,
+    ].filter(Boolean)
+  ),
+]
 
 // Vercel preview deployments get random subdomains (e.g.
 // my-app-git-fix-1a2b3c.vercel.app) that aren't in .env. They are OPT-IN:
@@ -86,12 +89,17 @@ app.use(
       // Allow Vercel previews only when explicitly enabled.
       if (allowVercelPreviews && vercelPreviewPattern.test(origin)) return callback(null, true)
 
-      // In dev, allow any localhost:port origin (handles --host 0.0.0.0)
-      if (/^https?:\/\/localhost:\d+$/.test(origin) || /^https?:\/\/127\.0\.0\.1:\d+$/.test(origin)) {
+      // In non-production only, allow any localhost:port origin (handles --host 0.0.0.0)
+      if (
+        process.env.NODE_ENV !== 'production' &&
+        (/^https?:\/\/localhost:\d+$/.test(origin) || /^https?:\/\/127\.0\.0\.1:\d+$/.test(origin))
+      ) {
         return callback(null, true)
       }
 
-      return callback(new Error('Not allowed by CORS'))
+      const corsErr = new Error('Not allowed by CORS')
+      corsErr.status = 403
+      return callback(corsErr)
     },
   })
 )
@@ -131,6 +139,9 @@ app.use((req, res) => {
 
 // --- Global error handler ---------------------------------------------------
 app.use((err, req, res, next) => {
+  if (err && err.status === 403 && err.message === 'Not allowed by CORS') {
+    return res.status(403).json({ error: 'Not allowed by CORS' })
+  }
   console.error(err.stack)
   res.status(500).json({ error: 'Internal server error' })
 })

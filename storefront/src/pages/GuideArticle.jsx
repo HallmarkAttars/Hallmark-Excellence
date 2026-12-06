@@ -36,12 +36,16 @@ export default function GuideArticle() {
       />
 
       <header className="page-heading guide-article-heading">
-        <nav className="guide-breadcrumb" aria-label="Breadcrumb">
-          <Link to="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <Link to="/guides">Guides</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{guide.category}</span>
+        <nav className="guide-breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/guides">Guides</Link></li>
+            <li>
+              <Link to={`/guides/${guide.slug}`} aria-current="page">
+                {guide.category}
+              </Link>
+            </li>
+          </ol>
         </nav>
         <p className="eyebrow">{guide.category}</p>
         <h1>{guide.title}</h1>

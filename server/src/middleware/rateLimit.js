@@ -92,6 +92,15 @@ const reviewReadLimiter = makeLimiter({
   keyGenerator: async (req) => clientKey(req),
 })
 
+// --- GET /api/pincode/:pincode ----------------------------------------------
+// Public proxy to api.postalpincode.in — throttle per IP so scripted abuse
+// cannot get the server's outbound IP banned by the upstream postal service.
+const pincodeLimiter = makeLimiter({
+  windowMs: 10 * 60 * 1000,
+  limit: 60,
+  keyGenerator: async (req) => clientKey(req),
+})
+
 module.exports = {
   loginIpLimiter,
   loginEmailLimiter,
@@ -99,4 +108,5 @@ module.exports = {
   trackingLimiter,
   reviewLimiter,
   reviewReadLimiter,
+  pincodeLimiter,
 }

@@ -11,7 +11,7 @@ import SkeletonCategoryGrid from '../components/skeleton/SkeletonCategoryGrid'
 import SkeletonCollectionBanner from '../components/skeleton/SkeletonCollectionBanner'
 import SkeletonProductGrid from '../components/skeleton/SkeletonProductGrid'
 import { getCategories, getBrands, getFeaturedProducts } from '../services/mockApi'
-import { HOME_CATEGORIES, HOME_BRANDS } from '../data/content'
+import { HOME_CATEGORIES, HOME_BRANDS, HOME_FAQS } from '../data/content'
 import { sortBrandsByDisplayOrder } from '../utils/brandOrder'
 import { useMobileBrandStack } from '../hooks/useMobileBrandStack'
 import SEO from '../components/seo/SEO'
@@ -21,6 +21,7 @@ import {
   buildOrganizationSchema,
   buildWebSiteSchema,
   buildLocalBusinessSchema,
+  buildFAQSchema,
 } from '../utils/seo'
 
 // Below-the-fold, JS-heavy sections are lazy-loaded so their code stays out
@@ -119,11 +120,16 @@ export default function Home() {
   // hand CinematicHero a new array identity (which would reset its slides).
   const heroImages = useMemo(() => buildHomeHeroImages(), [])
 
-  const homeSchema = [
-    buildOrganizationSchema(),
-    buildWebSiteSchema(),
-    buildLocalBusinessSchema(),
-  ]
+  const homeSchema = useMemo(
+    () =>
+      [
+        buildOrganizationSchema(),
+        buildWebSiteSchema(),
+        buildLocalBusinessSchema(),
+        buildFAQSchema(HOME_FAQS),
+      ].filter(Boolean),
+    []
+  )
 
   return (
     <div>

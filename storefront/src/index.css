@@ -104,6 +104,8 @@ input,
 textarea,
 select {
   font-family: var(--font-primary);
+  /* Normalize fallback font x-height to Plus Jakarta Sans during webfont swap to prevent CLS. */
+  font-size-adjust: from-font;
 }
 
 .numeric,

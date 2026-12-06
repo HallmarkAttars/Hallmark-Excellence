@@ -65,17 +65,19 @@ function RouteFallback() {
   )
 }
 
-// Very subtle page-content fade on every route change (200–300ms, opacity
-// only — NO transform, see animations.css: a persisted transform creates a
-// containing block that breaks position:fixed descendants like the sticky
-// mobile Add-to-Cart bar). Keying by pathname remounts the current page so
-// the fade replays on navigation — browser back/forward is unaffected, no
-// routes or duplicate pages are created, and reduced-motion users get no
-// movement.
+// Smooth next-page transition on every route change:
+//   1. A subtle brushed-gold top progress bar sweeps across the viewport on
+//      navigation for immediate tactile feedback.
+//   2. `.page-fade` runs an entrance fade + gentle upward glide using
+//      `animation-fill-mode: backwards` (NOT `both`/`forwards`), so once the
+//      320ms transition completes NO `transform` remains on the wrapper —
+//      preserving `position: fixed` descendants like the sticky mobile Add-to-
+//      Cart bar, drawers and Quick View. Reduced-motion users get instant swap.
 function PageContent() {
   const { pathname } = useLocation()
   return (
     <main id="main-content">
+      <div key={`bar-${pathname}`} className="route-transition-bar" aria-hidden="true" />
       <div key={pathname} className="page-fade">
         <Suspense fallback={<RouteFallback />}>
           <Routes>

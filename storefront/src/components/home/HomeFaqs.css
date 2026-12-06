@@ -4,6 +4,9 @@
   padding-top: var(--section-space, 56px);
   padding-bottom: var(--section-space, 56px);
   padding-inline: 16px;
+  /* Strictly below-the-fold: skip off-screen layout/paint while reserving space. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 620px;
 }
 
 .home-faqs-content {

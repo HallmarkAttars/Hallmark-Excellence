@@ -2,11 +2,12 @@ import { Link } from 'react-router-dom'
 import { ABOUT } from '../data/content'
 import { IMAGES } from '../config/assets'
 import SEO from '../components/seo/SEO'
-import { buildBreadcrumbsSchema, buildFAQSchema } from '../utils/seo'
+import { buildBreadcrumbsSchema, buildFAQSchema, buildOrganizationSchema } from '../utils/seo'
 import './About.css'
 
 export default function About() {
   const aboutSchema = [
+    buildOrganizationSchema(),
     buildBreadcrumbsSchema([
       { name: 'Home', path: '/' },
       { name: 'About Us', path: '/about' },
@@ -18,7 +19,7 @@ export default function About() {
     <div>
       <SEO
         title="About Arees Perfumes | Hikma Exports Chennai"
-        description="Learn about Arees Perfumes, a Chennai fragrance brand under Hikma Exports, offering alcohol-free attars, oud and perfume oils for retail and wholesale."
+        description="Arees Perfumes and Dahab are the retail fragrance brands of Hikma Exports, with Hikma Perfumes as the wholesale and export identity from Chennai."
         canonical="/about"
         schema={aboutSchema}
       />
@@ -50,6 +51,22 @@ export default function About() {
           ))}
           <p className="about-hikma-link">
             <Link to="/wholesale">Learn more about our wholesale and export supply →</Link>
+          </p>
+        </section>
+
+        <section className="about-hikma">
+          <h2>{ABOUT.relationship.heading}</h2>
+          {ABOUT.relationship.paragraphs.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+          <p className="about-hikma-link">
+            <Link to="/brand/arees">Arees Perfumes</Link>
+            {' · '}
+            <Link to="/brand/dahab">Dahab</Link>
+            {' · '}
+            <Link to="/hikma-exports">Hikma Exports</Link>
+            {' · '}
+            <Link to="/wholesale">Wholesale &amp; export</Link>
           </p>
         </section>
 

@@ -26,6 +26,9 @@ export default function HikmaExports() {
       <div className="container hikma-container">
         <section className="hikma-intro-card">
           <div className="hikma-intro-copy">
+            {HIKMA_EXPORTS.answerHeading && (
+              <h2>{HIKMA_EXPORTS.answerHeading}</h2>
+            )}
             {HIKMA_EXPORTS.introParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

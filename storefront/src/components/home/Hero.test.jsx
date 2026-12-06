@@ -8,25 +8,25 @@ import { HERO } from '../../data/content'
 describe('Hero Component', () => {
   afterEach(() => cleanup())
 
-  it('renders the framed showcase artwork with picture element, source, and img', () => {
+  it('renders the full-bleed product hero with picture element, source, and img', () => {
     render(
       <MemoryRouter>
         <Hero />
       </MemoryRouter>
     )
 
-    const img = screen.getByRole('img', { name: /Arees 8ml roll-on attars/i })
+    const img = screen.getByRole('img', { name: /Arees 8ml Sandal/i })
     expect(img).toBeTruthy()
-    expect(img.getAttribute('src')).toBe('/hero/rollon-8ml.webp')
+    expect(img.getAttribute('src')).toBe('/hero/hero-attars.webp')
     expect(img.getAttribute('fetchpriority')).toBe('high')
     expect(img.getAttribute('decoding')).toBe('async')
-    expect(img.classList.contains('cinematic-showcase-art')).toBe(true)
+    expect(img.classList.contains('cinematic-hero-img')).toBe(true)
 
     const mobileSource = document.querySelector(
-      '.cinematic-showcase-picture source[media]'
+      '.cinematic-hero-picture source[media]'
     )
     expect(mobileSource).toBeTruthy()
-    expect(mobileSource.getAttribute('srcset')).toBe('/hero/rollon-8ml-mobile.webp')
+    expect(mobileSource.getAttribute('srcset')).toBe('/hero/hero-attars-mobile.webp')
   })
 
   it('renders title, tagline, and CTA links', () => {

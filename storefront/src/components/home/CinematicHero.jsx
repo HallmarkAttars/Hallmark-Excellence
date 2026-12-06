@@ -72,6 +72,9 @@ export default function CinematicHero({
               item.alt ||
               (index === 0 ? fallbackAlt : 'Luxury Perfume & Attar Collection'),
             brandName: item.brandName || item.name || null,
+            shortLabel: item.shortLabel || null,
+            kicker: item.kicker || null,
+            href: item.href || null,
             focus: item.focus || null,
             mobileFocus: item.mobileFocus || null,
             brightness: item.brightness ?? 1,
@@ -119,9 +122,11 @@ export default function CinematicHero({
   })
   const [outgoingSlide, setOutgoingSlide] = useState(null)
   const [isTransitioning, setIsTransitioning] = useState(false)
+  const [slideDirection, setSlideDirection] = useState('next')
   // Paused while the user hovers or focuses the hero, so the slide they are
   // reading never advances underneath them.
   const [isPaused, setIsPaused] = useState(false)
+  const touchStartXRef = useRef(null)
   const [isMobileViewport, setIsMobileViewport] = useState(
     () =>
       typeof window !== 'undefined' &&
@@ -206,6 +211,7 @@ export default function CinematicHero({
       const nextVariant = (activeSlide.variant + 1) % MOTION_VARIANTS_COUNT
       const nextKey = `slide-${nextIndex}-${stepCounterRef.current}`
 
+      setSlideDirection('next')
       setOutgoingSlide(activeSlide)
       setIsTransitioning(true)
       setActiveSlide({
@@ -218,13 +224,17 @@ export default function CinematicHero({
     return () => clearTimeout(timer)
   }, [activeSlide, activeDuration, totalSlides, isPaused])
 
-  // Manual navigation from the arrows / dots. Wraps around and reuses the same
-  // crossfade + Ken Burns handoff as the automatic advance.
-  const goTo = (index) => {
+  // Manual navigation from the arrows / dots / swipe. Computes slide direction
+  // so moving forward glides from right-to-left and moving backward reverses.
+  const goTo = (index, forcedDirection = null) => {
     if (totalSlides <= 1) return
     const target = ((index % totalSlides) + totalSlides) % totalSlides
     if (target === activeSlide.index) return
+    const direction =
+      forcedDirection ||
+      (index < activeSlide.index ? 'prev' : 'next')
     stepCounterRef.current += 1
+    setSlideDirection(direction)
     setOutgoingSlide(activeSlide)
     setIsTransitioning(true)
     setActiveSlide({
@@ -232,6 +242,22 @@ export default function CinematicHero({
       variant: (activeSlide.variant + 1) % MOTION_VARIANTS_COUNT,
       key: `slide-${target}-${stepCounterRef.current}`,
     })
+  }
+
+  const handleTouchStart = (e) => {
+    touchStartXRef.current = e.touches?.[0]?.clientX ?? null
+  }
+
+  const handleTouchEnd = (e) => {
+    const startX = touchStartXRef.current
+    touchStartXRef.current = null
+    if (startX == null || totalSlides <= 1) return
+    const endX = e.changedTouches?.[0]?.clientX
+    if (endX == null) return
+    const delta = endX - startX
+    if (Math.abs(delta) < 45) return
+    if (delta < 0) goTo(activeSlide.index + 1, 'next')
+    else goTo(activeSlide.index - 1, 'prev')
   }
 
   const activeSlideData = validSlides[activeSlide.index] || validSlides[0]
@@ -264,6 +290,7 @@ export default function CinematicHero({
         <div className="cinematic-showcase">
           <img
             className="cinematic-showcase-backdrop"
+            fetchpriority="low"
             src={slide.blur || slide.src}
             alt=""
             aria-hidden="true"
@@ -284,7 +311,7 @@ export default function CinematicHero({
                   slide.mobileFit === 'cover' ? 'cover' : 'contain'
                 }`}
                 style={imageStyle}
-                fetchpriority={isFirst ? 'high' : 'auto'}
+                fetchpriority={isFirst ? 'high' : undefined}
                 decoding="async"
               />
             </picture>
@@ -304,7 +331,7 @@ export default function CinematicHero({
           alt={slide.alt || fallbackAlt}
           className="hero-img hero-bg cinematic-hero-img"
           style={imageStyle}
-          fetchpriority={isFirst ? 'high' : 'auto'}
+          fetchpriority={isFirst ? 'high' : undefined}
           decoding="async"
         />
       </picture>
@@ -313,19 +340,21 @@ export default function CinematicHero({
 
   return (
     <section
-      className={`hero hero--${activeLayout}`}
+      className={`hero hero--${activeLayout}${isPaused ? ' hero--paused' : ''}`}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       {/* Background image layer: contains the continuous cinematic slideshow */}
       <div className="hero-background-layer">
-        {/* Outgoing slide: stays at full opacity underneath during crossfade */}
+        {/* Outgoing slide: glides out softly underneath during directional transition */}
         {outgoingSlide && (
           <div
             key={outgoingSlide.key}
-            className="cinematic-hero-slide cinematic-hero-slide--outgoing"
+            className={`cinematic-hero-slide cinematic-hero-slide--outgoing cinematic-hero-slide--outgoing-${slideDirection}`}
             style={{ '--fade-duration': `${effectiveFadeDuration}ms` }}
           >
             <div
@@ -343,7 +372,9 @@ export default function CinematicHero({
         <div
           key={activeSlide.key}
           className={`cinematic-hero-slide cinematic-hero-slide--active ${
-            isTransitioning ? 'cinematic-hero-slide--incoming' : ''
+            isTransitioning
+              ? `cinematic-hero-slide--incoming cinematic-hero-slide--incoming-${slideDirection}`
+              : ''
           }`}
           style={{ '--fade-duration': `${effectiveFadeDuration}ms` }}
         >
@@ -380,6 +411,18 @@ export default function CinematicHero({
           ))}
         </h1>
         <p className="hero-tagline hero-reveal hero-reveal-2">{HERO.subtitle}</p>
+        {activeSlideData?.kicker && (
+          <p
+            key={`kicker-${activeSlide.index}`}
+            className="hero-slide-kicker"
+            aria-live="polite"
+          >
+            <span className="hero-slide-counter">
+              {String(activeSlide.index + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+            </span>
+            <span className="hero-slide-kicker-text">{activeSlideData.kicker}</span>
+          </p>
+        )}
         <div className="hero-actions hero-reveal hero-reveal-3">
           <Link to={HERO.primaryCta.to} className="btn hero-btn hero-btn-primary">
             {HERO.primaryCta.label}
@@ -404,34 +447,53 @@ export default function CinematicHero({
         />
       )}
 
-      {/* Slide controls — arrows (desktop) + dots (all sizes) */}
+      {/* Slide controls — arrows + named tabs with animated progress bar */}
       {totalSlides > 1 && (
         <nav className="hero-nav" aria-label="Hero slides">
           <button
             type="button"
             className="hero-arrow hero-arrow--prev"
             aria-label="Previous slide"
-            onClick={() => goTo(activeSlide.index - 1)}
+            onClick={() => goTo(activeSlide.index - 1, 'prev')}
           >
             ‹
           </button>
           <div className="hero-dots">
-            {validSlides.map((slide, i) => (
-              <button
-                key={`dot-${slide.src || i}`}
-                type="button"
-                className={`hero-dot ${i === activeSlide.index ? 'is-active' : ''}`}
-                aria-label={`Go to slide ${i + 1}`}
-                aria-current={i === activeSlide.index ? 'true' : undefined}
-                onClick={() => goTo(i)}
-              />
-            ))}
+            {validSlides.map((slide, i) => {
+              const isActive = i === activeSlide.index
+              return (
+                <button
+                  key={`dot-${slide.src || i}`}
+                  type="button"
+                  className={`hero-dot${slide.shortLabel ? ' hero-dot--labeled' : ''} ${isActive ? 'is-active' : ''}`}
+                  aria-label={`Go to slide ${i + 1}`}
+                  aria-current={isActive ? 'true' : undefined}
+                  onClick={() => goTo(i)}
+                  style={isActive ? { '--slide-duration': `${activeDuration}ms` } : undefined}
+                >
+                  {slide.shortLabel && (
+                    <span className="hero-dot-label">
+                      <span className="hero-dot-num">{String(i + 1).padStart(2, '0')}</span>
+                      {slide.shortLabel}
+                    </span>
+                  )}
+                  <span className="hero-dot-track" aria-hidden="true">
+                    {isActive && (
+                      <span
+                        key={`prog-${activeSlide.key}`}
+                        className="hero-dot-progress"
+                      />
+                    )}
+                  </span>
+                </button>
+              )
+            })}
           </div>
           <button
             type="button"
             className="hero-arrow hero-arrow--next"
             aria-label="Next slide"
-            onClick={() => goTo(activeSlide.index + 1)}
+            onClick={() => goTo(activeSlide.index + 1, 'next')}
           >
             ›
           </button>

@@ -12,7 +12,7 @@ const {
   getDashboardStats,
 } = require('../controllers/orders.controller')
 const { trackOrders } = require('../controllers/tracking.controller')
-const { orderLimiter, trackingLimiter } = require('../middleware/rateLimit')
+const { orderLimiter, trackingLimiter, pincodeLimiter } = require('../middleware/rateLimit')
 
 const router = express.Router()
 
@@ -26,7 +26,7 @@ router.get('/orders/track', trackingLimiter, trackOrder)
 // answer non-POST requests with 405 METHOD_NOT_ALLOWED. Kept alongside the
 // legacy GET /api/orders/track so older clients keep working.
 router.all('/track-order', trackingLimiter, trackOrders)
-router.get('/pincode/:pincode', lookupPincode)
+router.get('/pincode/:pincode', pincodeLimiter, lookupPincode)
 
 // --- Admin (protected + permission-checked) ---
 router.get('/admin/stats', requireAuth, requirePermission('dashboard.view'), getDashboardStats)

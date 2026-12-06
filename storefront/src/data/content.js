@@ -162,7 +162,7 @@ export const NAV_LINKS = [
 export const HERO = {
   eyebrow: 'THE ART OF FINE FRAGRANCE',
   title: ['YOUR SCENT,', 'YOUR SIGNATURE'],
-  subtitle: 'Discover fragrances that define your beauty',
+  subtitle: 'Alcohol-free attars, bakhoor and Arabic oud oils — crafted in Chennai for retail, wholesale and export.',
   primaryCta: { label: 'Shop the Collection', to: '/shop' },
   secondaryCta: { label: 'Explore Attars', to: '/categories' },
 }
@@ -209,6 +209,13 @@ export const HOME_BRANDS = {
 // in the server-rendered home body, and embedded as FAQPage schema.
 // --------------------------------------------------------------------------
 export const HOME_FAQS = [
+  // P-019 — answer-first brand definition for search and AI answers.
+  {
+    group: 'store-orders',
+    question: 'What is Arees Perfumes?',
+    answer:
+      'Arees Perfumes is a Chennai fragrance brand under Hikma Exports, offering alcohol-free attars, oud, bakhoor and concentrated perfume oils for retail and wholesale customers. Alongside its sister brand Dahab, it supplies 8ml and 6ml roll-on attars, loose fragrance oils from 100 g, and private-label and export support.',
+  },
   {
     group: 'store-orders',
     question: 'Where is Arees Perfumes located?',
@@ -344,7 +351,20 @@ export const ABOUT = {
       'From 83 & 84, Moore Street, Mannadi, George Town, Chennai, we supply alcohol-free attars, oud oils, fragrance oils, bakhoor, roll-on perfumes, and perfume packaging to customers and trade partners across India.',
     ],
   },
+  // P-020 — clarify the distinct-but-related brands for search and AI answers.
+  relationship: {
+    heading: 'How Arees, Dahab and Hikma Exports relate',
+    paragraphs: [
+      'Arees Perfumes and Dahab are separate retail fragrance brands under Hikma Exports. Hikma Perfumes is the name used by Hikma Exports for wholesale and export supply. Arees leans bold and smoky; Dahab leans golden and floral. Both retail brands are part of the same Chennai business, serving retail customers, perfumers, gift shops and export buyers.',
+      'Each brand keeps its own identity and product pages. Hikma Exports handles loose attar and fragrance oil orders from 100 g, branded Arees and Dahab roll-on packs from 6 pieces, private-label orders and quotation-based export support. GST invoice and IEC documentation are available.',
+    ],
+  },
   faqs: [
+    {
+      question: 'How are Arees Perfumes, Dahab and Hikma Exports related?',
+      answer:
+        'Arees Perfumes and Dahab are separate retail fragrance brands under Hikma Exports, the Chennai parent company. Hikma Perfumes is the wholesale and export identity used by Hikma Exports. All three names refer to the same Chennai business.',
+    },
     {
       question: 'Who owns Arees Perfumes?',
       answer:
@@ -395,6 +415,8 @@ export const HIKMA_EXPORTS = {
   title: 'Hikma Exports: Perfume Wholesaler & Exporter in Chennai',
   intro:
     'Hikma Exports is the Chennai-based parent company of the separate Arees and Dahab fragrance brands and the fragrance house behind Hikma Perfumes. From Chennai, we supply alcohol-free attars, oud oils, fragrance oils, bakhoor, roll-on perfumes and perfume packaging to retailers, perfumers, distributors and export buyers in India and international markets.',
+  // P-018 — answer-first entity block for search engines and AI answers.
+  answerHeading: 'What is Hikma Exports?',
   quickFacts: [
     { label: 'Loose attar / fragrance oil MOQ', value: '100g - 10kg' },
     { label: 'Branded Arees / Dahab packs', value: 'From 6 pieces, per brand' },
@@ -405,7 +427,7 @@ export const HIKMA_EXPORTS = {
   ],
   exportMarkets: ['Singapore', 'Malaysia', 'UAE', 'Sri Lanka', 'Saudi Arabia', 'Maldives'],
   introParagraphs: [
-    'Hikma Exports is based in Chennai. The company combines three decades of perfumery experience with wholesale distribution and international export support.',
+    'Hikma Exports is the Chennai-based wholesale and export desk of the Arees Perfumes and Dahab fragrance brands. It supplies alcohol-free attars, oud and fragrance oils, 6ml and 8ml roll-on perfumes, bakhoor and perfume packaging to retailers, perfumers, distributors and export buyers. Its wholesale and trade identity is Hikma Perfumes.',
     'Hikma Perfumes is the fragrance identity used by Hikma Exports. Arees Perfumes and Dahab are the group\'s retail brands, giving trade buyers and individual customers access to the same fragrance standards.',
     'Current buyer markets include Singapore, Malaysia, the UAE, Sri Lanka and the Maldives, with Saudi Arabia also confirmed, alongside customers across India. GST and IEC documentation are available for trade and export orders; registration numbers are shared directly with buyers when required.',
   ],

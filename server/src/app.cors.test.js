@@ -4,7 +4,18 @@
 //
 // Run with:  npm test  (server)
 
-import { describe, expect, it, beforeAll, afterAll } from 'vitest'
+import { describe, expect, it, beforeAll, afterAll, vi } from 'vitest'
+
+// Ensure supabase.js does not throw on import when running tests without a .env
+// file — these CORS tests hit /api/products (OPTIONS) and /api/health (no DB).
+vi.hoisted(() => {
+  process.env.SUPABASE_URL = process.env.SUPABASE_URL || 'https://test.supabase.co'
+  process.env.SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY || 'test-service-key'
+  process.env.CLOUDINARY_CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME || 'test-cloud'
+  process.env.CLOUDINARY_API_KEY = process.env.CLOUDINARY_API_KEY || 'test-key'
+  process.env.CLOUDINARY_API_SECRET = process.env.CLOUDINARY_API_SECRET || 'test-secret'
+})
+
 import app from './app'
 
 // The effective allowed origins: both storefront host variants (apex + www)
@@ -53,9 +64,8 @@ describe('CORS preflight (OPTIONS /api/products)', () => {
       },
     })
     expect(res.headers.get('access-control-allow-origin')).toBeNull()
-    // cors() forwards the rejection to the error handler → non-2xx, and the
-    // browser sees no ACAO header so the request is blocked client-side.
-    expect(res.status).toBeGreaterThanOrEqual(400)
+    // cors() rejects disallowed origins with 403 Forbidden (not 500).
+    expect(res.status).toBe(403)
   })
 
   it('allows non-browser requests (no Origin header)', async () => {

@@ -672,24 +672,22 @@ export default function ProductDetail({ onAddToCart }) {
       />
 
       {/* Visible Breadcrumbs */}
-      <nav className="pd-breadcrumbs" aria-label="Breadcrumb">
-        <Link to="/">Home</Link>
-        <span className="pd-breadcrumb-sep">/</span>
-        <Link to="/shop">Shop</Link>
-        {product.brand_name && (
-          <>
-            <span className="pd-breadcrumb-sep">/</span>
-            <Link to={brandPath}>{brandTitle}</Link>
-          </>
-        )}
-        {catTitle && (
-          <>
-            <span className="pd-breadcrumb-sep">/</span>
-            <Link to={`/categories/${normalizeCategorySlug(product.category_slug || 'attars')}`}>{catTitle}</Link>
-          </>
-        )}
-        <span className="pd-breadcrumb-sep">/</span>
-        <span className="pd-breadcrumb-current" aria-current="page">{displayName}</span>
+      <nav className="pd-breadcrumbs" aria-label="Breadcrumbs">
+        <ol>
+          <li><Link to="/">Home</Link></li>
+          <li><Link to="/shop">Shop</Link></li>
+          {product.brand_name && (
+            <li><Link to={brandPath}>{brandTitle}</Link></li>
+          )}
+          {catTitle && (
+            <li><Link to={`/categories/${normalizeCategorySlug(product.category_slug || 'attars')}`}>{catTitle}</Link></li>
+          )}
+          <li>
+            <Link to={productPath(product)} className="pd-breadcrumb-current" aria-current="page">
+              {displayName}
+            </Link>
+          </li>
+        </ol>
       </nav>
 
       <div className="product-detail-layout">
@@ -703,6 +701,8 @@ export default function ProductDetail({ onAddToCart }) {
               srcSet={cloudinarySrcSet(product.image, [450, 600, 900])}
               sizes="(max-width: 767px) 92vw, 50vw"
               alt={imageAlt}
+              width={900}
+              height={1125}
               decoding="async"
               fetchpriority="high"
             />

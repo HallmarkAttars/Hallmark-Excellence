@@ -115,7 +115,50 @@
   font-size: 1.02rem;
   line-height: 1.65;
   max-width: min(33rem, calc(44vw - 48px));
+  margin: 0 0 18px;
+}
+
+/* Animated per-slide collection kicker — updates cleanly as slides move */
+@keyframes hero-kicker-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-slide-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin: 0 0 24px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(184, 137, 56, 0.14);
+  border: 1px solid rgba(198, 154, 75, 0.38);
+  color: #F1E4CC;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  animation: hero-kicker-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-slide-counter {
+  color: var(--gold-light);
+  font-variant-numeric: tabular-nums;
+  padding-right: 10px;
+  border-right: 1px solid rgba(198, 154, 75, 0.35);
+}
+
+.hero-slide-kicker-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: min(42vw, 420px);
 }
 
 .hero-actions {
@@ -263,38 +306,138 @@
 .hero-dots {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 
 .hero-dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 4px 6px;
   border: none;
-  border-radius: 50%;
-  background: rgba(248, 243, 234, 0.45);
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(248, 243, 234, 0.62);
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .hero-dot:hover {
-  background: rgba(248, 243, 234, 0.75);
+  color: var(--cream);
 }
 
 .hero-dot.is-active {
+  color: var(--cream);
+}
+
+.hero-dot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-dot-num {
+  color: var(--gold-light);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  opacity: 0.85;
+}
+
+.hero-dot-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 24px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(248, 243, 234, 0.25);
+  overflow: hidden;
+}
+
+/* Non-labeled fallback dots (custom image arrays) keep compact circle track */
+.hero-dot:not(.hero-dot--labeled) {
+  padding: 4px;
+}
+.hero-dot:not(.hero-dot--labeled) .hero-dot-track {
+  width: 8px;
+  min-width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.hero-dot:not(.hero-dot--labeled).is-active .hero-dot-track {
   background: var(--gold-light);
-  transform: scale(1.3);
+  transform: scale(1.25);
+}
+
+@keyframes hero-progress-fill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.hero-dot-progress {
+  position: absolute;
+  inset: 0;
+  background: var(--gold-light);
+  transform-origin: left center;
+  animation: hero-progress-fill var(--slide-duration, 6000ms) linear forwards;
+}
+
+.hero--paused .hero-dot-progress {
+  animation-play-state: paused;
 }
 
 @media (max-width: 767px) {
-  /* Touch-first: dots only, no arrow buttons. */
-  .hero-arrow {
+  /* Touch-first: compact pill dots only, no arrow buttons or desktop labels. */
+  .hero-arrow,
+  .hero-dot-label {
     display: none;
   }
 
   .hero-nav {
     gap: 0;
     bottom: 14px;
+    padding: 6px 10px;
+  }
+
+  .hero-dot {
+    padding: 4px;
+  }
+
+  .hero-dot-track {
+    min-width: 20px;
+    height: 3px;
+  }
+
+  .hero-dot.is-active .hero-dot-track {
+    min-width: 34px;
+  }
+
+  .hero-slide-kicker {
+    font-size: 0.64rem;
+    padding: 5px 11px;
+    margin-bottom: 16px;
+    max-width: 100%;
+  }
+
+  .hero-slide-kicker-text {
+    max-width: 68vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-kicker,
+  .hero-dot-progress {
+    animation: none !important;
+  }
+  .hero-dot.is-active .hero-dot-progress {
+    transform: scaleX(1);
   }
 }
 
