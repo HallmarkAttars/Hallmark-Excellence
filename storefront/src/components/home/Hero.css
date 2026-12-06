@@ -11,7 +11,8 @@
   aspect-ratio: 16 / 9;
   min-height: 520px;
   max-height: min(680px, calc(100svh - 116px));
-  background: var(--ink);
+  max-height: min(680px, calc(100dvh - 116px));
+  background: #110E0B;
   overflow: hidden;
 }
 
@@ -41,18 +42,19 @@
   display: block;
 }
 
-/* Editorial dark overlay for the full-bleed photo layout */
+/* Left-only editorial scrim for copy legibility — clears to 0% before the
+   right-side product showcase so studio photography stays 100% bright. */
 .hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(
-    100deg,
-    rgba(20, 17, 13, 0.88) 0%,
-    rgba(20, 17, 13, 0.68) 42%,
-    rgba(20, 17, 13, 0.22) 72%,
-    rgba(20, 17, 13, 0.45) 100%
+    90deg,
+    rgba(17, 14, 11, 0.86) 0%,
+    rgba(17, 14, 11, 0.62) 34%,
+    rgba(17, 14, 11, 0.14) 50%,
+    rgba(17, 14, 11, 0) 62%
   );
 }
 
@@ -75,27 +77,27 @@
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: clamp(32px, 4.5vh, 52px) 32px 96px;
+  padding: clamp(32px, 4.5vh, 52px) 32px 88px;
   color: var(--cream);
   box-sizing: border-box;
 }
 
-/* Luxury kicker above the SEO H1 — decorative, gold over the dark overlay */
+/* Luxury kicker above the SEO H1 */
 .hero-eyebrow {
-  color: var(--gold-light);
-  font-size: clamp(0.7rem, 1.1vw, 0.8rem);
+  color: rgba(248, 243, 234, 0.72);
+  font-size: clamp(0.7rem, 0.55rem + 0.4vw, 0.8rem);
   font-weight: 600;
-  letter-spacing: 0.35em;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   margin: 0 0 14px;
 }
 
 .hero-title {
   color: var(--cream);
-  font-size: clamp(2.3rem, 3.4vw, 3.25rem);
+  font-size: clamp(2.25rem, 1.2rem + 2.2vw, 3.25rem);
   line-height: 1.05;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   margin: 0 0 16px;
   max-width: 15ch;
 }
@@ -195,13 +197,13 @@
 }
 
 .hero .hero-btn:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.97);
 }
 
 .hero .hero-btn:focus-visible {
-  outline: 2px solid var(--cream);
+  outline: 2px solid #F8F3E8;
   outline-offset: 3px;
-  box-shadow: 0 0 0 5px rgba(184, 137, 56, 0.35);
+  box-shadow: none;
 }
 
 .hero-btn-arrow {
@@ -280,37 +282,38 @@
   pointer-events: auto;
 }
 
-/* ---------- Editorial Bottom Hero Slider Navigation Bar ---------- */
+/* ---------- Transparent Minimal Hero Slide Controls ---------- */
+/* Fully transparent (no bar, no backdrop, no border) and constrained under the
+   left editorial column on desktop so 0px of the hero imagery is obscured. */
 .hero-nav {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 3;
-  background: rgba(18, 15, 12, 0.92);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(248, 243, 234, 0.12);
+  background: transparent;
+  border: none;
+  pointer-events: none;
 }
 
 .hero-nav-inner {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 12px 32px 14px;
+  padding: 0 32px 24px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 16px;
   box-sizing: border-box;
 }
 
 .hero-dots {
-  flex: 1 1 auto;
+  flex: 0 1 430px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 820px;
+  gap: 12px;
+  pointer-events: auto;
 }
 
 .hero-dot {
@@ -318,29 +321,26 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 7px;
-  padding: 8px 12px 9px;
-  border: 1px solid transparent;
-  border-radius: 6px;
+  gap: 6px;
+  padding: 6px 0 4px;
+  border: none;
+  border-radius: 0;
   background: transparent;
-  color: rgba(248, 243, 234, 0.50);
+  color: rgba(248, 243, 234, 0.45);
   text-align: left;
   cursor: pointer;
-  transition:
-    color 0.22s ease,
-    background-color 0.22s ease,
-    border-color 0.22s ease;
+  transition: color 0.22s ease, opacity 0.22s ease;
 }
 
 .hero-dot:hover {
-  color: rgba(248, 243, 234, 0.90);
-  background: rgba(248, 243, 234, 0.04);
+  color: rgba(248, 243, 234, 0.88);
+  background: transparent;
 }
 
 .hero-dot.is-active {
   color: #F8F3E8;
-  background: rgba(248, 243, 234, 0.07);
-  border-color: rgba(248, 243, 234, 0.22);
+  background: transparent;
+  border: none;
 }
 
 .hero-dot-track {
@@ -349,7 +349,7 @@
   width: 100%;
   height: 2px;
   border-radius: 999px;
-  background: rgba(248, 243, 234, 0.16);
+  background: rgba(248, 243, 234, 0.22);
   overflow: hidden;
   order: 2;
 }
@@ -357,10 +357,10 @@
 .hero-dot-label {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.72rem;
+  gap: 5px;
+  font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
@@ -373,25 +373,7 @@
 }
 
 .hero-dot-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 3px;
-  background: rgba(248, 243, 234, 0.08);
-  color: rgba(248, 243, 234, 0.65);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  transition: background-color 0.22s ease, color 0.22s ease;
-}
-
-.hero-dot.is-active .hero-dot-num {
-  background: #F8F3E8;
-  color: #14110D;
+  display: none;
 }
 
 /* Non-labeled fallback dots (custom image arrays) keep compact circle pills */
@@ -435,15 +417,16 @@
 .hero-nav-controls {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-shrink: 0;
+  pointer-events: auto;
 }
 
 .hero-nav-status {
   display: none;
   align-items: center;
-  gap: 9px;
-  font-size: 0.72rem;
+  gap: 8px;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -454,13 +437,13 @@
 .hero-nav-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: #F8F3E8;
-  color: #14110D;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(248, 243, 234, 0.62);
   font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0.07em;
 }
 
 .hero-nav-status-sep {
@@ -477,33 +460,37 @@
 .hero-nav-arrows {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .hero-arrow {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(248, 243, 234, 0.28);
+  border: 1px solid rgba(248, 243, 234, 0.24);
   background: transparent;
-  color: #F8F3E8;
+  color: rgba(248, 243, 234, 0.86);
   cursor: pointer;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
     color 0.2s ease,
-    transform 0.2s ease;
+    transform 0.18s ease;
 }
 
 .hero-arrow:hover {
-  background: #F8F3E8;
-  border-color: #F8F3E8;
-  color: #14110D;
-  transform: scale(1.04);
+  background: rgba(248, 243, 234, 0.14);
+  border-color: rgba(248, 243, 234, 0.72);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.hero-arrow:active {
+  transform: scale(0.95);
 }
 
 .hero-arrow:focus-visible,
@@ -513,35 +500,35 @@
 }
 
 @media (max-width: 767px) {
-  /* Mobile slider navigation bar: anchored cleanly at the BOTTOM of the Hero
-     (below the CTAs) in a refined matte espresso-stone dock — zero glow. */
+  /* Mobile slide controls: 100% transparent, no bar/box, cleanly tucked under
+     the CTAs so the top product image remains completely untouched. */
   .hero--photo .hero-nav {
     position: relative;
     left: auto;
     right: auto;
     bottom: auto;
     order: 3;
-    width: calc(100% - 32px);
-    max-width: calc(100% - 32px);
-    margin: 0 16px 20px;
-    border-radius: 10px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    border-radius: 0;
     box-sizing: border-box;
-    background: #1C1814;
-    border: 1px solid rgba(248, 243, 234, 0.14);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    background: transparent;
+    border: none;
+    pointer-events: auto;
   }
 
   .hero-nav-inner {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
-    padding: 11px 14px 12px;
+    gap: 8px;
+    padding: 2px 16px 14px;
     width: 100%;
     box-sizing: border-box;
   }
 
   .hero-dots {
+    flex: none;
     gap: 7px;
     max-width: none;
     width: 100%;
@@ -565,8 +552,8 @@
   }
 
   .hero-dot-track {
-    height: 3px;
-    background: rgba(248, 243, 234, 0.16);
+    height: 2px;
+    background: rgba(248, 243, 234, 0.18);
   }
 
   .hero-nav-controls {
@@ -579,8 +566,8 @@
   }
 
   .hero-arrow {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
   }
 
   .hero-slide-kicker {
@@ -598,22 +585,48 @@
   }
 }
 
+/* Compact laptops (1024px – 1199px): keep transparent controls tightly in left space */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .hero--photo .hero-dots {
+    flex: 0 1 260px;
+    gap: 8px;
+  }
+  .hero--photo .hero-dot-label {
+    display: none;
+  }
+  .hero--photo .hero-nav-status {
+    display: inline-flex;
+  }
+}
+
 /* ---------- Tablet (768px – 1023px) ---------- */
 @media (min-width: 768px) and (max-width: 1023px) {
   .hero--photo {
     aspect-ratio: auto;
     max-height: none;
-    min-height: clamp(560px, 62vh, 680px);
+    min-height: clamp(540px, 60vh, 640px);
   }
   .hero--photo .hero-img,
   .hero--photo .hero-bg {
-    object-position: 78% center;
-    background-position: 78% center;
+    object-position: 62% 50%;
+    background-position: 62% 50%;
   }
   .hero--photo .hero-content {
-    max-width: 520px;
+    max-width: 500px;
     margin: 0;
-    padding: 56px 28px;
+    padding: 48px 28px 86px;
+  }
+  .hero--photo .hero-nav-inner {
+    padding: 0 28px 20px;
+  }
+  .hero--photo .hero-dots {
+    flex: 0 1 320px;
+  }
+  .hero--photo .hero-dot-label {
+    display: none;
+  }
+  .hero--photo .hero-nav-status {
+    display: inline-flex;
   }
   .hero--photo .hero-title {
     font-size: clamp(2.4rem, 4.4vw, 2.75rem);
@@ -682,8 +695,8 @@
 @media (max-width: 767px) {
   /* Clean luxury stacked layout on mobile:
      1. Top: 100% crisp, bright product photography with ZERO dark overlay
-     2. Middle: Sleek progress bar + prev/next slider nav bar
-     3. Bottom: Seamless espresso editorial copy + balanced side-by-side CTAs */
+     2. Middle: Seamless espresso editorial copy + balanced side-by-side CTAs
+     3. Bottom: Transparent minimal hairline progress + ghost prev/next controls */
   .hero--photo {
     display: flex;
     flex-direction: column;
@@ -693,7 +706,7 @@
     max-height: none;
     min-height: 0;
     padding: 0;
-    background: #14110D;
+    background: #110E0B;
   }
 
   .hero--photo .hero-background-layer {
@@ -708,8 +721,8 @@
 
   .hero--photo .hero-img,
   .hero--photo .hero-bg {
-    object-position: 50% 48%;
-    background-position: 50% 48%;
+    object-position: 50% 50%;
+    background-position: 50% 50%;
   }
 
   /* Completely remove the dark black shadow over the mobile product photo */
@@ -723,7 +736,8 @@
     left: 0;
     right: 0;
     bottom: auto;
-    height: calc(100vw * 0.625);
+    height: auto;
+    aspect-ratio: 16 / 10;
     z-index: 2;
   }
 
@@ -735,8 +749,8 @@
     flex-direction: column;
     width: 100%;
     max-width: none;
-    padding: 18px 16px 16px;
-    background: #14110D;
+    padding: 18px 16px 12px;
+    background: #110E0B;
     pointer-events: auto;
     box-sizing: border-box;
   }
@@ -858,7 +872,7 @@
 /* ---------- Very small phones (<= 360px) ---------- */
 @media (max-width: 360px) {
   .hero--photo {
-    min-height: clamp(480px, 80svh, 540px);
+    min-height: 0;
   }
 
   .hero--showcase {
@@ -876,9 +890,12 @@
     letter-spacing: 0.03em;
   }
 
-  .hero--showcase .hero-title,
-  .hero--photo .hero-title {
+  .hero--showcase .hero-title {
     font-size: clamp(30px, 9vw, 36px);
+  }
+
+  .hero--photo .hero-title {
+    font-size: clamp(22px, 6.4vw, 26px);
   }
 
   .hero--showcase .hero-tagline,

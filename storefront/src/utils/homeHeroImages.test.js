@@ -7,10 +7,10 @@ describe('buildHomeHeroImages', () => {
 
     expect(images).toHaveLength(4)
     expect(images.map((img) => img.src)).toEqual([
-      '/hero/hero-attars.webp',
-      '/hero/hero-bakhoor.webp',
-      '/hero/hero-luxury-oud.webp',
-      '/hero/hero-wholesale.webp',
+      '/hero/hero-attars-v2.webp',
+      '/hero/hero-bakhoor-v2.webp',
+      '/hero/hero-luxury-oud-v2.webp',
+      '/hero/hero-wholesale-v2.webp',
     ])
     expect(images.map((img) => img.brandName)).toEqual([
       'Arees 8ml & Dahab Roll-Ons',
@@ -23,8 +23,8 @@ describe('buildHomeHeroImages', () => {
   it('starts with the roll-on attars hero and its mobile asset', () => {
     const [first] = buildHomeHeroImages()
 
-    expect(first.src).toBe('/hero/hero-attars.webp')
-    expect(first.mobileWebp).toBe('/hero/hero-attars-mobile.webp')
+    expect(first.src).toBe('/hero/hero-attars-v2.webp')
+    expect(first.mobileWebp).toBe('/hero/hero-attars-v2-mobile.webp')
   })
 
   it('uses only local optimized WebP assets', () => {
@@ -82,6 +82,6 @@ describe('buildHomeHeroImages', () => {
   it('returns fresh copies so consumers cannot mutate the curated set', () => {
     const first = buildHomeHeroImages()
     first[1].src = '/mutated.webp'
-    expect(buildHomeHeroImages()[1].src).toBe('/hero/hero-bakhoor.webp')
+    expect(buildHomeHeroImages()[1].src).toBe('/hero/hero-bakhoor-v2.webp')
   })
 })

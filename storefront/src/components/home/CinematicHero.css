@@ -12,7 +12,7 @@
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
-  background-color: #0c0a08; /* Luxury deep dark ink base */
+  background-color: #110E0B; /* Seamless dark espresso studio base matching all 4 slides */
 }
 
 /* Individual slide wrapper — manages opacity & crossfading */
@@ -132,6 +132,52 @@
   display: block;
 }
 
+/* On wide desktop viewports where .hero is shorter than 16:9 (e.g. 1440x680 or
+   1920x680), pin the 16:9 studio frame to the right at full height so 0px of
+   the vertical composition (pedestals, flowers, mabkhara base) is ever cropped. */
+@media (min-width: 1024px) {
+  .hero--photo .cinematic-hero-picture {
+    top: 0;
+    bottom: 0;
+    left: auto;
+    right: max(0px, calc((100% - 1480px) / 2));
+    height: 100%;
+    width: auto;
+    aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 15%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 15%,
+      #000 100%
+    );
+  }
+}
+
+@media (min-width: 1481px) {
+  .hero--photo .cinematic-hero-picture {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 15%,
+      #000 94%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 15%,
+      #000 94%,
+      transparent 100%
+    );
+  }
+}
+
 .cinematic-hero-img {
   position: absolute;
   inset: 0;
@@ -150,17 +196,17 @@
    Slow, elegant, subtle camera movements through luxury campaign
    ------------------------------------------------------------ */
 
-/* Variant 1: Edge-safe subtle breathing zoom-in */
+/* Variant 1: Edge-safe subtle breathing zoom-in (never exposes frame edges) */
 .cinematic-motion-0 {
   animation: cinematic-kb-1 8500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cinematic-kb-1 {
   0% {
-    transform: scale(1) translate3d(-0.35%, 0, 0);
+    transform: scale(1.01) translate3d(0, 0, 0);
   }
   100% {
-    transform: scale(1.032) translate3d(0.35%, 0, 0);
+    transform: scale(1.032) translate3d(0, -0.25%, 0);
   }
 }
 
@@ -171,10 +217,10 @@
 
 @keyframes cinematic-kb-2 {
   0% {
-    transform: scale(1.032) translate3d(0.35%, -0.2%, 0);
+    transform: scale(1.032) translate3d(0, -0.25%, 0);
   }
   100% {
-    transform: scale(1) translate3d(-0.35%, 0.2%, 0);
+    transform: scale(1.01) translate3d(0, 0, 0);
   }
 }
 
@@ -185,10 +231,10 @@
 
 @keyframes cinematic-kb-3 {
   0% {
-    transform: scale(1.005) translate3d(0, 0.45%, 0);
+    transform: scale(1.012) translate3d(0, 0.35%, 0);
   }
   100% {
-    transform: scale(1.03) translate3d(0, -0.45%, 0);
+    transform: scale(1.032) translate3d(0, -0.35%, 0);
   }
 }
 
@@ -199,38 +245,38 @@
 
 @keyframes cinematic-kb-4 {
   0% {
-    transform: scale(1.03) translate3d(0, -0.45%, 0);
+    transform: scale(1.032) translate3d(0, -0.35%, 0);
   }
   100% {
-    transform: scale(1.005) translate3d(0, 0.45%, 0);
+    transform: scale(1.012) translate3d(0, 0.35%, 0);
   }
 }
 
-/* Variant 5: Edge-safe subtle diagonal drift */
+/* Variant 5: Edge-safe subtle studio push-in */
 .cinematic-motion-4 {
   animation: cinematic-kb-5 8500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cinematic-kb-5 {
   0% {
-    transform: scale(1.005) translate3d(-0.3%, 0.3%, 0);
+    transform: scale(1.012) translate3d(-0.2%, 0.25%, 0);
   }
   100% {
-    transform: scale(1.032) translate3d(0.3%, -0.3%, 0);
+    transform: scale(1.034) translate3d(0.2%, -0.25%, 0);
   }
 }
 
-/* Variant 6: Edge-safe subtle reverse diagonal drift */
+/* Variant 6: Edge-safe subtle studio pull-back */
 .cinematic-motion-5 {
   animation: cinematic-kb-6 8500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cinematic-kb-6 {
   0% {
-    transform: scale(1.032) translate3d(0.3%, -0.3%, 0);
+    transform: scale(1.034) translate3d(0.2%, -0.25%, 0);
   }
   100% {
-    transform: scale(1.005) translate3d(-0.3%, 0.3%, 0);
+    transform: scale(1.012) translate3d(-0.2%, 0.25%, 0);
   }
 }
 
@@ -241,10 +287,10 @@
 
 @keyframes cinematic-kb-single {
   0% {
-    transform: scale(1) translate3d(-0.3%, 0, 0);
+    transform: scale(1.008) translate3d(0, 0, 0);
   }
   100% {
-    transform: scale(1.028) translate3d(0.3%, 0, 0);
+    transform: scale(1.028) translate3d(0, -0.25%, 0);
   }
 }
 
@@ -276,37 +322,6 @@
   .cinematic-motion-single,
   .cinematic-showcase-backdrop {
     animation: none !important;
-  }
-
-  /* Slightly tighter scale range on mobile to preserve perfume bottle framing */
-  @keyframes cinematic-kb-1 {
-    0% { transform: scale(1.03) translate3d(-1%, 0, 0); }
-    100% { transform: scale(1.08) translate3d(1%, 0, 0); }
-  }
-
-  @keyframes cinematic-kb-2 {
-    0% { transform: scale(1.08) translate3d(1%, 0, 0); }
-    100% { transform: scale(1.03) translate3d(-1%, 0, 0); }
-  }
-
-  @keyframes cinematic-kb-3 {
-    0% { transform: scale(1.03) translate3d(0, 1%, 0); }
-    100% { transform: scale(1.07) translate3d(0, -1%, 0); }
-  }
-
-  @keyframes cinematic-kb-4 {
-    0% { transform: scale(1.07) translate3d(0, -1%, 0); }
-    100% { transform: scale(1.03) translate3d(0, 1%, 0); }
-  }
-
-  @keyframes cinematic-kb-5 {
-    0% { transform: scale(1.04) translate3d(-0.8%, 0.8%, 0); }
-    100% { transform: scale(1.08) translate3d(0.8%, -0.8%, 0); }
-  }
-
-  @keyframes cinematic-kb-6 {
-    0% { transform: scale(1.08) translate3d(0.8%, -0.8%, 0); }
-    100% { transform: scale(1.04) translate3d(-0.8%, 0.8%, 0); }
   }
 }
 

@@ -17,14 +17,17 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC_DIR = path.join(ROOT, 'assets', 'hero-generated')
 const OUT_DIR = path.join(ROOT, 'public', 'hero')
+// Increment whenever hero images change so browsers & Cloudflare edge POPs
+// (which cache /*.webp for 30 days) fetch the updated artwork immediately.
+const ASSET_VERSION = 'v2'
 
 const JOBS = [
   {
     name: 'hero-attars',
     file: 'hero-attars.jpg',
-    // Shift the studio trio cleanly into the right ~55% for desktop typography
-    // clearance while giving mobile a full edge-to-edge 16:10 crop of all 3 sets.
-    desktopStage: { srcLeftFrac: 0.21, destLeft: 590, destWidth: 1010, bgHex: '#12100C' },
+    // Shift the studio trio cleanly into the right ~60% with a 32px right
+    // breathing margin on 1600x900, while giving mobile an edge-to-edge 16:10 crop.
+    desktopStage: { srcLeftFrac: 0.21, destLeft: 530, destWidth: 1038, bgHex: '#110E0B' },
     mobileCrop: { leftFrac: 0.22, widthFrac: 0.78, topFrac: 0.08, heightFrac: 0.90 },
   },
   { name: 'hero-bakhoor', file: 'hero-bakhoor.jpg', centerX: 0.66, widthFrac: 0.72 },
@@ -65,14 +68,15 @@ async function buildDesktop(srcPath, meta, job) {
     .png()
     .toBuffer()
 
-  // Smooth horizontal left feather + subtle top feather into the dark studio ceiling
+  // Smooth horizontal left & subtle right feather + subtle top feather into #110E0B
   const leftMask = Buffer.from(
     `<svg width="${destWidth}" height="${scaledHeight}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="h" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="white" stop-opacity="0"/>
           <stop offset="14%" stop-color="white" stop-opacity="1"/>
-          <stop offset="100%" stop-color="white" stop-opacity="1"/>
+          <stop offset="96%" stop-color="white" stop-opacity="1"/>
+          <stop offset="100%" stop-color="white" stop-opacity="0"/>
         </linearGradient>
       </defs>
       <rect width="${destWidth}" height="${scaledHeight}" fill="url(#h)"/>
@@ -147,8 +151,11 @@ async function run() {
 
   for (const job of JOBS) {
     const srcPath = path.join(SRC_DIR, job.file)
-    const desktopOut = path.join(OUT_DIR, `${job.name}.webp`)
-    const mobileOut = path.join(OUT_DIR, `${job.name}-mobile.webp`)
+    const desktopOut = path.join(OUT_DIR, `${job.name}-${ASSET_VERSION}.webp`)
+    const mobileOut = path.join(OUT_DIR, `${job.name}-${ASSET_VERSION}-mobile.webp`)
+    // Keep unversioned legacy filenames updated too so briefly-cached HTML never 404s.
+    const legacyDesktopOut = path.join(OUT_DIR, `${job.name}.webp`)
+    const legacyMobileOut = path.join(OUT_DIR, `${job.name}-mobile.webp`)
 
     const meta = await sharp(srcPath).metadata()
     const desktopBuf = await buildDesktop(srcPath, meta, job)
@@ -156,10 +163,12 @@ async function run() {
 
     await writeFile(desktopOut, desktopBuf)
     await writeFile(mobileOut, mobileBuf)
+    await writeFile(legacyDesktopOut, desktopBuf)
+    await writeFile(legacyMobileOut, mobileBuf)
 
     const srcBytes = (await stat(srcPath)).size
     console.log(
-      `${job.name}: master ${kb(srcBytes)} -> desktop ${kb(desktopBuf.length)}, mobile ${kb(mobileBuf.length)}`
+      `${job.name}-${ASSET_VERSION}: master ${kb(srcBytes)} -> desktop ${kb(desktopBuf.length)}, mobile ${kb(mobileBuf.length)}`
     )
   }
 }

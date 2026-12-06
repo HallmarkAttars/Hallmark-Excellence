@@ -169,10 +169,12 @@ export default function CinematicHero({
         (isMobileViewport && slide.mobileWebp) || slide.webp || slide.src
       if (targetSrc && typeof window !== 'undefined' && typeof Image !== 'undefined') {
         const img = new Image()
+        img.fetchPriority = 'low'
         img.src = targetSrc
       }
       if (!isMobileViewport && slide.blur && typeof window !== 'undefined' && typeof Image !== 'undefined') {
         const img = new Image()
+        img.fetchPriority = 'low'
         img.src = slide.blur
       }
     }
@@ -329,9 +331,11 @@ export default function CinematicHero({
         <img
           src={slide.src}
           alt={slide.alt || fallbackAlt}
+          width={1600}
+          height={900}
           className="hero-img hero-bg cinematic-hero-img"
           style={imageStyle}
-          fetchpriority={isFirst ? 'high' : undefined}
+          fetchpriority={isFirst ? 'high' : 'low'}
           decoding="async"
         />
       </picture>

@@ -17,7 +17,7 @@ describe('Hero Component', () => {
 
     const img = screen.getByRole('img', { name: /Arees Shahi Oudh/i })
     expect(img).toBeTruthy()
-    expect(img.getAttribute('src')).toBe('/hero/hero-attars.webp')
+    expect(img.getAttribute('src')).toBe('/hero/hero-attars-v2.webp')
     expect(img.getAttribute('fetchpriority')).toBe('high')
     expect(img.getAttribute('decoding')).toBe('async')
     expect(img.classList.contains('cinematic-hero-img')).toBe(true)
@@ -26,7 +26,7 @@ describe('Hero Component', () => {
       '.cinematic-hero-picture source[media]'
     )
     expect(mobileSource).toBeTruthy()
-    expect(mobileSource.getAttribute('srcset')).toBe('/hero/hero-attars-mobile.webp')
+    expect(mobileSource.getAttribute('srcset')).toBe('/hero/hero-attars-v2-mobile.webp')
   })
 
   it('renders title, tagline, and CTA links', () => {

@@ -898,7 +898,7 @@ ${jsonLd}`
     // actual route image competed for bandwidth. Strip only the hero preloads;
     // the navbar logo stays preloaded because it renders on every route.
     html = html.replace(
-      /<link[^>]+href=["'](?:\/Hero(?:-mobile)?\.webp|\/hero\/(?:rollon-8ml|hero-attars)(?:-mobile)?\.webp)["'][^>]*>/gi,
+      /<link[^>]+href=["'](?:\/Hero(?:-mobile)?\.webp|\/hero\/(?:rollon-8ml|hero-attars(?:-v\d+)?)(?:-mobile)?\.webp)["'][^>]*>/gi,
       ''
     )
   }

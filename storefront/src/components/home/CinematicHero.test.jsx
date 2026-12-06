@@ -146,12 +146,12 @@ describe('CinematicHero Component', () => {
     const img = container.querySelector(
       '.cinematic-hero-slide--active .cinematic-hero-img'
     )
-    expect(img.getAttribute('src')).toBe('/hero/hero-attars.webp')
+    expect(img.getAttribute('src')).toBe('/hero/hero-attars-v2.webp')
 
     const mobileSource = container.querySelector(
       '.cinematic-hero-slide--active .cinematic-hero-picture source[media]'
     )
-    expect(mobileSource.getAttribute('srcset')).toBe('/hero/hero-attars-mobile.webp')
+    expect(mobileSource.getAttribute('srcset')).toBe('/hero/hero-attars-v2-mobile.webp')
   })
 
   it('renders the curated hero as full-bleed editorial photo slides with kicker', () => {
@@ -168,14 +168,14 @@ describe('CinematicHero Component', () => {
       '.cinematic-hero-slide--active .cinematic-hero-img'
     )
     expect(img).toBeTruthy()
-    expect(img.getAttribute('src')).toBe('/hero/hero-attars.webp')
+    expect(img.getAttribute('src')).toBe('/hero/hero-attars-v2.webp')
     expect(img.getAttribute('fetchpriority')).toBe('high')
-    expect(img.style.getPropertyValue('--hero-mobile-focus')).toBe('50% 42%')
+    expect(img.style.getPropertyValue('--hero-mobile-focus')).toBe('50% 50%')
 
     const mobileSource = container.querySelector(
       '.cinematic-hero-slide--active .cinematic-hero-picture source[media]'
     )
-    expect(mobileSource.getAttribute('srcset')).toBe('/hero/hero-attars-mobile.webp')
+    expect(mobileSource.getAttribute('srcset')).toBe('/hero/hero-attars-v2-mobile.webp')
   })
 
   it('renders named slide controls with progress bar and links the active slide to its page', () => {
@@ -218,7 +218,7 @@ describe('CinematicHero Component', () => {
       container
         .querySelector('.cinematic-hero-slide--active .cinematic-hero-img')
         .getAttribute('src')
-    ).toBe('/hero/hero-luxury-oud.webp')
+    ).toBe('/hero/hero-luxury-oud-v2.webp')
     expect(
       container.querySelector('.cinematic-hero-slide--incoming-next')
     ).toBeTruthy()
@@ -237,7 +237,7 @@ describe('CinematicHero Component', () => {
       container
         .querySelector('.cinematic-hero-slide--active .cinematic-hero-img')
         .getAttribute('src')
-    ).toBe('/hero/hero-bakhoor.webp')
+    ).toBe('/hero/hero-bakhoor-v2.webp')
   })
 
   it('cycles through the four curated brand-product slides with crossfade', () => {
@@ -248,10 +248,10 @@ describe('CinematicHero Component', () => {
     )
 
     const expectedSlides = [
-      '/hero/hero-attars.webp',
-      '/hero/hero-bakhoor.webp',
-      '/hero/hero-luxury-oud.webp',
-      '/hero/hero-wholesale.webp',
+      '/hero/hero-attars-v2.webp',
+      '/hero/hero-bakhoor-v2.webp',
+      '/hero/hero-luxury-oud-v2.webp',
+      '/hero/hero-wholesale-v2.webp',
     ]
 
     for (let i = 0; i < expectedSlides.length; i += 1) {

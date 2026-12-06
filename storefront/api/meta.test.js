@@ -74,8 +74,8 @@ describe('injectSeoHtml', () => {
   it('strips the homepage hero preloads on non-home routes but keeps the navbar logo', () => {
     const preloadShell = shell.replace(
       '</head>',
-      `<link rel="preload" as="image" href="/hero/rollon-8ml-mobile.webp" media="(max-width: 767px)" />
-       <link rel="preload" as="image" href="/hero/rollon-8ml.webp" media="(min-width: 768px)" />
+      `<link rel="preload" as="image" href="/hero/hero-attars-v2-mobile.webp" media="(max-width: 767px)" />
+       <link rel="preload" as="image" href="/hero/hero-attars-v2.webp" media="(min-width: 768px)" />
        <link rel="preload" as="image" href="/HE color Logo.png" />
        </head>`
     )
@@ -87,8 +87,8 @@ describe('injectSeoHtml', () => {
       lcpImage: 'https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_900/v1/sumaiya.jpg',
     })
 
-    expect(html).not.toContain('href="/hero/rollon-8ml.webp"')
-    expect(html).not.toContain('href="/hero/rollon-8ml-mobile.webp"')
+    expect(html).not.toContain('href="/hero/hero-attars-v2.webp"')
+    expect(html).not.toContain('href="/hero/hero-attars-v2-mobile.webp"')
     expect(html).toContain('href="/HE color Logo.png"')
     expect(html).toContain(
       'rel="preload" as="image" href="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_900/v1/sumaiya.jpg"'
