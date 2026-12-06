@@ -447,56 +447,78 @@ export default function CinematicHero({
         />
       )}
 
-      {/* Slide controls — arrows + named tabs with animated progress bar */}
+      {/* Slide controls — architectural bottom dock (desktop) & slim bar below image (mobile) */}
       {totalSlides > 1 && (
         <nav className="hero-nav" aria-label="Hero slides">
-          <button
-            type="button"
-            className="hero-arrow hero-arrow--prev"
-            aria-label="Previous slide"
-            onClick={() => goTo(activeSlide.index - 1, 'prev')}
-          >
-            ‹
-          </button>
-          <div className="hero-dots">
-            {validSlides.map((slide, i) => {
-              const isActive = i === activeSlide.index
-              return (
-                <button
-                  key={`dot-${slide.src || i}`}
-                  type="button"
-                  className={`hero-dot${slide.shortLabel ? ' hero-dot--labeled' : ''} ${isActive ? 'is-active' : ''}`}
-                  aria-label={`Go to slide ${i + 1}`}
-                  aria-current={isActive ? 'true' : undefined}
-                  onClick={() => goTo(i)}
-                  style={isActive ? { '--slide-duration': `${activeDuration}ms` } : undefined}
-                >
-                  {slide.shortLabel && (
-                    <span className="hero-dot-label">
-                      <span className="hero-dot-num">{String(i + 1).padStart(2, '0')}</span>
-                      {slide.shortLabel}
+          <div className="hero-nav-inner">
+            <div className="hero-dots">
+              {validSlides.map((slide, i) => {
+                const isActive = i === activeSlide.index
+                return (
+                  <button
+                    key={`dot-${slide.src || i}`}
+                    type="button"
+                    className={`hero-dot${slide.shortLabel ? ' hero-dot--labeled' : ''} ${isActive ? 'is-active' : ''}`}
+                    aria-label={`Go to slide ${i + 1}`}
+                    aria-current={isActive ? 'true' : undefined}
+                    onClick={() => goTo(i)}
+                    style={isActive ? { '--slide-duration': `${activeDuration}ms` } : undefined}
+                  >
+                    <span className="hero-dot-track" aria-hidden="true">
+                      {isActive && (
+                        <span
+                          key={`prog-${activeSlide.key}`}
+                          className="hero-dot-progress"
+                        />
+                      )}
                     </span>
-                  )}
-                  <span className="hero-dot-track" aria-hidden="true">
-                    {isActive && (
-                      <span
-                        key={`prog-${activeSlide.key}`}
-                        className="hero-dot-progress"
-                      />
+                    {slide.shortLabel && (
+                      <span className="hero-dot-label">
+                        <span className="hero-dot-num">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="hero-dot-name">{slide.shortLabel}</span>
+                      </span>
                     )}
+                  </button>
+                )
+              })}
+            </div>
+            <div className="hero-nav-controls">
+              <span className="hero-nav-status" aria-hidden="true">
+                <span className="hero-nav-badge">
+                  {String(activeSlide.index + 1).padStart(2, '0')}
+                  <span className="hero-nav-status-sep">/</span>
+                  {String(totalSlides).padStart(2, '0')}
+                </span>
+                {activeSlideData?.shortLabel && (
+                  <span key={`mob-name-${activeSlide.index}`} className="hero-nav-active-name">
+                    {activeSlideData.shortLabel}
                   </span>
+                )}
+              </span>
+              <div className="hero-nav-arrows">
+                <button
+                  type="button"
+                  className="hero-arrow hero-arrow--prev"
+                  aria-label="Previous slide"
+                  onClick={() => goTo(activeSlide.index - 1, 'prev')}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
                 </button>
-              )
-            })}
+                <button
+                  type="button"
+                  className="hero-arrow hero-arrow--next"
+                  aria-label="Next slide"
+                  onClick={() => goTo(activeSlide.index + 1, 'next')}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
-          <button
-            type="button"
-            className="hero-arrow hero-arrow--next"
-            aria-label="Next slide"
-            onClick={() => goTo(activeSlide.index + 1, 'next')}
-          >
-            ›
-          </button>
         </nav>
       )}
     </section>

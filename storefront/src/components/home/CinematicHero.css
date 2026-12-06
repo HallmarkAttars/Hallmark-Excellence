@@ -38,23 +38,23 @@
   opacity: 1;
 }
 .cinematic-hero-slide--outgoing-next {
-  animation: cinematic-slide-out-next var(--fade-duration, 1400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cinematic-slide-out-next var(--fade-duration, 1200ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .cinematic-hero-slide--outgoing-prev {
-  animation: cinematic-slide-out-prev var(--fade-duration, 1400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cinematic-slide-out-prev var(--fade-duration, 1200ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Incoming slide (top layer during transition) — smooth directional glide + dissolve */
+/* Incoming slide (top layer during transition) — silky directional parallax glide */
 .cinematic-hero-slide--incoming {
   z-index: 2;
   opacity: 0;
-  animation: cinematic-fade-in var(--fade-duration, 1400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cinematic-fade-in var(--fade-duration, 1200ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .cinematic-hero-slide--incoming-next {
-  animation: cinematic-slide-in-next var(--fade-duration, 1400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cinematic-slide-in-next var(--fade-duration, 1200ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .cinematic-hero-slide--incoming-prev {
-  animation: cinematic-slide-in-prev var(--fade-duration, 1400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cinematic-slide-in-prev var(--fade-duration, 1200ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes cinematic-fade-in {
@@ -69,7 +69,7 @@
 @keyframes cinematic-slide-in-next {
   0% {
     opacity: 0;
-    transform: translate3d(4.5%, 0, 0) scale(1.03);
+    transform: translate3d(2.8%, 0, 0) scale(1.02);
   }
   100% {
     opacity: 1;
@@ -83,15 +83,15 @@
     transform: translate3d(0, 0, 0) scale(1);
   }
   100% {
-    opacity: 0.35;
-    transform: translate3d(-3%, 0, 0) scale(0.985);
+    opacity: 0.2;
+    transform: translate3d(-2%, 0, 0) scale(0.985);
   }
 }
 
 @keyframes cinematic-slide-in-prev {
   0% {
     opacity: 0;
-    transform: translate3d(-4.5%, 0, 0) scale(1.03);
+    transform: translate3d(-2.8%, 0, 0) scale(1.02);
   }
   100% {
     opacity: 1;
@@ -105,18 +105,19 @@
     transform: translate3d(0, 0, 0) scale(1);
   }
   100% {
-    opacity: 0.35;
-    transform: translate3d(3%, 0, 0) scale(0.985);
+    opacity: 0.2;
+    transform: translate3d(2%, 0, 0) scale(0.985);
   }
 }
 
-/* Inner media wrapper — carries the Ken Burns camera movement */
+/* Inner media wrapper — carries an edge-safe editorial breathing drift anchored
+   around the product stage (68% 50%) so no bottle edge ever clips out of frame. */
 .cinematic-hero-media {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  transform-origin: center center;
+  transform-origin: 68% 50%;
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -149,87 +150,87 @@
    Slow, elegant, subtle camera movements through luxury campaign
    ------------------------------------------------------------ */
 
-/* Variant 1: Slow subtle zoom-in with gentle drift to the right */
+/* Variant 1: Edge-safe subtle breathing zoom-in */
 .cinematic-motion-0 {
-  animation: cinematic-kb-1 8500ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation: cinematic-kb-1 8500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cinematic-kb-1 {
   0% {
-    transform: scale(1.04) translate3d(-1.5%, 0, 0);
+    transform: scale(1) translate3d(-0.35%, 0, 0);
   }
   100% {
-    transform: scale(1.11) translate3d(1.5%, 0, 0);
+    transform: scale(1.032) translate3d(0.35%, 0, 0);
   }
 }
 
-/* Variant 2: Slow subtle zoom-out with gentle drift to the left */
+/* Variant 2: Edge-safe subtle zoom-out */
 .cinematic-motion-1 {
-  animation: cinematic-kb-2 8500ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation: cinematic-kb-2 8500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cinematic-kb-2 {
   0% {
-    transform: scale(1.11) translate3d(1.5%, -0.5%, 0);
+    transform: scale(1.032) translate3d(0.35%, -0.2%, 0);
   }
   100% {
-    transform: scale(1.04) translate3d(-1.5%, 0.5%, 0);
+    transform: scale(1) translate3d(-0.35%, 0.2%, 0);
   }
 }
 
-/* Variant 3: Slow subtle upward camera movement with very slight zoom */
+/* Variant 3: Edge-safe subtle upward float */
 .cinematic-motion-2 {
-  animation: cinematic-kb-3 8500ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation: cinematic-kb-3 8500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cinematic-kb-3 {
   0% {
-    transform: scale(1.05) translate3d(0, 1.5%, 0);
+    transform: scale(1.005) translate3d(0, 0.45%, 0);
   }
   100% {
-    transform: scale(1.10) translate3d(0, -1.5%, 0);
+    transform: scale(1.03) translate3d(0, -0.45%, 0);
   }
 }
 
-/* Variant 4: Slow subtle downward camera movement with very slight zoom-out */
+/* Variant 4: Edge-safe subtle downward settle */
 .cinematic-motion-3 {
-  animation: cinematic-kb-4 8500ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation: cinematic-kb-4 8500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cinematic-kb-4 {
   0% {
-    transform: scale(1.10) translate3d(0, -1.5%, 0);
+    transform: scale(1.03) translate3d(0, -0.45%, 0);
   }
   100% {
-    transform: scale(1.05) translate3d(0, 1.5%, 0);
+    transform: scale(1.005) translate3d(0, 0.45%, 0);
   }
 }
 
-/* Variant 5: Subtle diagonal movement (up-right) */
+/* Variant 5: Edge-safe subtle diagonal drift */
 .cinematic-motion-4 {
-  animation: cinematic-kb-5 8500ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation: cinematic-kb-5 8500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cinematic-kb-5 {
   0% {
-    transform: scale(1.05) translate3d(-1%, 1%, 0);
+    transform: scale(1.005) translate3d(-0.3%, 0.3%, 0);
   }
   100% {
-    transform: scale(1.11) translate3d(1%, -1%, 0);
+    transform: scale(1.032) translate3d(0.3%, -0.3%, 0);
   }
 }
 
-/* Variant 6: Subtle diagonal movement (down-left) */
+/* Variant 6: Edge-safe subtle reverse diagonal drift */
 .cinematic-motion-5 {
-  animation: cinematic-kb-6 8500ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation: cinematic-kb-6 8500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cinematic-kb-6 {
   0% {
-    transform: scale(1.11) translate3d(1%, -1%, 0);
+    transform: scale(1.032) translate3d(0.3%, -0.3%, 0);
   }
   100% {
-    transform: scale(1.05) translate3d(-1%, 1%, 0);
+    transform: scale(1.005) translate3d(-0.3%, 0.3%, 0);
   }
 }
 
@@ -240,10 +241,10 @@
 
 @keyframes cinematic-kb-single {
   0% {
-    transform: scale(1.03) translate3d(-0.8%, 0, 0);
+    transform: scale(1) translate3d(-0.3%, 0, 0);
   }
   100% {
-    transform: scale(1.08) translate3d(0.8%, 0, 0);
+    transform: scale(1.028) translate3d(0.3%, 0, 0);
   }
 }
 

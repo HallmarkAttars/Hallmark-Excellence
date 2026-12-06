@@ -15,7 +15,7 @@ describe('Hero Component', () => {
       </MemoryRouter>
     )
 
-    const img = screen.getByRole('img', { name: /Arees 8ml Sandal/i })
+    const img = screen.getByRole('img', { name: /Arees Shahi Oudh/i })
     expect(img).toBeTruthy()
     expect(img.getAttribute('src')).toBe('/hero/hero-attars.webp')
     expect(img.getAttribute('fetchpriority')).toBe('high')
