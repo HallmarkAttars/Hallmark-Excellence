@@ -111,16 +111,17 @@ export default function BrandProducts() {
   // Brand hero banner background — an admin cover image takes precedence,
   // otherwise the curated brand artwork is used. null keeps the plain header.
   const adminCoverImage = brand?.cover_image_url || null
-  const heroImage = adminCoverImage || brandHeroImage(brandName) || brandHeroImage(brand?.name) || (isDahab ? '/Dahab-hero.webp' : null)
+  const heroImage = adminCoverImage || brandHeroImage(brandName) || brandHeroImage(brand?.name) || (isDahab ? '/hero/brand-dahab-6ml-v2.webp' : null)
   const heroMobileImage = adminCoverImage
     ? null
-    : brandHeroMobileImage(brandName) || brandHeroMobileImage(brand?.name) || (isDahab ? '/Dahab-hero-mobile.webp' : null)
+    : brandHeroMobileImage(brandName) || brandHeroMobileImage(brand?.name) || (isDahab ? '/hero/brand-dahab-6ml-v2-mobile.webp' : null)
+  const isPanoramicHero = !adminCoverImage && Boolean(heroImage && heroImage.startsWith('/hero/brand-'))
   const heroSrc = adminCoverImage ? cloudinarySrc(adminCoverImage, { width: 1600 }) : heroImage
   const heroSrcSet = adminCoverImage
     ? cloudinarySrcSet(adminCoverImage, [800, 1200, 1600])
     : heroImage
       ? [
-          heroMobileImage ? `${heroMobileImage} 800w` : null,
+          heroMobileImage ? `${heroMobileImage} ${isPanoramicHero ? '960w' : '800w'}` : null,
           `${heroImage} 1600w`,
         ].filter(Boolean).join(', ')
       : undefined
@@ -134,16 +135,17 @@ export default function BrandProducts() {
         robots={error || (!loading && products.length === 0) ? 'noindex,follow' : 'index,follow'}
         schema={brandSchema}
       />
-      {/* Compact premium collection header — the brand's hero image fills the
-          background (subtle dark overlay keeps the text readable); the plain
-          dark header remains when the brand has no image. */}
-      <header className="brand-header">
+      {/* Compact premium collection header — panoramic split-flank brand artwork
+          keeps flanking products bright on desktop and stacks cleanly on mobile. */}
+      <header className={isPanoramicHero ? 'brand-header brand-header--panoramic' : 'brand-header'}>
         {heroSrc && (
           <img
             className="brand-header-image"
             src={heroSrc}
             srcSet={heroSrcSet}
             sizes="100vw"
+            width={isPanoramicHero ? 1600 : undefined}
+            height={isPanoramicHero ? 500 : undefined}
             alt=""
             aria-hidden="true"
             fetchPriority="high"
@@ -151,13 +153,13 @@ export default function BrandProducts() {
           />
         )}
         {brand && (
-          <>
+          <div className="brand-header-copy">
             <p className="brand-header-label">{headerLabel}</p>
             <h1>{h1Title}</h1>
             <p className="brand-header-desc">
               {headerDesc}
             </p>
-          </>
+          </div>
         )}
       </header>
 

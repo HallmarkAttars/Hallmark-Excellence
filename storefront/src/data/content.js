@@ -256,17 +256,18 @@ export const HOME_FAQS = [
 // --------------------------------------------------------------------------
 export const BRAND_HERO_IMAGES = {
   'arees 12ml': '/arees12ml-hero.webp',
-  'arees bakhoor': '/bakhoor-hero.webp',
-  'arees luxury': '/areesluxury-hero.webp',
-  'arees 8ml': '/arees-hero.webp',
-  'dahab 6ml': '/Dahab-hero.webp',
+  'arees bakhoor': '/hero/brand-arees-bakhoor-v2.webp',
+  'arees luxury': '/hero/brand-arees-luxury-v2.webp',
+  'arees 8ml': '/hero/brand-arees-8ml-v2.webp',
+  'dahab 6ml': '/hero/brand-dahab-6ml-v2.webp',
 }
 
 export const BRAND_HERO_MOBILE_IMAGES = {
   'arees 12ml': '/arees12ml-hero-mobile.webp',
-  'arees bakhoor': '/bakhoor-hero-mobile.webp',
-  'arees luxury': '/areesluxury-hero-mobile.webp',
-  'dahab 6ml': '/Dahab-hero-mobile.webp',
+  'arees bakhoor': '/hero/brand-arees-bakhoor-v2-mobile.webp',
+  'arees luxury': '/hero/brand-arees-luxury-v2-mobile.webp',
+  'arees 8ml': '/hero/brand-arees-8ml-v2-mobile.webp',
+  'dahab 6ml': '/hero/brand-dahab-6ml-v2-mobile.webp',
 }
 
 // Normalized brand-name → hero image lookup (case/space-insensitive).

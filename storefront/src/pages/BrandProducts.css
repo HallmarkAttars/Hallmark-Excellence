@@ -86,6 +86,128 @@
   .brand-header { min-height: 260px; }
 }
 
+/* ---------- Panoramic Brand-Authentic Banners (16:5 / 1600x500) ----------
+   Split-flank studio photography frames real brand products on the left & right
+   while leaving an uncluttered dark center sanctuary for the brand heading. */
+.brand-header--panoramic {
+  background-color: #120F0C;
+  border-bottom: 1px solid rgba(248, 243, 234, 0.10);
+}
+
+.brand-header--panoramic::before {
+  background: radial-gradient(
+    ellipse 26% 88% at 50% 50%,
+    rgba(18, 15, 12, 0.84) 0%,
+    rgba(18, 15, 12, 0.45) 58%,
+    rgba(18, 15, 12, 0) 100%
+  );
+}
+
+.brand-header--panoramic .brand-header-copy {
+  max-width: 290px;
+}
+
+.brand-header--panoramic .brand-header-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: rgba(248, 243, 234, 0.72);
+}
+
+.brand-header--panoramic h1 {
+  font-size: clamp(1.8rem, 1.1rem + 1.4vw, 2.4rem);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+
+.brand-header--panoramic .brand-header-desc {
+  max-width: 275px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(248, 243, 234, 0.86);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+
+@media (min-width: 768px) {
+  .brand-header--panoramic {
+    min-height: clamp(250px, 27vw, 390px);
+    padding: 36px 24px;
+  }
+
+  .brand-header--panoramic .brand-header-image {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    right: auto;
+    height: 100%;
+    width: auto;
+    aspect-ratio: 16 / 5;
+    transform: translateX(-50%);
+    object-fit: cover;
+    object-position: center center;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 4%,
+      #000 96%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 4%,
+      #000 96%,
+      transparent 100%
+    );
+  }
+}
+
+@media (max-width: 767px) {
+  /* Stacked mobile layout: 100% bright, shadow-free 16:5 product panoramic on
+     top, crisp dark espresso brand heading cleanly underneath. */
+  .brand-header--panoramic {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .brand-header--panoramic::before {
+    display: none;
+  }
+
+  .brand-header--panoramic .brand-header-image {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 5;
+    object-fit: cover;
+    object-position: center center;
+    transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .brand-header--panoramic .brand-header-copy {
+    max-width: none;
+    width: 100%;
+    padding: 18px 16px 22px;
+    box-sizing: border-box;
+    background: #120F0C;
+  }
+
+  .brand-header--panoramic h1 {
+    font-size: clamp(1.7rem, 7.2vw, 2.1rem);
+    text-shadow: none;
+  }
+
+  .brand-header--panoramic .brand-header-desc {
+    max-width: 340px;
+    text-shadow: none;
+  }
+}
+
 /* ---------- Body: 1440px container with scaled gutters ---------- */
 .brand-body {
   max-width: 1440px;
