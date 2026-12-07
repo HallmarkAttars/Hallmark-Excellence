@@ -1,0 +1,4 @@
+{"event": "baseline", "captured_at_utc": "2026-12-06T17:30:35.740570+00:00", "sitemap_total_urls": 439, "pages_tracked": 15, "changes": {"CRITICAL": 0, "WARNING": 0, "INFO": 0}}
+{"event": "compare", "captured_at_utc": "2026-12-06T17:31:48.057231+00:00", "sitemap_total_urls": 439, "pages_tracked": 15, "changes": {"CRITICAL": 0, "WARNING": 0, "INFO": 0}, "report": "seo/reports/drift/drift-2026-12-06.md"}
+{"event": "compare", "captured_at_utc": "2026-12-06T17:35:41.307009+00:00", "sitemap_total_urls": 439, "pages_tracked": 15, "changes": {"CRITICAL": 0, "WARNING": 0, "INFO": 0}, "report": "seo/reports/drift/drift-2026-12-06.md"}
+{"event": "compare", "captured_at_utc": "2026-12-07T06:16:37.146001+00:00", "sitemap_total_urls": 439, "pages_tracked": 15, "changes": {"CRITICAL": 0, "WARNING": 0, "INFO": 0}, "report": "seo/reports/drift/drift-2026-12-07.md"}

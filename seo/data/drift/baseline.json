@@ -1,0 +1,326 @@
+{
+  "site": "https://www.areesperfumes.in",
+  "captured_at_utc": "2026-12-06T17:30:35.740570+00:00",
+  "date": "2026-12-06",
+  "robots_status": 200,
+  "robots_bot_access": {
+    "GPTBot": "explicitly_configured",
+    "OAI-SearchBot": "explicitly_configured",
+    "ClaudeBot": "explicitly_configured",
+    "PerplexityBot": "explicitly_configured",
+    "Google-Extended": "explicitly_configured",
+    "Googlebot": "explicitly_configured"
+  },
+  "sitemap_status": 200,
+  "sitemap_total_urls": 439,
+  "sitemap_buckets": {
+    "product": 404,
+    "category": 7,
+    "brand": 4,
+    "guide": 13,
+    "static": 11
+  },
+  "pages": {
+    "https://www.areesperfumes.in/": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/",
+      "title": "Arees Perfumes | Attars, Bakhoor & Arabic Perfumes in Chennai",
+      "meta_description": "Premium attars, bakhoor, oud and Arabic perfumes from Arees Perfumes — alcohol-free, delivered across India, with retail, wholesale and export supply from Chennai.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/",
+      "self_canonical": true,
+      "h1": [
+        "YOUR SCENT, YOUR SIGNATURE"
+      ],
+      "jsonld_types": [
+        "FAQPage",
+        "LocalBusiness",
+        "Organization",
+        "WebSite"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": [
+        "George Town",
+        "Mannadi",
+        "Moore St"
+      ]
+    },
+    "https://www.areesperfumes.in/wholesale": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/wholesale",
+      "title": "Perfume & Attar Wholesale in Chennai | Hikma Exports",
+      "meta_description": "Wholesale attars, oils and roll-ons from Chennai. Loose oils from 100 g, separate Arees and Dahab packs from 6 pieces, private label and written quotations.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/wholesale",
+      "self_canonical": true,
+      "h1": [
+        "Perfume & Attar Wholesale in Chennai"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Service"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": [
+        "George Town",
+        "Mannadi",
+        "Moore St"
+      ]
+    },
+    "https://www.areesperfumes.in/hikma-exports": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/hikma-exports",
+      "title": "Perfume Exporter in Chennai | Hikma Exports & Hikma Perfumes",
+      "meta_description": "Hikma Exports is the Chennai wholesale and export desk of Arees Perfumes and Dahab, supplying attars, fragrance oils, roll-ons, bakhoor and packaging.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/hikma-exports",
+      "self_canonical": true,
+      "h1": [
+        "Hikma Exports: Perfume Wholesaler & Exporter in Chennai"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": [
+        "George Town",
+        "Mannadi",
+        "Moore St"
+      ]
+    },
+    "https://www.areesperfumes.in/shop": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/shop",
+      "title": "Shop Premium Attars, Oud & Perfumes | Arees Perfumes",
+      "meta_description": "Shop premium attars, oud, perfumes and traditional fragrance oils from Arees Perfumes. Discover long-lasting, alcohol-free scents crafted in Chennai.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/shop",
+      "self_canonical": true,
+      "h1": [
+        "Shop Attars, Oud & Fragrance Oils"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": []
+    },
+    "https://www.areesperfumes.in/categories": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/categories",
+      "title": "All Fragrance Categories | Arees Perfumes",
+      "meta_description": "Explore all fragrance categories at Arees Perfumes. Discover pure attars, oud oils, musk, and traditional perfumes crafted with excellence in Chennai.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/categories",
+      "self_canonical": true,
+      "h1": [
+        "Fragrance Categories"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": []
+    },
+    "https://www.areesperfumes.in/brands": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/brands",
+      "title": "Our Fragrance Brands | Arees Perfumes",
+      "meta_description": "Discover our exclusive collections of authentic luxury attars, perfumes, and oud oils crafted with heritage and excellence.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/brands",
+      "self_canonical": true,
+      "h1": [
+        "Our Fragrance Brands"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": []
+    },
+    "https://www.areesperfumes.in/retail": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/retail",
+      "title": "Retail Attars & Pure Perfume Oils | Buy Online | Arees Perfumes",
+      "meta_description": "Discover pure retail attars and alcohol-free perfume oils from Arees Perfumes. Handcrafted roll-on attars, artisanal oud, musk, and floral blends delivered across India.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/retail",
+      "self_canonical": true,
+      "h1": [
+        "Retail Attars & Pure Perfume Oils"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": []
+    },
+    "https://www.areesperfumes.in/about": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/about",
+      "title": "About Arees Perfumes | Hikma Exports Chennai",
+      "meta_description": "Learn about Arees Perfumes, a Chennai fragrance brand under Hikma Exports, offering alcohol-free attars, oud and perfume oils for retail and wholesale.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/about",
+      "self_canonical": true,
+      "h1": [
+        "Arees Perfumes by Hikma Exports"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": [
+        "George Town",
+        "Mannadi",
+        "Moore Street"
+      ]
+    },
+    "https://www.areesperfumes.in/contact": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/contact",
+      "title": "Contact Arees Perfumes | Chennai",
+      "meta_description": "Contact Arees Perfumes in Mannadi, George Town, Chennai for retail orders, wholesale enquiries and fragrance consultations.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/contact",
+      "self_canonical": true,
+      "h1": [
+        "We'd Love to Hear From You"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": [
+        "George Town",
+        "Mannadi",
+        "Moore St"
+      ]
+    },
+    "https://www.areesperfumes.in/attar-perfume-shop-south-india": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/attar-perfume-shop-south-india",
+      "title": "Attar Shop in Chennai | Mannadi, George Town | Arees Perfumes",
+      "meta_description": "Attar shop in Mannadi, George Town, Chennai for alcohol-free attars, oud, bakhoor and roll-on perfume oils. Retail and wholesale, delivered across South India.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/attar-perfume-shop-south-india",
+      "self_canonical": true,
+      "h1": [
+        "Attar Shop in Chennai & South India"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "LocalBusiness"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": [
+        "George Town",
+        "Mannadi",
+        "Moore St",
+        "Moore Street"
+      ]
+    },
+    "https://www.areesperfumes.in/guides": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/guides",
+      "title": "Attar, Perfume Oil & Wholesale Guides | Arees Perfumes",
+      "meta_description": "Practical guides to attars, perfume oils, storage, gifting, private label and wholesale fragrance buying from Arees Perfumes and Hikma Exports in Chennai.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/guides",
+      "self_canonical": true,
+      "h1": [
+        "Attar, Perfume Oil & Wholesale Guides"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": []
+    },
+    "https://www.areesperfumes.in/product/sumaiya": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/product/sumaiya",
+      "title": "Sumaiya - Roll on Attars | Dahab 6ml | Arees Perfumes",
+      "meta_description": "Sumaiya is a soft floral roll-on attar with rose, jasmine and a clean musk finish. — From ₹240 · in stock · alcohol-free · delivery across India",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/product/sumaiya",
+      "self_canonical": true,
+      "h1": [
+        "Sumaiya"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList",
+        "Product"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": [
+        "Mannadi"
+      ]
+    },
+    "https://www.areesperfumes.in/categories/roll-on-attars": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/categories/roll-on-attars",
+      "title": "Roll-On Attars & Pocket Perfumes | Alcohol-Free Oils | Arees Perfumes",
+      "meta_description": "Shop pocket-friendly roll-on attars and pure perfume oils from Arees and Dahab. Convenient rollerballs, travel-ready sizes, and intense fragrance oils.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/categories/roll-on-attars",
+      "self_canonical": true,
+      "h1": [
+        "Roll on Attars"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": []
+    },
+    "https://www.areesperfumes.in/brand/arees": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/brand/arees",
+      "title": "Arees Perfumes | Attars, Oud & Perfume Oils",
+      "meta_description": "Discover Arees and Arees Perfumes: alcohol-free attars, musk, oud and concentrated fragrance oils crafted in Chennai. Retail and wholesale across India.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/brand/arees",
+      "self_canonical": true,
+      "h1": [
+        "Arees"
+      ],
+      "jsonld_types": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": [
+        "George Town",
+        "Mannadi",
+        "Moore St"
+      ]
+    },
+    "https://www.areesperfumes.in/guides/attar-vs-perfume-oil": {
+      "status": 200,
+      "final_url": "https://www.areesperfumes.in/guides/attar-vs-perfume-oil",
+      "title": "Attar vs Perfume Oil: What Is the Difference? | Arees",
+      "meta_description": "A practical comparison of attar and perfume oil using confirmed Arees and Dahab facts: alcohol-free concentrates, formats and scent families.",
+      "meta_robots": "index,follow",
+      "canonical": "https://www.areesperfumes.in/guides/attar-vs-perfume-oil",
+      "self_canonical": true,
+      "h1": [
+        "Attar vs Perfume Oil: What Is the Difference?"
+      ],
+      "jsonld_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonld_errors": [],
+      "chennai_only_locality_flags": []
+    }
+  }
+}

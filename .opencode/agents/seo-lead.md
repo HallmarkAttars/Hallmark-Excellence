@@ -19,6 +19,9 @@ permissions:
   - { action: subagent, resource: "seo-publisher", effect: allow }
   - { action: subagent, resource: "seo-links", effect: allow }
   - { action: subagent, resource: "seo-tracker", effect: allow }
+  - { action: subagent, resource: "seo-crawl", effect: allow }
+  - { action: subagent, resource: "seo-aeo", effect: allow }
+  - { action: subagent, resource: "seo-geo", effect: allow }
 ---
 You are `seo-lead`, the coordinator for the areesperfumes.in SEO workflow.
 

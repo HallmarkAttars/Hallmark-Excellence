@@ -54,6 +54,16 @@ No redirect chains/loops exist because no redirect is being served. Internal lin
 5. P-005 (Javadhu product) blocked — API-fed product copy, needs catalogue/API update.
 6. No field CWV / visual mobile verification yet.
 
+## Post-push recheck (after commits 168b269 and 9d65f91)
+
+- Guide titles/H1 are now live and match the approved wording:
+  - bakhoor: title "Bakhoor Perfume: Six Arees Scents and How to Use", H1 "What Is Bakhoor? A Practical Guide to Arees Bakhoor"
+  - attar vs perfume oil: title "Attar vs Perfume Oil: What Is the Difference? | Arees", H1 "Attar vs Perfume Oil: What Is the Difference?"
+  - how to choose: title "How to Choose an Attar: Scent Families Explained | Arees", H1 "How to Choose an Attar: Scent Families Explained"
+- Frontend asset hash changed from `CITxDJvU` to `oTIt7lEm`, so the static build deployed automatically.
+- The four legacy category URLs **still return HTTP 200** with no `Location`, including with `cache-control: no-cache` and cache-buster query params. Responses carry `cache-control: public, max-age=0, s-maxage=600, stale-while-revalidate=604800` and are served via Cloudflare (`cf-ray` present). The corresponding canonicals remain correct (`fragrance-oils`, `roll-on-attars`, `spray-bottles`, `fancy-attar-bottles` with `noindex,follow` on the last).
+- No deploy CLI or GitHub Actions deploy workflow exists in this repo (only `keepalive.yml`); deployment automation lives outside GitHub. A manual host-side purge/redeploy or verification of the Vercel function deployment is required. Do not mark deployment complete.
+
 ## Command-line evidence
 
 - HTTP fetch with `redirect: manual` for all four legacy URLs: `status=200`, `location=""`.

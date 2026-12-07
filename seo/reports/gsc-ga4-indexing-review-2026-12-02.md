@@ -38,5 +38,10 @@ GA4 does **not** influence Google rankings. Its value here is diagnostic: it con
 4. **Improve CTR** on high-impression guides (bakhoor, oud, roll-on) by aligning titles/meta with the actual queries — done through the page-plan/draft/review workflow, not by stuffing keywords.
 5. **Measure** with equal 28-day GSC periods after ~4 weeks; no causality claim without evidence.
 
+## Sitemap submission (owner-approved, 2026-12-02)
+- `node tools/gsc/submit-sitemap.js` → HTTP 204; lastSubmitted `2026-12-02T13:42:01.223Z`.
+- Follow-up `status.js`: downloaded `2026-12-02T13:42:02.539Z`, `pending: false`, `errors: 0`, `warnings: 0`.
+- Submission does **not** guarantee indexing; the three pending URLs still need crawling.
+
 ## Not done
-No sitemap submission, no "Request indexing", no Indexing API, no paid data, no email, no code deploy.
+No "Request indexing", no Indexing API, no paid data, no email. Deploy remains a host-side action.

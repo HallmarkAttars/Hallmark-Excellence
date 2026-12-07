@@ -92,6 +92,37 @@
       "rows": ["P-013", "P-014", "P-015", "P-016", "P-017"],
       "approved_by": "owner",
       "date": "2026-12-02"
+    },
+    {
+      "id": "APR-2026-12-02-05",
+      "action": "write",
+      "rows": ["P-018", "P-019", "P-020"],
+      "approved_by": "owner",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "APR-2026-12-02-06",
+      "action": "publish",
+      "rows": ["P-018", "P-019", "P-020"],
+      "approved_by": "owner",
+      "date": "2026-12-02",
+      "note": "Patch at seo/patches/P-018-P-020.patch applied locally via owner-authorised shell git apply after .opencode/opencode.jsonc denied the edit tool. npm test: 714 passed; npm run build: OK. No commit, push or deploy."
+    },
+    {
+      "id": "APR-2026-12-04-01",
+      "action": "schedule",
+      "rows": ["seo-keywords", "seo-serp", "seo-content-brief", "seo-fix-preparer", "seo-ops"],
+      "approved_by": "owner",
+      "date": "2026-12-04",
+      "note": "Daily 09:00 IST keywords+SERP (aut_242076a75001zDwCXpCr8hu8D1) and weekly Sunday 10:00 IST full team+fleet health (aut_242076a89001cBjxsbEljzm2gj). Read-only observation and preparation only; no deploy, commit, push, sitemap, indexing request, package install, paid API, email or schedule change."
+    },
+    {
+      "id": "APR-2026-12-04-02",
+      "action": "declined",
+      "rows": ["flowise-install"],
+      "approved_by": "owner",
+      "date": "2026-12-04",
+      "note": "Owner declined installing Flowise. FlowiseDocs is archived documentation-only; seo/docs/flowise-seo-team.md kept as a reference design only."
     }
   ],
   "processed": {

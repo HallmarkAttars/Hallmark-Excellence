@@ -1,0 +1,154 @@
+--- a/storefront/src/data/content.js
++++ b/storefront/src/data/content.js
+@@ -209,6 +209,13 @@
+ // in the server-rendered home body, and embedded as FAQPage schema.
+ // --------------------------------------------------------------------------
+ export const HOME_FAQS = [
++  // P-019 — answer-first brand definition for search and AI answers.
++  {
++    group: 'store-orders',
++    question: 'What is Arees Perfumes?',
++    answer:
++      'Arees Perfumes is a Chennai fragrance brand under Hikma Exports, offering alcohol-free attars, oud, bakhoor and concentrated perfume oils for retail and wholesale customers. Alongside its sister brand Dahab, it supplies 8ml and 6ml roll-on attars, loose fragrance oils from 100 g, and private-label and export support.',
++  },
+   {
+     group: 'store-orders',
+     question: 'Where is Arees Perfumes located?',
+@@ -344,7 +351,20 @@
+       'From 83 & 84, Moore Street, Mannadi, George Town, Chennai, we supply alcohol-free attars, oud oils, fragrance oils, bakhoor, roll-on perfumes, and perfume packaging to customers and trade partners across India.',
+     ],
+   },
++  // P-020 — clarify the distinct-but-related brands for search and AI answers.
++  relationship: {
++    heading: 'How Arees, Dahab and Hikma Exports relate',
++    paragraphs: [
++      'Arees Perfumes and Dahab are separate retail fragrance brands under Hikma Exports. Hikma Perfumes is the name used by Hikma Exports for wholesale and export supply. Arees leans bold and smoky; Dahab leans golden and floral. Both retail brands are part of the same Chennai business, serving retail customers, perfumers, gift shops and export buyers.',
++      'Each brand keeps its own identity and product pages. Hikma Exports handles loose attar and fragrance oil orders from 100 g, branded Arees and Dahab roll-on packs from 6 pieces, private-label orders and quotation-based export support. GST invoice and IEC documentation are available.',
++    ],
++  },
+   faqs: [
++    {
++      question: 'How are Arees Perfumes, Dahab and Hikma Exports related?',
++      answer:
++        'Arees Perfumes and Dahab are separate retail fragrance brands under Hikma Exports, the Chennai parent company. Hikma Perfumes is the wholesale and export identity used by Hikma Exports. All three names refer to the same Chennai business.',
++    },
+     {
+       question: 'Who owns Arees Perfumes?',
+       answer:
+@@ -395,6 +415,8 @@
+   title: 'Hikma Exports: Perfume Wholesaler & Exporter in Chennai',
+   intro:
+     'Hikma Exports is the Chennai-based parent company of the separate Arees and Dahab fragrance brands and the fragrance house behind Hikma Perfumes. From Chennai, we supply alcohol-free attars, oud oils, fragrance oils, bakhoor, roll-on perfumes and perfume packaging to retailers, perfumers, distributors and export buyers in India and international markets.',
++  // P-018 — answer-first entity block for search engines and AI answers.
++  answerHeading: 'What is Hikma Exports?',
+   quickFacts: [
+     { label: 'Loose attar / fragrance oil MOQ', value: '100g - 10kg' },
+     { label: 'Branded Arees / Dahab packs', value: 'From 6 pieces, per brand' },
+@@ -405,7 +427,7 @@
+   ],
+   exportMarkets: ['Singapore', 'Malaysia', 'UAE', 'Sri Lanka', 'Saudi Arabia', 'Maldives'],
+   introParagraphs: [
+-    'Hikma Exports is based in Chennai. The company combines three decades of perfumery experience with wholesale distribution and international export support.',
++    'Hikma Exports is the Chennai-based wholesale and export desk of the Arees Perfumes and Dahab fragrance brands. It supplies alcohol-free attars, oud and fragrance oils, 6ml and 8ml roll-on perfumes, bakhoor and perfume packaging to retailers, perfumers, distributors and export buyers. Its wholesale and trade identity is Hikma Perfumes.',
+     'Hikma Perfumes is the fragrance identity used by Hikma Exports. Arees Perfumes and Dahab are the group\'s retail brands, giving trade buyers and individual customers access to the same fragrance standards.',
+     'Current buyer markets include Singapore, Malaysia, the UAE, Sri Lanka and the Maldives, with Saudi Arabia also confirmed, alongside customers across India. GST and IEC documentation are available for trade and export orders; registration numbers are shared directly with buyers when required.',
+   ],
+--- a/storefront/src/pages/HikmaExports.jsx
++++ b/storefront/src/pages/HikmaExports.jsx
+@@ -26,6 +26,9 @@
+       <div className="container hikma-container">
+         <section className="hikma-intro-card">
+           <div className="hikma-intro-copy">
++            {HIKMA_EXPORTS.answerHeading && (
++              <h2>{HIKMA_EXPORTS.answerHeading}</h2>
++            )}
+             {HIKMA_EXPORTS.introParagraphs.map((paragraph) => (
+               <p key={paragraph}>{paragraph}</p>
+             ))}
+--- a/storefront/src/pages/HikmaExports.css
++++ b/storefront/src/pages/HikmaExports.css
+@@ -52,6 +52,7 @@
+   max-width: 920px;
+ }
+ 
++.hikma-intro-copy h2,
+ .hikma-section h2,
+ .hikma-offerings h2,
+ .hikma-related h2,
+--- a/storefront/src/pages/About.jsx
++++ b/storefront/src/pages/About.jsx
+@@ -2,11 +2,12 @@
+ import { ABOUT } from '../data/content'
+ import { IMAGES } from '../config/assets'
+ import SEO from '../components/seo/SEO'
+-import { buildBreadcrumbsSchema, buildFAQSchema } from '../utils/seo'
++import { buildBreadcrumbsSchema, buildFAQSchema, buildOrganizationSchema } from '../utils/seo'
+ import './About.css'
+ 
+ export default function About() {
+   const aboutSchema = [
++    buildOrganizationSchema(),
+     buildBreadcrumbsSchema([
+       { name: 'Home', path: '/' },
+       { name: 'About Us', path: '/about' },
+@@ -18,7 +19,7 @@
+     <div>
+       <SEO
+         title="About Arees Perfumes | Hikma Exports Chennai"
+-        description="Learn about Arees Perfumes, a Chennai fragrance brand under Hikma Exports, offering alcohol-free attars, oud and perfume oils for retail and wholesale."
++        description="Arees Perfumes and Dahab are the retail fragrance brands of Hikma Exports, with Hikma Perfumes as the wholesale and export identity from Chennai."
+         canonical="/about"
+         schema={aboutSchema}
+       />
+@@ -53,6 +54,22 @@
+           </p>
+         </section>
+ 
++        <section className="about-hikma">
++          <h2>{ABOUT.relationship.heading}</h2>
++          {ABOUT.relationship.paragraphs.map((p, i) => (
++            <p key={i}>{p}</p>
++          ))}
++          <p className="about-hikma-link">
++            <Link to="/brand/arees">Arees Perfumes</Link>
++            {' · '}
++            <Link to="/brand/dahab">Dahab</Link>
++            {' · '}
++            <Link to="/hikma-exports">Hikma Exports</Link>
++            {' · '}
++            <Link to="/wholesale">Wholesale &amp; export</Link>
++          </p>
++        </section>
++
+         <section className="about-values">
+           {ABOUT.values.map((value) => (
+             <div key={value.title}>
+--- a/storefront/src/utils/seo.js
++++ b/storefront/src/utils/seo.js
+@@ -303,6 +303,8 @@
+     alternateName: ['Arees Attars & Perfumes'],
+     description:
+       'Arees Perfumes is the Chennai retail fragrance brand of Hikma Exports, offering alcohol-free attars, oud, bakhoor and perfume oils for retail and wholesale.',
++    disambiguatingDescription:
++      'Chennai fragrance brand for alcohol-free attars, oud, bakhoor and perfume oils, part of Hikma Exports.',
+     url: origin,
+     logo: `${origin}/HE%20color%20Logo.png`,
+     slogan: 'Alcohol-free attars, oud and perfume oils from Chennai',
+@@ -409,6 +411,8 @@
+     alternateName: ['Hikma Perfumes'],
+     description:
+       'Hikma Exports is a Chennai-based perfume wholesaler and exporter, and the parent company of the separate Arees and Dahab fragrance brands. Its fragrance identity, Hikma Perfumes, supplies attars, oud oils, fragrance oils, bakhoor and perfume packaging for wholesale and export.',
++    disambiguatingDescription:
++      'Chennai wholesale and export desk of Arees Perfumes and Dahab, supplying alcohol-free attars, oud and fragrance oils.',
+     url: `${origin}/hikma-exports`,
+     logo: `${origin}/HE%20color%20Logo.png`,
+     email: WHOLESALE_CONTACT.email,
+@@ -963,7 +967,7 @@
+   return {
+     title: 'Perfume Exporter in Chennai | Hikma Exports & Hikma Perfumes',
+     description:
+-      'Hikma Exports supplies alcohol-free attars, oils, roll-ons and bakhoor from Chennai. GST invoice, IEC documents and written export quotations.',
++      'Hikma Exports is the Chennai wholesale and export desk of Arees Perfumes and Dahab, supplying attars, fragrance oils, roll-ons, bakhoor and packaging.',
+     canonical: '/hikma-exports',
+     image: DEFAULT_OG_IMAGE,
+     type: 'website',

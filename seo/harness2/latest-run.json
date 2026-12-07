@@ -1,0 +1,10 @@
+{
+  "done": 4,
+  "failed": 0,
+  "skipped": 0,
+  "rollout_executions": 56,
+  "editor_calls": 64,
+  "lessons_path": "seo/harness2/LESSONS-LEARNED.md",
+  "report_path": "seo/reports/harness2-seo-geo-aeo-2026-12-07.md",
+  "adopted_harness": "seo/harness2/adopted_harness"
+}

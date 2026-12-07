@@ -55,3 +55,7 @@ tools/seo/reports/
 
 # --- Local scratch scripts (never publish; may contain test credentials) ---
 scratch/
+
+# --- Google Research Harness2 checkout & temporary rollout artifacts ---
+tools/harness2/
+seo/harness2/runs/

@@ -1,0 +1,943 @@
+{
+  "site": "https://www.areesperfumes.in/",
+  "crawled_at": "20261206T173443Z",
+  "max_pages": 10,
+  "sitemap_urls": 439,
+  "pages": [
+    {
+      "url": "https://www.areesperfumes.in/",
+      "status": 200,
+      "title": "Arees Perfumes | Attars, Bakhoor & Arabic Perfumes in Chennai",
+      "description": "Premium attars, bakhoor, oud and Arabic perfumes from Arees Perfumes — alcohol-free, delivered across India, with retail, wholesale and export supply from Chennai.",
+      "canonical": "https://www.areesperfumes.in/",
+      "robots": "index,follow",
+      "h1": "YOUR SCENT, YOUR SIGNATURE",
+      "h2_count": 6,
+      "images": 0,
+      "images_missing_alt": 0,
+      "jsonld_scripts": 4,
+      "word_count": 1016,
+      "source": "crawl"
+    },
+    {
+      "url": "https://www.areesperfumes.in/about",
+      "status": 200,
+      "title": "About Arees Perfumes | Hikma Exports Chennai",
+      "description": "Learn about Arees Perfumes, a Chennai fragrance brand under Hikma Exports, offering alcohol-free attars, oud and perfume oils for retail and wholesale.",
+      "canonical": "https://www.areesperfumes.in/about",
+      "robots": "index,follow",
+      "h1": "Arees Perfumes by Hikma Exports",
+      "h2_count": 4,
+      "images": 0,
+      "images_missing_alt": 0,
+      "jsonld_scripts": 2,
+      "word_count": 843,
+      "source": "crawl"
+    },
+    {
+      "url": "https://www.areesperfumes.in/attar-perfume-shop-south-india",
+      "status": 200,
+      "title": "Attar Shop in Chennai | Mannadi, George Town | Arees Perfumes",
+      "description": "Attar shop in Mannadi, George Town, Chennai for alcohol-free attars, oud, bakhoor and roll-on perfume oils. Retail and wholesale, delivered across South India.",
+      "canonical": "https://www.areesperfumes.in/attar-perfume-shop-south-india",
+      "robots": "index,follow",
+      "h1": "Attar Shop in Chennai & South India",
+      "h2_count": 5,
+      "images": 0,
+      "images_missing_alt": 0,
+      "jsonld_scripts": 3,
+      "word_count": 1038,
+      "source": "crawl"
+    },
+    {
+      "url": "https://www.areesperfumes.in/brand/arees",
+      "status": 200,
+      "title": "Arees Perfumes | Attars, Oud & Perfume Oils",
+      "description": "Discover Arees and Arees Perfumes: alcohol-free attars, musk, oud and concentrated fragrance oils crafted in Chennai. Retail and wholesale across India.",
+      "canonical": "https://www.areesperfumes.in/brand/arees",
+      "robots": "index,follow",
+      "h1": "Arees",
+      "h2_count": 3,
+      "images": 0,
+      "images_missing_alt": 0,
+      "jsonld_scripts": 2,
+      "word_count": 417,
+      "source": "crawl"
+    },
+    {
+      "url": "https://www.areesperfumes.in/brand/arees-luxury",
+      "status": 200,
+      "title": "Arees Luxury | Rare Oud & Artisanal Attars | Chennai",
+      "description": "Explore Arees Luxury: rare oud, amber, rose and artisanal attars from Arees Perfumes in Chennai. Alcohol-free perfume oils for retail and wholesale.",
+      "canonical": "https://www.areesperfumes.in/brand/arees-luxury",
+      "robots": "index,follow",
+      "h1": "Arees Luxury",
+      "h2_count": 3,
+      "images": 0,
+      "images_missing_alt": 0,
+      "jsonld_scripts": 2,
+      "word_count": 391,
+      "source": "crawl"
+    },
+    {
+      "url": "https://www.areesperfumes.in/brand/bakhoor",
+      "status": 200,
+      "title": "Arees Bakhoor | Bakhoor, Incense & Attar Oils",
+      "description": "Shop Arees Bakhoor for traditional scented wood chips, incense and bakhoor blends from Arees Perfumes in Chennai. Delivery across India.",
+      "canonical": "https://www.areesperfumes.in/brand/bakhoor",
+      "robots": "index,follow",
+      "h1": "Arees Bakhoor",
+      "h2_count": 3,
+      "images": 0,
+      "images_missing_alt": 0,
+      "jsonld_scripts": 2,
+      "word_count": 398,
+      "source": "crawl"
+    },
+    {
+      "url": "https://www.areesperfumes.in/brand/dahab",
+      "status": 200,
+      "title": "Dahab Attars | Alcohol-Free Perfume Oils | Chennai",
+      "description": "Shop Dahab Perfumes and Dahab Attars: concentrated, alcohol-free perfume oils with rich oriental projection, enduring sillage and delivery across India.",
+      "canonical": "https://www.areesperfumes.in/brand/dahab",
+      "robots": "index,follow",
+      "h1": "Dahab",
+      "h2_count": 3,
+      "images": 0,
+      "images_missing_alt": 0,
+      "jsonld_scripts": 2,
+      "word_count": 414,
+      "source": "crawl"
+    },
+    {
+      "url": "https://www.areesperfumes.in/brands",
+      "status": 200,
+      "title": "Our Fragrance Brands | Arees Perfumes",
+      "description": "Discover our exclusive collections of authentic luxury attars, perfumes, and oud oils crafted with heritage and excellence.",
+      "canonical": "https://www.areesperfumes.in/brands",
+      "robots": "index,follow",
+      "h1": "Our Fragrance Brands",
+      "h2_count": 2,
+      "images": 0,
+      "images_missing_alt": 0,
+      "jsonld_scripts": 1,
+      "word_count": 346,
+      "source": "crawl"
+    },
+    {
+      "url": "https://www.areesperfumes.in/categories",
+      "status": 200,
+      "title": "All Fragrance Categories | Arees Perfumes",
+      "description": "Explore all fragrance categories at Arees Perfumes. Discover pure attars, oud oils, musk, and traditional perfumes crafted with excellence in Chennai.",
+      "canonical": "https://www.areesperfumes.in/categories",
+      "robots": "index,follow",
+      "h1": "Fragrance Categories",
+      "h2_count": 3,
+      "images": 0,
+      "images_missing_alt": 0,
+      "jsonld_scripts": 1,
+      "word_count": 367,
+      "source": "crawl"
+    },
+    {
+      "url": "https://www.areesperfumes.in/categories/bakhoor",
+      "status": 200,
+      "title": "Bakhoor Perfume, Attar & Fragrance Online | Arees Perfumes",
+      "description": "Shop bakhoor perfume, bakhoor attar and scented wood chips from Arees Perfumes. Alcohol-free, delivered across India.",
+      "canonical": "https://www.areesperfumes.in/categories/bakhoor",
+      "robots": "index,follow",
+      "h1": "Bakhoor",
+      "h2_count": 5,
+      "images": 0,
+      "images_missing_alt": 0,
+      "jsonld_scripts": 2,
+      "word_count": 681,
+      "source": "crawl"
+    }
+  ],
+  "links": [
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/shop"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/categories"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/brands"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/categories/roll-on-attars"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/categories/bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/categories/fragrance-oils"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/categories/spray-bottles"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/categories/roll-on-bottles"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/categories/display-bottles"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/categories/face-wash"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/brand/arees"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/brand/bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/brand/arees-luxury"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/brand/dahab"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/wholesale"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/guides"
+    },
+    {
+      "source": "https://www.areesperfumes.in/",
+      "target": "https://www.areesperfumes.in/contact"
+    },
+    {
+      "source": "https://www.areesperfumes.in/about",
+      "target": "https://www.areesperfumes.in/wholesale"
+    },
+    {
+      "source": "https://www.areesperfumes.in/attar-perfume-shop-south-india",
+      "target": "https://www.areesperfumes.in/shop"
+    },
+    {
+      "source": "https://www.areesperfumes.in/attar-perfume-shop-south-india",
+      "target": "https://www.areesperfumes.in/wholesale"
+    },
+    {
+      "source": "https://www.areesperfumes.in/attar-perfume-shop-south-india",
+      "target": "https://www.areesperfumes.in/contact"
+    },
+    {
+      "source": "https://www.areesperfumes.in/attar-perfume-shop-south-india",
+      "target": "https://www.areesperfumes.in/categories/roll-on-attars"
+    },
+    {
+      "source": "https://www.areesperfumes.in/attar-perfume-shop-south-india",
+      "target": "https://www.areesperfumes.in/categories/bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/attar-perfume-shop-south-india",
+      "target": "https://www.areesperfumes.in/categories/fragrance-oils"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/brands"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/sports-polo"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/cr7"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/pink-musk"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/royal-marriage-2"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/royal-marriage-grey"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/sabaya-2"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/sandal-2"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/secret-darling"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/shahi-oudh"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/soft"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/white-musk"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/bleu-lady"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/marikolundhu"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/mukhallath-al-oudh"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/oudh-kuwaiti"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/opan"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/own-man-show"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/race"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/rasheeqa"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/red-rose"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/litchi"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/jannathul-firdous"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/javadhu"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/product/initiate"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/categories/roll-on-attars"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/categories/fragrance-oils"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/categories/bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/guides/attar-vs-perfume-oil"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/wholesale"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees",
+      "target": "https://www.areesperfumes.in/contact"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees-luxury",
+      "target": "https://www.areesperfumes.in/"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees-luxury",
+      "target": "https://www.areesperfumes.in/brands"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees-luxury",
+      "target": "https://www.areesperfumes.in/product/white-orchid-aqua-luxury"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees-luxury",
+      "target": "https://www.areesperfumes.in/product/top-fort-black-orchid-luxury"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees-luxury",
+      "target": "https://www.areesperfumes.in/product/oudh-luxury"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees-luxury",
+      "target": "https://www.areesperfumes.in/product/hawas-luxury"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees-luxury",
+      "target": "https://www.areesperfumes.in/categories/roll-on-attars"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees-luxury",
+      "target": "https://www.areesperfumes.in/categories/fragrance-oils"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees-luxury",
+      "target": "https://www.areesperfumes.in/categories/bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees-luxury",
+      "target": "https://www.areesperfumes.in/guides/attar-vs-perfume-oil"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees-luxury",
+      "target": "https://www.areesperfumes.in/wholesale"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/arees-luxury",
+      "target": "https://www.areesperfumes.in/contact"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/brands"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/product/ameer-al-oudh-bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/product/noora-bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/product/jannathul-firdous-bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/product/ad-dawli"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/product/bait-alzawaj-bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/product/bait-al-oud-bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/categories/roll-on-attars"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/categories/fragrance-oils"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/categories/bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/guides/attar-vs-perfume-oil"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/wholesale"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/bakhoor",
+      "target": "https://www.areesperfumes.in/contact"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/brands"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/sumaiya"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/royal-marriage"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/ameer-al-oudh"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/ice-blue"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/blue-oudh"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/9am"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/african-spices"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/darker-night"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/marj"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/royal-prophecy"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/strawberry-melon"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/wsl-pure"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/classic"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/cr7-2"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/abidas"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/white-oudh"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/lacoste"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/gucci-floral"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/forest-oudh"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/shada"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/chocolate-musk"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/dlove"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/watermelon"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/product/cold-water"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/categories/roll-on-attars"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/categories/fragrance-oils"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/categories/bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/guides/attar-vs-perfume-oil"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/wholesale"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brand/dahab",
+      "target": "https://www.areesperfumes.in/contact"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/sumaiya"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/royal-marriage"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/sports-polo"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/cr7"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/pink-musk"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/srk"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/zara-red-vanilla"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/x-man"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/ysl-homme-eu"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/vampire-blood"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/nazneen"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/peach"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/rose-vanilla-mancera"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/sandaliya-arees"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/solid-sapil-swiss-arabian"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/tea-rose"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/tom-ford-tobacco-vanilla"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/tulip"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/olympia-pacco-raban"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/oudh-24"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/oudh-sheikha"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/ombre-nomade-louis-vuitton"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/qaf"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/product/safa-marwa"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/brand/arees"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/brand/bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/brand/arees-luxury"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/brand/dahab"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/brand/arees"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/brand/dahab"
+    },
+    {
+      "source": "https://www.areesperfumes.in/brands",
+      "target": "https://www.areesperfumes.in/hikma-exports"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/sumaiya"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/royal-marriage"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/sports-polo"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/cr7"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/pink-musk"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/srk"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/zara-red-vanilla"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/x-man"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/ysl-homme-eu"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/vampire-blood"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/nazneen"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/peach"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/rose-vanilla-mancera"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/sandaliya-arees"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/solid-sapil-swiss-arabian"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/tea-rose"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/tom-ford-tobacco-vanilla"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/tulip"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/olympia-pacco-raban"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/oudh-24"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/oudh-sheikha"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/ombre-nomade-louis-vuitton"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/qaf"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/product/safa-marwa"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/categories/roll-on-attars"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/categories/fragrance-oils"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/categories/roll-on-bottles"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/categories/spray-bottles"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/categories/display-bottles"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/categories/face-wash"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/categories/bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/brand/arees"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/brand/bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/brand/arees-luxury"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/brand/dahab"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/shop"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/wholesale"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories",
+      "target": "https://www.areesperfumes.in/guides"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories/bakhoor",
+      "target": "https://www.areesperfumes.in/"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories/bakhoor",
+      "target": "https://www.areesperfumes.in/categories"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories/bakhoor",
+      "target": "https://www.areesperfumes.in/product/ameer-al-oudh-bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories/bakhoor",
+      "target": "https://www.areesperfumes.in/product/noora-bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories/bakhoor",
+      "target": "https://www.areesperfumes.in/product/jannathul-firdous-bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories/bakhoor",
+      "target": "https://www.areesperfumes.in/product/ad-dawli"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories/bakhoor",
+      "target": "https://www.areesperfumes.in/product/bait-alzawaj-bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories/bakhoor",
+      "target": "https://www.areesperfumes.in/product/bait-al-oud-bakhoor"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories/bakhoor",
+      "target": "https://www.areesperfumes.in/guides/bakhoor-guide"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories/bakhoor",
+      "target": "https://www.areesperfumes.in/guides/oud-perfume-guide"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories/bakhoor",
+      "target": "https://www.areesperfumes.in/wholesale"
+    },
+    {
+      "source": "https://www.areesperfumes.in/categories/bakhoor",
+      "target": "https://www.areesperfumes.in/hikma-exports"
+    }
+  ],
+  "issues": [],
+  "blocked": [],
+  "limitation": "Static HTML only; JavaScript-rendered content not evaluated."
+}

@@ -1,0 +1,23 @@
+{
+  "generated_at_utc": "2026-12-06T17:35:13.763731+00:00",
+  "audit_dir": "seo/reports/audits/audit-20261206T173513Z",
+  "overall_score": 96.0,
+  "category_scores": {
+    "technical": 100,
+    "on_page_content": 100,
+    "schema": 100,
+    "ecommerce": 85,
+    "transport_performance": 95,
+    "geo_aeo": 100,
+    "local_entity": 75
+  },
+  "sitemap_total_urls": 439,
+  "pages_checked": 15,
+  "finding_counts": {
+    "CRITICAL": 0,
+    "HIGH": 1,
+    "MEDIUM": 2,
+    "LOW": 0,
+    "INFO": 1
+  }
+}
