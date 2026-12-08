@@ -540,15 +540,19 @@ export const GUIDES = [
   },
   {
     slug: 'bakhoor-guide',
-    title: 'What Is Bakhoor? A Practical Guide to Arees Bakhoor',
-    seoTitle: 'Bakhoor Perfume: Six Arees Scents and How to Use',
+    title: 'What Is Bakhoor (Bakur)? Usage, Burner Guide & Verified Arees Blends',
+    seoTitle: 'What Is Bakhoor? How to Burn Bakhoor & Oud Incense | Arees',
     description:
-      'Bakhoor is a scented resin and oil incense with benefits at home and events. Learn how to use it and explore six Arees bakhoor scents from Chennai.',
+      'What is bakhoor (bakur), how to burn it safely on charcoal or electric burners, and verified Arees bakhoor blends from Chennai for retail & wholesale buyers.',
     excerpt:
-      'Bakhoor turns an ordinary room into a fragrant space. Here is what bakhoor actually is, how homes in India and the Gulf use it, and how to burn and buy it well.',
+      'Bakhoor (also spelled bakur) refers to scented wood chips or compressed fragrance bricks warmed over charcoal or an electric incense burner to scent homes and Majlis spaces.',
     shopCta: {
       label: 'Shop bakhoor perfume, chips & incense',
       to: '/categories/bakhoor',
+    },
+    wholesaleCta: {
+      label: 'Buy Bakhoor Wholesale / Bulk',
+      to: '/wholesale',
     },
     category: 'Fragrance Basics',
     readTime: '6 min read',
@@ -651,6 +655,8 @@ export const GUIDES = [
     ],
     related: [
       { label: 'Browse bakhoor and incense fragrances', to: '/categories/bakhoor' },
+      { label: 'Wholesale bakhoor & attar supply', to: '/wholesale' },
+      { label: 'Hikma Exports — Chennai Fragrance Exporter', to: '/hikma-exports' },
       { label: 'Oud, amber and musk families explained', to: '/guides/oud-perfume-guide' },
     ],
   },
@@ -807,6 +813,14 @@ export const GUIDES = [
       'A practical guide to roll-on attars: choose a scent family, apply it with the steel-ball applicator and store it properly. Based on the Arees and Dahab ranges.',
     excerpt:
       'A 6ml roll-on is a concentrated alcohol-free oil with a steel-ball applicator. Here is how to choose a family, apply it and store it.',
+    shopCta: {
+      label: 'Shop roll-on attars (6ml & 8ml)',
+      to: '/categories/roll-on-attars',
+    },
+    wholesaleCta: {
+      label: 'Buy Wholesale / Bulk Attars',
+      to: '/wholesale',
+    },
     category: 'Buying Guides',
     readTime: '5 min read',
     published: '2026-11-02',
@@ -872,11 +886,13 @@ export const GUIDES = [
     ],
     related: [
       { label: 'Browse roll-on attars', to: '/categories/roll-on-attars' },
+      { label: 'Bulk fragrance oils (from 100 g)', to: '/categories/fragrance-oils' },
       { label: 'Sumaiya', to: '/product/sumaiya' },
       { label: 'Royal Marriage', to: '/product/royal-marriage' },
       { label: 'Dahab', to: '/brand/dahab' },
       { label: 'Arees', to: '/brand/arees' },
       { label: 'Wholesale enquiries', to: '/wholesale' },
+      { label: 'Hikma Exports — Chennai Fragrance Exporter', to: '/hikma-exports' },
     ],
   },
   {

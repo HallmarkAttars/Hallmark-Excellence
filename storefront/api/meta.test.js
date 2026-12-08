@@ -141,24 +141,26 @@ describe('injectSeoHtml', () => {
 describe('buildB2bBodyHtml', () => {
   it('renders the wholesale page copy, checklist, MOQ facts and FAQs', () => {
     const html = buildB2bBodyHtml('wholesale')
-    expect(html).toContain('<h1>Perfume &amp; Attar Wholesale in Chennai</h1>')
+    expect(html).toContain('<h1>Wholesale Attars, Bulk Fragrance Oils &amp; Perfumery Packaging from Chennai</h1>')
     expect(html).toContain('What to Include in Your Wholesale Enquiry')
     expect(html).toContain('What is the wholesale minimum order quantity?')
     expect(html).toContain('<strong>Loose attar / fragrance oil MOQ:</strong> 100g - 10kg')
-    expect(html).toContain('<strong>Branded Arees / Dahab packs:</strong> From 6 pieces, per brand')
+    expect(html).toContain('<strong>Branded Arees / Dahab packs:</strong> Arees 8ml: 12+ pcs; Dahab 6ml: 6+ pcs')
     expect(html).toContain('Private Label &amp; Event Orders')
-    expect(html).toContain('GST-registered business with IEC')
+    expect(html).toContain('GST + IEC')
   })
 
   it('renders the Hikma Exports entity copy, export facts and FAQs', () => {
     const html = buildB2bBodyHtml('hikma-exports')
-    expect(html).toContain('<h1>Hikma Exports: Perfume Wholesaler &amp; Exporter in Chennai</h1>')
+    expect(html).toContain('<h1>Hikma Exports — Chennai B2B Attar, Fragrance Oil &amp; Packaging Exporter</h1>')
     expect(html).toContain('What an Export Quotation Confirms')
     expect(html).toContain('What are the wholesale desk hours and lead time?')
     expect(html).toContain('Singapore, Malaysia, the UAE, Sri Lanka and the Maldives')
     expect(html).toContain('<strong>Loose attar / fragrance oil MOQ:</strong> 100g - 10kg')
-    expect(html).toContain('<strong>Branded Arees / Dahab packs:</strong> From 6 pieces, per brand')
+    expect(html).toContain('<strong>Branded Arees / Dahab packs:</strong> Arees 8ml from 12 pieces; Dahab 6ml from 6 pieces (per brand)')
     expect(html).toContain('GST-registered business with IEC')
+    expect(html).toContain('/categories/fragrance-oils')
+    expect(html).toContain('/categories/roll-on-attars')
   })
 
   it('returns nothing for non-B2B pages', () => {
@@ -573,12 +575,32 @@ describe('meta handler', () => {
     )
 
     expect(res.statusCode).toBe(200)
-    expect(res.body).toContain('<title>Perfume Exporter in Chennai | Hikma Exports &amp; Hikma Perfumes</title>')
+    expect(res.body).toContain('<title>Hikma Exports Chennai — Wholesale Attar &amp; Fragrance Oil Exporter</title>')
     expect(res.body).toContain('rel="canonical" href="https://www.areesperfumes.in/hikma-exports"')
     expect(res.body).toContain('application/ld+json')
     expect(res.body).toContain('data-prerender="true"')
-    expect(res.body).toContain('<h1>Hikma Exports: Perfume Wholesaler &amp; Exporter in Chennai</h1>')
+    expect(res.body).toContain('<h1>Hikma Exports — Chennai B2B Attar, Fragrance Oil &amp; Packaging Exporter</h1>')
     expect(res.body).toContain('Singapore, Malaysia, the UAE, Sri Lanka and the Maldives')
+  })
+
+  it('serves 200 OK editorial fallback for canonical categories when upstream /categories fails', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      const value = String(url)
+      if (value.endsWith('/index.html')) return htmlResponse(shell)
+      throw new Error('Upstream /categories timeout')
+    }))
+
+    const res = createRes()
+    await handler(
+      { query: { type: 'category', slug: 'fragrance-oils' }, headers: { host: 'www.areesperfumes.in' }, method: 'GET' },
+      res
+    )
+
+    expect(res.statusCode).toBe(200)
+    expect(res.body).toContain('rel="canonical" href="https://www.areesperfumes.in/categories/fragrance-oils"')
+    expect(res.body).toContain('data-prerender="true"')
+    expect(res.body).toContain('/wholesale')
+    expect(res.body).toContain('/hikma-exports')
   })
 
   it('server-renders the guides index and guide article body', async () => {

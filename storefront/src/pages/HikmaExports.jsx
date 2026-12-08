@@ -81,18 +81,21 @@ export default function HikmaExports() {
         <section className="hikma-related" aria-labelledby="hikma-related-heading">
           <h2 id="hikma-related-heading">Explore the Hikma Exports Group</h2>
           <div className="hikma-related-links">
-            <Link to="/about">About Arees and Dahab</Link>
+            <Link to="/categories/fragrance-oils">Bulk Fragrance Oils</Link>
+            <Link to="/categories/roll-on-attars">Roll-On Attars</Link>
+            <Link to="/categories/spray-bottles">Perfume Spray Bottles</Link>
+            <Link to="/wholesale">Wholesale Attars</Link>
             <Link to="/brand/arees">Arees Perfumes</Link>
             <Link to="/brand/dahab">Dahab</Link>
-            <Link to="/wholesale">Wholesale Attars</Link>
+            <Link to="/about">About Arees and Dahab</Link>
           </div>
         </section>
 
         <section className="hikma-contact" aria-labelledby="hikma-contact-heading">
           <h2 id="hikma-contact-heading">Contact Hikma Exports</h2>
           <p>
-            For wholesale pricing, export enquiries, product availability or a visit to the
-            Moore Street office, contact the Chennai team.
+            For wholesale pricing, export enquiries, product availability or a visit to our
+            Chennai office, contact the team.
           </p>
           <div className="hikma-contact-details">
             <p><strong>Address:</strong> {WHOLESALE_CONTACT.address}</p>

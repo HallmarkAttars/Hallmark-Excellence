@@ -44,6 +44,8 @@ export function normalizeGuideSlug(slug) {
   return String(slug ?? '').trim().toLowerCase()
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 // Product URL builder — prefers the SEO slug (keyword-rich URLs) and falls
 // back to the raw product id, which STAYS VALID even after slugs ship
 // (per the rollout decision: UUID URLs remain valid; canonicals consolidate
@@ -215,6 +217,9 @@ export function buildSitemapXml({ baseUrl, pages = STATIC_PAGES, categories = []
   for (const product of products) {
     if (!product?.id) continue
     if (product.is_active === false) continue
+    // Never emit bare UUID product URLs in sitemap.xml — they cannibalize
+    // canonical slug URLs and 301-redirect anyway.
+    if (!product.slug && UUID_RE.test(String(product.id))) continue
     addEntry(`${base}${productPath(product)}`, product.updated_at || product.created_at)
   }
 
@@ -412,7 +417,7 @@ export function buildHikmaExportsSchema({ origin = CANONICAL_ORIGIN, sameAs = []
     description:
       'Hikma Exports is a Chennai-based perfume wholesaler and exporter, and the parent company of the separate Arees and Dahab fragrance brands. Its fragrance identity, Hikma Perfumes, supplies attars, oud oils, fragrance oils, bakhoor and perfume packaging for wholesale and export.',
     disambiguatingDescription:
-      'Chennai wholesale and export desk of Arees Perfumes and Dahab, supplying alcohol-free attars, oud and fragrance oils.',
+      'Chennai, India B2B fragrance manufacturer and exporter (parent wholesale division of Arees Perfumes and Dahab, distinct from unrelated pharmaceutical or third-party fragrance companies).',
     url: `${origin}/hikma-exports`,
     logo: `${origin}/HE%20color%20Logo.png`,
     email: WHOLESALE_CONTACT.email,
@@ -429,7 +434,7 @@ export function buildHikmaExportsSchema({ origin = CANONICAL_ORIGIN, sameAs = []
       contactType: 'sales',
       telephone: WHOLESALE_CONTACT.phoneTel,
       email: WHOLESALE_CONTACT.email,
-      areaServed: ['IN', 'SG', 'MY', 'AE', 'LK', 'MV'],
+      areaServed: ['IN', 'AE', 'SG', 'MY', 'LK', 'SA', 'MV'],
       availableLanguage: ['English', 'Tamil', 'Hindi'],
       hoursAvailable: {
         '@type': 'OpeningHoursSpecification',
@@ -450,7 +455,7 @@ export function buildHikmaExportsSchema({ origin = CANONICAL_ORIGIN, sameAs = []
         url: `${origin}/brand/dahab`,
       },
     ],
-    areaServed: ['India', 'Singapore', 'Malaysia', 'United Arab Emirates', 'Sri Lanka', 'Maldives'],
+    areaServed: ['India', 'United Arab Emirates', 'Singapore', 'Malaysia', 'Sri Lanka', 'Saudi Arabia', 'Maldives'],
     knowsAbout: [
       'Attars',
       'Oud oils',
@@ -490,7 +495,7 @@ export function buildWholesaleServiceSchema({ origin = CANONICAL_ORIGIN } = {}) 
         ...WHOLESALE_CONTACT.addressParts,
       },
     },
-    areaServed: ['India', 'Singapore', 'Malaysia', 'United Arab Emirates', 'Sri Lanka', 'Maldives'],
+    areaServed: ['India', 'United Arab Emirates', 'Singapore', 'Malaysia', 'Sri Lanka', 'Saudi Arabia', 'Maldives'],
     availableChannel: {
       '@type': 'ServiceChannel',
       servicePhone: {
@@ -559,8 +564,14 @@ export function buildProductSchema(product, origin = CANONICAL_ORIGIN, variant =
     activeVariants[0] ||
     null
 
+  const hasKnownStock =
+    typeof product.is_in_stock === 'boolean' || product.stock_quantity != null
   const inStock = isProductInStock(product)
-  const availability = inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'
+  const availability = hasKnownStock
+    ? inStock
+      ? 'https://schema.org/InStock'
+      : 'https://schema.org/OutOfStock'
+    : undefined
   const brandName = cleanProductName(product.brand_name) || 'Arees Perfumes'
   const productName = cleanProductName(product.name) || 'Product'
   const categoryName = cleanProductName(product.category_name)
@@ -583,7 +594,7 @@ export function buildProductSchema(product, origin = CANONICAL_ORIGIN, variant =
   }
   const offerBase = {
     priceCurrency: 'INR',
-    availability,
+    ...(availability ? { availability } : {}),
     itemCondition: 'https://schema.org/NewCondition',
     url: productUrl,
     seller: {
@@ -633,12 +644,14 @@ export function buildProductSchema(product, origin = CANONICAL_ORIGIN, variant =
     }))
   } else {
     const price = selectedVariant ? variantPrice(selectedVariant) : Number(product.price || 0)
-    offers = {
-      '@type': 'Offer',
-      ...offerBase,
-      price: Number.isFinite(price) && price > 0 ? price : 0,
-      name: variantName(selectedVariant),
-      sku: selectedVariant?.id || product.id,
+    if (Number.isFinite(price) && price > 0) {
+      offers = {
+        '@type': 'Offer',
+        ...offerBase,
+        price,
+        name: variantName(selectedVariant),
+        sku: selectedVariant?.id || product.id,
+      }
     }
   }
 
@@ -659,7 +672,7 @@ export function buildProductSchema(product, origin = CANONICAL_ORIGIN, variant =
       name: brandName,
     },
     ...(categoryName ? { category: categoryName } : {}),
-    offers,
+    ...(offers ? { offers } : {}),
     ...(hasVariant ? { hasVariant } : {}),
   }
 }
@@ -942,9 +955,9 @@ export function buildBrandSeo(brand, slug, { origin = CANONICAL_ORIGIN, products
 // 4d. Wholesale landing page SEO descriptor.
 export function buildWholesaleSeo({ origin = CANONICAL_ORIGIN } = {}) {
   return {
-    title: 'Perfume & Attar Wholesale in Chennai | Hikma Exports',
+    title: 'Wholesale Attars, Bulk Fragrance Oils & Export Supply | Arees Chennai',
     description:
-      'Wholesale attars, oils and roll-ons from Chennai. Loose oils from 100 g, separate Arees and Dahab packs from 6 pieces, private label and written quotations.',
+      'Source bulk fragrance oils, roll-on attars, and perfumery bottles from Chennai for South India retail counters and export to UAE, Singapore, Malaysia & GCC.',
     canonical: '/wholesale',
     image: DEFAULT_OG_IMAGE,
     type: 'website',
@@ -965,14 +978,15 @@ export function buildWholesaleSeo({ origin = CANONICAL_ORIGIN } = {}) {
 // 4e. Hikma Exports entity page SEO descriptor.
 export function buildHikmaExportsSeo({ origin = CANONICAL_ORIGIN, sameAs = HIKMA_EXPORTS.sameAs } = {}) {
   return {
-    title: 'Perfume Exporter in Chennai | Hikma Exports & Hikma Perfumes',
+    title: 'Hikma Exports Chennai — Wholesale Attar & Fragrance Oil Exporter',
     description:
-      'Hikma Exports is the Chennai wholesale and export desk of Arees Perfumes and Dahab, supplying attars, fragrance oils, roll-ons, bakhoor and packaging.',
+      'Hikma Exports (Chennai, India) is the B2B wholesale & export division behind Arees Perfumes, supplying attars, fragrance oils & perfumery packaging globally.',
     canonical: '/hikma-exports',
     image: DEFAULT_OG_IMAGE,
     type: 'website',
     schema: [
       buildHikmaExportsSchema({ origin, sameAs }),
+      buildWholesaleServiceSchema({ origin }),
       buildFAQSchema(HIKMA_EXPORTS.faqs),
       buildBreadcrumbsSchema(
         [
@@ -988,9 +1002,9 @@ export function buildHikmaExportsSeo({ origin = CANONICAL_ORIGIN, sameAs = HIKMA
 // 4e-2. Chennai / South India local landing page SEO descriptor.
 export function buildSouthIndiaSeo({ origin = CANONICAL_ORIGIN } = {}) {
   return {
-    title: 'Attar Shop in Chennai | Mannadi, George Town | Arees Perfumes',
+    title: 'Attar Shop in Chennai & South India | Arees Perfumes',
     description:
-      'Attar shop in Mannadi, George Town, Chennai for alcohol-free attars, oud, bakhoor and roll-on perfume oils. Retail and wholesale, delivered across South India.',
+      'Attar shop in Chennai for attars, oud, bakhoor and roll-on perfume oils. Retail and wholesale supply delivered across Chennai and South India.',
     canonical: '/attar-perfume-shop-south-india',
     image: DEFAULT_OG_IMAGE,
     type: 'website',
@@ -1110,7 +1124,7 @@ const STATIC_PAGE_SEO = {
   '/contact': {
     title: 'Contact Arees Perfumes | Chennai',
     description:
-      'Contact Arees Perfumes in Mannadi, George Town, Chennai for retail orders, wholesale enquiries and fragrance consultations.',
+      'Contact Arees Perfumes in Chennai for retail orders, wholesale enquiries and fragrance consultations.',
     canonical: '/contact',
     type: 'website',
     schema: buildBreadcrumbsSchema([

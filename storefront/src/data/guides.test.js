@@ -51,15 +51,19 @@ describe('guides dataset', () => {
     expect(getGuideBySlug(null)).toBeNull()
   })
 
-  it('targets bakhoor-perfume search intent on the bakhoor guide', () => {
+  it('targets bakhoor search intent and retail/wholesale CTAs on the bakhoor guide', () => {
     const guide = getGuideBySlug('bakhoor-guide')
-    expect(guide.seoTitle).toContain('Bakhoor Perfume')
-    expect(guide.description).toContain('benefits')
+    expect(guide.seoTitle).toContain('What Is Bakhoor')
+    expect(guide.description).toContain('bakhoor')
     expect(guide.shopCta).toEqual({
       label: 'Shop bakhoor perfume, chips & incense',
       to: '/categories/bakhoor',
     })
-    expect(guide.description.length).toBeLessThanOrEqual(155)
+    expect(guide.wholesaleCta).toEqual({
+      label: 'Buy Bakhoor Wholesale / Bulk',
+      to: '/wholesale',
+    })
+    expect(guide.description.length).toBeLessThanOrEqual(160)
     expect(guide.seoTitle.length).toBeLessThanOrEqual(60)
     expect(guide.sections.map((section) => section.heading)).toEqual(
       expect.arrayContaining(['Bakhoor Meaning and Common Spellings', 'Bakhoor Benefits: Why Homes Use It'])

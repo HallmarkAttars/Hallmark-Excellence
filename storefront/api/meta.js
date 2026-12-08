@@ -275,12 +275,29 @@ ${renderQuickFacts(HIKMA_EXPORTS.quickFacts)}
 <section>${renderParagraphs(HIKMA_EXPORTS.introParagraphs)}</section>
 ${renderSections(HIKMA_EXPORTS.sections)}
 <section><h2>What Hikma Exports Supplies</h2>${HIKMA_EXPORTS.offerings.map((item) => `<article><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p></article>`).join('')}</section>
+<section><h2>Core Wholesale &amp; Export Categories</h2><ul><li><a href="/categories/fragrance-oils">Bulk Fragrance Oils</a></li><li><a href="/categories/roll-on-attars">Roll-On Attars</a></li><li><a href="/categories/spray-bottles">Perfume Spray Bottles</a></li><li><a href="/wholesale">Wholesale Attars &amp; Pricing Tiers</a></li></ul></section>
 <section><h2>Hikma Exports FAQs</h2>${renderFaqs(HIKMA_EXPORTS.faqs)}</section>
 ${contact}
 </main>`
   }
 
   return ''
+}
+
+// Static fallback metadata for canonical categories when the live /categories
+// API is cold-starting or unreachable, so Googlebot receives 200 OK + editorial
+// HTML instead of a 503 noindex response.
+const FALLBACK_CATEGORIES = {
+  'roll-on-attars': { slug: '1', name: 'Roll on Attars' },
+  'fragrance-oils': { slug: '10', name: 'Fragrance Oil' },
+  'spray-bottles': { slug: '3', name: 'Spray Bottles' },
+  bakhoor: { slug: 'Bakhoor ', name: 'Bakhoor' },
+  'roll-on-bottles': { slug: 'roll-on-bottles', name: 'Roll on Bottles' },
+  'fancy-attar-bottles': { slug: 'Roll on', name: 'Fancy Bottle' },
+  'roll-on-bottle-caps': { slug: 'Caps', name: 'Caps for Roll on Bottles' },
+  'spray-bottle-pumps': { slug: 'Pump', name: 'Pump & Cap for Spray Bottles' },
+  'display-bottles': { slug: 'Display bottles ', name: 'Canter Bottle' },
+  'face-wash': { slug: 'Face wash', name: 'Arees Face Wash' },
 }
 
 // Canonical storefront categories (must match storefront/src/utils/categorySlug.js
@@ -328,7 +345,7 @@ ${priceLine}
 <section><h2>Shop Attars, Oud &amp; Fragrance Oils</h2><p>Browse alcohol-free attars and concentrated perfume oils from Arees Perfumes.</p><p><a href="/shop">Shop all attars</a> <a href="/categories">Explore categories</a> <a href="/brands">Our brands</a></p></section>
 <section><h2>Shop by Category</h2>${renderCategoryLinks()}</section>
 <section><h2>Shop by Brand</h2>${renderBrandLinks()}</section>
-<section><h2>Wholesale &amp; Export</h2><p>Our Chennai wholesale desk supplies loose attar and fragrance oils from 100 g, branded Arees and Dahab packs from 6 pieces per brand, private-label orders and quotation-based export support.</p><p><a href="/wholesale">Wholesale enquiry</a></p></section>
+<section><h2>Wholesale &amp; Export</h2><p>Our Chennai wholesale desk supplies loose attar and fragrance oils from 100 g, branded Arees and Dahab packs from 6 pieces per brand, private-label orders and quotation-based export support.</p><p><a href="/wholesale">Wholesale enquiry</a> <a href="/hikma-exports">Hikma Exports — Chennai Fragrance Exporter</a></p></section>
 <section><h2>Fragrance Guides</h2><p>Practical guides to choosing, storing and sourcing attars and perfume oils.</p><p><a href="/guides">Read the guides</a></p></section>
 <section><h2>Frequently Asked Questions</h2>${renderFaqs(HOME_FAQS)}</section>
 <p><a href="/contact">Contact Arees Perfumes</a></p>
@@ -362,7 +379,7 @@ export function buildStaticBodyHtml(slug, data = {}) {
 <section><h2>${escapeHtml(ABOUT.hikma.heading)}</h2>${renderParagraphs(ABOUT.hikma.paragraphs)}</section>
 <section><h2>Our Standards</h2>${ABOUT.values.map((value) => `<article><h3>${escapeHtml(value.title)}</h3><p>${escapeHtml(value.description)}</p></article>`).join('')}</section>
 <section><h2>FAQs</h2>${renderFaqs(ABOUT.faqs)}</section>
-<p><a href="/wholesale">Wholesale and export enquiry</a></p>
+<p><a href="/hikma-exports">Hikma Exports — Chennai Fragrance Exporter</a> <a href="/wholesale">Wholesale enquiry</a></p>
 </main>`
   }
 
@@ -513,9 +530,9 @@ export function buildProductBodyHtml(product, related = []) {
 <h1>${escapeHtml(productName)}</h1>
 ${image ? `<img src="${escapeHtml(image)}"${imageSrcSet ? ` srcset="${escapeHtml(imageSrcSet)}" sizes="(max-width: 767px) 92vw, 50vw"` : ''} alt="${escapeHtml(imageAlt)}" decoding="async" fetchpriority="high" />` : ''}
 <p>${escapeHtml(description)}</p>
-<p>${[priceLine, stockLine].filter(Boolean).join(' — ') || 'Available at Arees Perfumes, Mannadi, Chennai'}</p>
+<p>${[priceLine, stockLine].filter(Boolean).join(' — ') || 'Available at Arees Perfumes, Chennai'}</p>
 <p>Brand: ${brandSlug ? `<a href="/brand/${escapeHtml(brandSlug)}">${escapeHtml(brandName)}</a>` : escapeHtml(brandName)}${categorySlug ? ` | Category: <a href="/categories/${escapeHtml(categorySlug)}">${escapeHtml(categoryName)}</a>` : ''}</p>
-<p>Available for retail and wholesale from Arees Perfumes in Mannadi, Chennai.</p>
+<p>Available for retail and wholesale from Arees Perfumes in Chennai.</p>
 ${relatedLinks ? `<section><h2>You may also like</h2><ul>${relatedLinks}</ul></section>` : ''}
 <p><a href="/wholesale">Wholesale enquiry</a> <a href="/contact">Contact us</a></p>
 </main>`
@@ -616,7 +633,7 @@ export function buildGuideBodyHtml(slug) {
   if (!guide) return ''
   return `<main data-prerender="true">
 <header><p>${escapeHtml(guide.category)}</p><h1>${escapeHtml(guide.title)}</h1><p>${escapeHtml(guide.excerpt)}</p></header>
-${guide.shopCta ? `<p><a href="${escapeHtml(guide.shopCta.to)}">${escapeHtml(guide.shopCta.label)}</a></p>` : ''}
+${guide.shopCta || guide.wholesaleCta ? `<p>${[guide.shopCta && `<a href="${escapeHtml(guide.shopCta.to)}">${escapeHtml(guide.shopCta.label)}</a>`, guide.wholesaleCta && `<a href="${escapeHtml(guide.wholesaleCta.to)}">${escapeHtml(guide.wholesaleCta.label)}</a>`].filter(Boolean).join(' ')}</p>` : ''}
 ${renderSections(guide.sections)}
 <section><h2>Frequently Asked Questions</h2>${renderFaqs(guide.faqs)}</section>
 ${guide.related?.length ? `<section><h2>Related Reading</h2><ul>${guide.related.map((item) => `<li><a href="${escapeHtml(item.to)}">${escapeHtml(item.label)}</a></li>`).join('')}</ul></section>` : ''}
@@ -655,22 +672,34 @@ export async function buildSeoForRoute({ type, id, slug } = {}) {
   if (type === 'category') {
     if (!slug) throw httpError(404, 'Missing category slug')
     const canonicalSlug = normalizeCategorySlug(slug)
-    const data = await fetchJson('/categories')
-    const category = (data?.categories || []).find(
-      (item) => normalizeCategorySlug(item.slug) === canonicalSlug
-    )
-    if (!category) throw httpError(404, 'Category not found')
+    let category = null
+    let upstreamFailed = false
+    try {
+      const data = await fetchJson('/categories')
+      category = (data?.categories || []).find(
+        (item) => normalizeCategorySlug(item.slug) === canonicalSlug
+      ) || null
+    } catch {
+      upstreamFailed = true
+      category = FALLBACK_CATEGORIES[canonicalSlug] || null
+    }
+    if (!category) {
+      if (upstreamFailed) throw new Error(`Upstream /categories unavailable for ${canonicalSlug}`)
+      throw httpError(404, 'Category not found')
+    }
     let products = []
     let productsChecked = false
-    try {
-      const productsResult = await fetchJson(
-        `/categories/${encodeURIComponent(category.slug)}/products?summary=true`
-      )
-      products = Array.isArray(productsResult?.products) ? productsResult.products : []
-      productsChecked = true
-    } catch {
-      // Keep the category page indexable if the product count check fails;
-      // the page itself is still a valid category landing page.
+    if (!upstreamFailed) {
+      try {
+        const productsResult = await fetchJson(
+          `/categories/${encodeURIComponent(category.slug)}/products?summary=true`
+        )
+        products = Array.isArray(productsResult?.products) ? productsResult.products : []
+        productsChecked = true
+      } catch {
+        // Keep the category page indexable if the product count check fails;
+        // the page itself is still a valid category landing page.
+      }
     }
     const seo = buildCategorySeo(category, canonicalSlug, { products })
     if (productsChecked && products.length === 0) seo.robots = 'noindex,follow'

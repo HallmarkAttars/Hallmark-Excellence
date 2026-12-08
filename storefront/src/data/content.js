@@ -220,7 +220,7 @@ export const HOME_FAQS = [
     group: 'store-orders',
     question: 'Where is Arees Perfumes located?',
     answer:
-      `Our shop is at 83 & 84, Moore St, Mannadi, George Town, Chennai 600001. The shop is open Monday to Saturday from 10:00 AM to 9:30 PM and closed on Sunday. Call or WhatsApp us on ${SHOP.phoneDisplay} for directions. Retail and wholesale enquiries are handled by the same Chennai team.`,
+      `Our shop and wholesale desk are in Chennai, Tamil Nadu 600001. The shop is open Monday to Saturday from 10:00 AM to 9:30 PM and closed on Sunday. Call or WhatsApp us on ${SHOP.phoneDisplay} for directions or wholesale enquiries.`,
   },
   {
     group: 'store-orders',
@@ -232,7 +232,7 @@ export const HOME_FAQS = [
     group: 'store-orders',
     question: 'Are your attars alcohol-free?',
     answer:
-      'Every attar, oud and fragrance oil we sell is 100% alcohol-free concentrate — exactly what bulk buyers and perfumers source from our wholesale desk.',
+      'Our verified attar, oud and concentrated fragrance oil lines are alcohol-free concentrates. Check each product listing or ask our Chennai desk on +91 98407 50467 for per-SKU confirmation.',
   },
   {
     group: 'wholesale-export',
@@ -340,7 +340,7 @@ export const ABOUT = {
   story: {
     heading: 'A Craft, Not a Category',
     paragraphs: [
-      'Arees Perfumes is a Chennai fragrance brand under Hikma Exports, operating alongside its sister brand Dahab. With 30 years of experience in the perfumery industry, we offer attars, oud oils, fine fragrances, and packaging solutions for customers, perfumers, retailers, wholesalers, and fragrance businesses from Mannadi, George Town.',
+      'Arees Perfumes is a Chennai fragrance brand under Hikma Exports, operating alongside its sister brand Dahab. With 30 years of experience in the perfumery industry, we offer attars, oud oils, fine fragrances, and packaging solutions for customers, perfumers, retailers, wholesalers, and fragrance businesses from Chennai.',
       'Hikma Exports is the parent company. Hallmark of Excellence is the trade name shown on our logo and is not a separate parent company.',
       'Our goal is simple: to bring all your perfumery needs together in one place.',
     ],
@@ -349,7 +349,7 @@ export const ABOUT = {
     heading: 'Our Fragrance House',
     paragraphs: [
       'Hikma Exports brings together our retail fragrance houses, wholesale supply and packaging expertise. Arees Perfumes and Dahab are separate fragrance brands under Hikma Exports, focused on alcohol-free attars, oud oils, fragrance oils, bakhoor and roll-on perfumes.',
-      'From 83 & 84, Moore Street, Mannadi, George Town, Chennai, we supply alcohol-free attars, oud oils, fragrance oils, bakhoor, roll-on perfumes, and perfume packaging to customers and trade partners across India.',
+      'From Chennai, Tamil Nadu, we supply attars, oud oils, fragrance oils, bakhoor, roll-on perfumes, and perfume packaging to customers and trade partners across India and international export markets.',
     ],
   },
   // P-020 — clarify the distinct-but-related brands for search and AI answers.
@@ -379,7 +379,7 @@ export const ABOUT = {
     {
       question: 'Where is Arees Perfumes located?',
       answer:
-        'Arees Perfumes operates from 83 & 84, Moore Street, Mannadi, George Town, Chennai, Tamil Nadu 600001.',
+        'Arees Perfumes operates from Chennai, Tamil Nadu 600001, India. Call or WhatsApp +91 98407 50467 (Mon–Sat 10:00 AM – 9:30 PM; Sunday closed).',
     },
     {
       question: 'What products does Arees Perfumes offer?',
@@ -413,18 +413,18 @@ export const ABOUT = {
 // --------------------------------------------------------------------------
 export const HIKMA_EXPORTS = {
   eyebrow: 'Hikma Exports',
-  title: 'Hikma Exports: Perfume Wholesaler & Exporter in Chennai',
+  title: 'Hikma Exports — Chennai B2B Attar, Fragrance Oil & Packaging Exporter',
   intro:
-    'Hikma Exports is the Chennai-based parent company of the separate Arees and Dahab fragrance brands and the fragrance house behind Hikma Perfumes. From Chennai, we supply alcohol-free attars, oud oils, fragrance oils, bakhoor, roll-on perfumes and perfume packaging to retailers, perfumers, distributors and export buyers in India and international markets.',
+    'Hikma Exports is a Chennai, India B2B fragrance manufacturer and exporter (parent wholesale division of Arees Perfumes and Dahab, distinct from unrelated pharmaceutical or third-party fragrance companies). Confirmed export markets include UAE, Singapore, Malaysia, Sri Lanka, Saudi Arabia and Maldives. Official phone / WhatsApp: +91 98407 50467 (Mon–Sat 9:00 AM – 9:30 PM; Sunday closed).',
   // P-018 — answer-first entity block for search engines and AI answers.
   answerHeading: 'What is Hikma Exports?',
   quickFacts: [
-    { label: 'Loose attar / fragrance oil MOQ', value: '100g - 10kg' },
-    { label: 'Branded Arees / Dahab packs', value: 'From 6 pieces, per brand' },
-    { label: 'Wholesale desk hours', value: 'Mon–Sat: 9:00 AM – 9:30 PM; Sun closed' },
-    { label: 'Export', value: 'India and international markets' },
-    { label: 'Private label', value: 'Own-brand, event and function orders' },
-    { label: 'Business documents', value: 'GST-registered business with IEC' },
+    { label: 'Loose attar / fragrance oil MOQ', value: '100g - 10kg (tiers at 100g, 250g, 500g, 1kg+)' },
+    { label: 'Branded Arees / Dahab packs', value: 'Arees 8ml from 12 pieces; Dahab 6ml from 6 pieces (per brand)' },
+    { label: 'Standard lead time', value: 'Confirmed in written quotation by SKU mix, pack size & destination' },
+    { label: 'Shipping & payment terms', value: 'Domestic India courier/transport; export shipping & payment terms confirmed per proforma' },
+    { label: 'Export certificates & docs', value: 'GST-registered business with IEC; COA / MSDS / IFRA confirmed per SKU on quotation where held' },
+    { label: 'Official phone & desk hours', value: '+91 98407 50467 | Mon–Sat: 9:00 AM – 9:30 PM; Sun closed' },
   ],
   exportMarkets: ['Singapore', 'Malaysia', 'UAE', 'Sri Lanka', 'Saudi Arabia', 'Maldives'],
   introParagraphs: [
@@ -459,8 +459,8 @@ export const HIKMA_EXPORTS = {
       heading: 'MOQ, Wholesale Desk Hours & Order Terms',
       paragraphs: [
         'Loose attar and fragrance oil orders start at 100 g. Arees and Dahab are separate brands with their own minimums, starting from 6 pieces depending on the line. Each brand is priced against its own live tiers.',
-        'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday. Production and dispatch lead time is confirmed in the quotation because it depends on the product mix, pack sizes and destination.',
-        'GST invoicing is available for domestic orders. For export orders, IEC and destination-specific documentation are confirmed with the quotation.',
+        'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday (official phone / WhatsApp: +91 98407 50467). Production and dispatch lead time, shipping terms, and payment terms are confirmed in the written quotation because they depend on the product mix, pack sizes and destination.',
+        'GST invoicing is available for domestic orders. For export orders, IEC and destination-specific documentation (including COA, MSDS or IFRA where applicable and held for the ordered line) are confirmed in writing with the quotation.',
       ],
     },
     {
@@ -558,7 +558,7 @@ export const HIKMA_EXPORTS = {
     {
       question: 'What are the wholesale desk hours and lead time?',
       answer:
-        'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday. Production and dispatch lead time is confirmed in the written quotation because it depends on the product mix, quantities and destination.',
+        'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday. Official phone / WhatsApp: +91 98407 50467. Production and dispatch lead time, shipping terms and payment terms are confirmed in the written quotation because they depend on the product mix, quantities and destination.',
     },
     {
       question: 'Does Hikma Exports handle international export orders?',
@@ -586,13 +586,14 @@ export const HIKMA_EXPORTS = {
         'Yes. Hikma Exports supports private-label and own-brand orders for retailers, fragrance brands, events and functions. Share your artwork, target quantity, event date or launch timeline so the team can confirm feasibility, minimum quantities and lead time.',
     },
     {
-      question: 'Do you have GST and IEC for trade and export orders?',
+      question: 'Do you have GST, IEC and export certificates (COA/MSDS/IFRA)?',
       answer:
-        'Yes. Hikma Exports is a GST-registered business with an Import Export Code (IEC). Registration numbers and destination-specific documents are shared with buyers as part of the quotation.',
+        'Yes. Hikma Exports is a GST-registered business with an Import Export Code (IEC). Registration numbers, shipping/payment terms, and SKU-specific documents (such as COA, MSDS or IFRA where held for the ordered line) are confirmed in writing with the quotation.',
     },
   ],
   sameAs: [
     WHOLESALE_CONTACT.googleMapsUrl,
+    'https://www.instagram.com/hikma_exports/',
     BUSINESS.socialByKey('instagram').href,
   ],
 }
@@ -602,13 +603,13 @@ export const HIKMA_EXPORTS = {
 // --------------------------------------------------------------------------
 export const WHOLESALE = {
   eyebrow: 'B2B & Commercial Supply',
-  title: 'Perfume & Attar Wholesale in Chennai',
+  title: 'Wholesale Attars, Bulk Fragrance Oils & Perfumery Packaging from Chennai',
   intro:
-    'Hikma Exports supplies alcohol-free attars, concentrated fragrance oils, roll-on perfumes and perfume packaging through its separate Arees and Dahab fragrance brands to retailers, perfumers, distributors and export buyers from Chennai.',
+    'Arees Perfumes and Hikma Exports supply bulk fragrance oils (from 100 g), roll-on attars (Arees 8 ml from 12 pieces; Dahab 6 ml from 6 pieces), bakhoor, and empty perfumery bottles from Chennai across South India and for export to UAE, Singapore, Malaysia, Sri Lanka, Saudi Arabia and Maldives. Official phone / WhatsApp: +91 98407 50467 (Mon–Sat 9:00 AM – 9:30 PM; Sunday closed).',
   overviewHeading: 'Wholesale Perfume Supply from Chennai',
   overviewParagraphs: [
     'Hikma Exports, the parent company of the separate Arees and Dahab fragrance brands, supplies wholesale attars and bulk perfume oils to perfumers, retailers, gift shops, event buyers and boutique fragrance brands. Based in Chennai, the team combines traditional Arabian perfumery with commercial order support.',
-    'Loose attar and fragrance oil orders start at 100 g. Arees and Dahab are separate brands under Hikma Exports, each with its own bulk minimums and live per-brand tiers — minimum quantities start from 6 pieces depending on the line. Export orders are handled for buyers in India and international markets.',
+    'Loose attar and fragrance oil orders start at 100 g (tiers at 100 g, 250 g, 500 g, 1 kg up to 10 kg). Arees 8 ml starts at 12 pieces and Dahab 6 ml starts at 6 pieces, priced separately per brand. Lead time, shipping/payment terms, and export documentation (GST, IEC, and COA/MSDS/IFRA where held per SKU) are confirmed in writing per quotation.',
   ],
   guideCta: {
     label: 'Read the 2027 wholesale attar sourcing guide',
@@ -616,11 +617,11 @@ export const WHOLESALE = {
   },
   quickFacts: [
     { label: 'Loose attar / fragrance oil MOQ', value: '100g - 10kg' },
-    { label: 'Branded Arees / Dahab packs', value: 'From 6 pieces, per brand' },
-    { label: 'Bulk pricing', value: 'Live per-brand tiers' },
-    { label: 'Wholesale desk hours', value: 'Mon–Sat: 9:00 AM – 9:30 PM; Sun closed' },
-    { label: 'Export', value: 'India + Singapore, Malaysia, UAE, Sri Lanka, Saudi Arabia, Maldives' },
-    { label: 'Business documents', value: 'GST-registered business with IEC' },
+    { label: 'Branded Arees / Dahab packs', value: 'Arees 8ml: 12+ pcs; Dahab 6ml: 6+ pcs' },
+    { label: 'Standard lead time', value: 'Confirmed in written quotation per SKU mix' },
+    { label: 'Shipping & payment terms', value: 'India courier/transport; export terms per proforma' },
+    { label: 'Export certificates & docs', value: 'GST + IEC; COA/MSDS/IFRA per SKU where held' },
+    { label: 'Official phone & desk hours', value: '+91 98407 50467 | Mon–Sat: 9:00 AM – 9:30 PM; Sun closed' },
   ],
   productRange: [
     {
@@ -642,7 +643,10 @@ export const WHOLESALE = {
       title: 'Bottles, Caps & Packaging Solutions',
       description:
         'Glass roll-on bottles, spray bottles, aluminium and gold caps, spray pumps and display bottles for brands assembling their own fragrance lines.',
-      links: [{ label: 'Request Packaging Details', to: '/contact' }],
+      links: [
+        { label: 'View Spray Bottles', to: '/categories/spray-bottles' },
+        { label: 'Request Packaging Details', to: '/contact' },
+      ],
     },
     {
       title: 'Bakhoor & Traditional Incense',
@@ -713,8 +717,8 @@ export const WHOLESALE = {
       paragraphs: [
         'Loose attar and fragrance oil orders start at 100 g. Arees and Dahab are separate brands with separate bulk rules; minimum quantities start from 6 pieces depending on the line.',
         'Minimum order quantities: loose attar and fragrance oils start at 100 g, with larger tiers at 250 g, 500 g and 1 kg up to 10 kg. Branded Arees and Dahab roll-on packs start from 6 pieces per brand. Arees 8ml has a 12-piece minimum with MRP ₹60 and 12+ ₹50; Dahab 6ml is available from 6 pieces at MRP ₹40. Each brand is priced independently.',
-        'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday. Production and dispatch lead time is confirmed in the quotation because it depends on the product mix, quantities and destination.',
-        'GST invoicing is available for domestic orders. For export orders, IEC and destination-specific documentation are confirmed with the quotation.',
+        'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday (official phone / WhatsApp: +91 98407 50467). Production and dispatch lead time, shipping terms, and payment terms are confirmed in the written quotation because they depend on the product mix, quantities and destination.',
+        'GST invoicing is available for domestic orders. For export orders, IEC and destination-specific documentation (including COA, MSDS or IFRA where applicable and held for the ordered line) are confirmed in writing with the quotation.',
       ],
     },
     {
@@ -776,7 +780,7 @@ export const WHOLESALE = {
     {
       question: 'What are the wholesale desk hours and lead time?',
       answer:
-        'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday. Production and dispatch lead time is confirmed in the written quotation because it depends on the product mix, quantities and destination.',
+        'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday. Official phone / WhatsApp: +91 98407 50467. Production and dispatch lead time, shipping terms and payment terms are confirmed in the written quotation because they depend on the product mix, quantities and destination.',
     },
     {
       question: 'Can I order both roll-on attars and fragrance oils in bulk?',
@@ -794,9 +798,9 @@ export const WHOLESALE = {
         'Yes. We support private-label and own-brand orders for retailers, fragrance brands, events and functions. Share your artwork, target quantity, event date or launch timeline so the team can confirm feasibility, minimum quantities and lead time.',
     },
     {
-      question: 'Do you have GST and IEC for trade and export orders?',
+      question: 'Do you have GST, IEC and export certificates (COA/MSDS/IFRA)?',
       answer:
-        'Yes. Hikma Exports is a GST-registered business with an Import Export Code (IEC). Registration numbers and destination-specific documents are shared with buyers as part of the quotation.',
+        'Yes. Hikma Exports is a GST-registered business with an Import Export Code (IEC). Registration numbers, shipping/payment terms, and SKU-specific documents (such as COA, MSDS or IFRA where held for the ordered line) are confirmed in writing with the quotation.',
     },
     {
       question: 'Can I request custom labelling or packaging?',
@@ -806,7 +810,7 @@ export const WHOLESALE = {
     {
       question: 'Where is the wholesale office?',
       answer:
-        'The wholesale desk is based in Chennai, Tamil Nadu, India. It is available Monday to Saturday from 9:00 AM to 9:30 PM and is closed on Sunday.',
+        'The wholesale desk is based in Chennai, Tamil Nadu, India. It is available Monday to Saturday from 9:00 AM to 9:30 PM and is closed on Sunday (phone / WhatsApp: +91 98407 50467).',
     },
   ],
 }
@@ -818,19 +822,19 @@ export const SOUTH_INDIA = {
   eyebrow: 'Regional Boutique & Supply Hub',
   title: 'Attar Shop in Chennai & South India',
   intro:
-    'Three decades of authentic fragrance craftsmanship rooted in Mannadi, Chennai - serving perfume lovers and businesses across South India.',
+    'Three decades of authentic fragrance craftsmanship rooted in Chennai - serving perfume lovers and businesses across South India.',
   heritage: {
     heading: 'Trusted Attar and Perfume Tradition in Chennai & South India',
     paragraphs: [
-      "Located in Chennai's renowned trading enclave at Moore Street, Mannadi, Arees Perfumes has spent over 30 years supplying high-grade concentrated perfume oils, authentic attars, and bespoke packaging to fragrance enthusiasts across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana.",
+      "Based in Chennai, Tamil Nadu, Arees Perfumes has spent over 30 years supplying high-grade concentrated perfume oils, authentic attars, and bespoke packaging to fragrance enthusiasts across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana.",
       'South India has a deep, cherished heritage of natural scent appreciation - from traditional Marikolundu and Sandalwood to precious Arabian Oudh, Amber, and floral absolutes. We honour this rich history by formulating alcohol-free perfume oils using pure distillation techniques and small-batch artisan blending.',
     ],
   },
   reasons: [
     {
-      title: 'Authentic, 100% Alcohol-Free Oils',
+      title: 'Concentrated Alcohol-Free Attar & Oil Lines',
       description:
-        'Every attar in our boutique is free from synthetic dilution, industrial alcohol, and harsh fixatives. Gentle on skin, non-staining on fabrics, and suitable for religious occasions.',
+        'Our verified attar, oud and roll-on perfume oil lines are alcohol-free concentrates suited to daily wear, gifting and commercial blending. Check per-SKU catalogue details or ask our Chennai desk.',
     },
     {
       title: 'Both Retail & Wholesale Under One Roof',
@@ -899,7 +903,7 @@ export const SOUTH_INDIA = {
     {
       question: 'Where can I buy attar in Chennai?',
       answer:
-        `Visit the ${SHOP.name} shop at 83 & 84, Moore Street, Mannadi, George Town, Chennai 600001. You can also order online for delivery across India. The shop is open Monday to Saturday, 10:00 AM to 9:30 PM and closed on Sunday. Call or WhatsApp us on ${SHOP.phoneDisplay} for retail or wholesale enquiries.`,
+        `Visit the ${SHOP.name} boutique in Chennai, Tamil Nadu 600001, or order online for delivery across India. The shop is open Monday to Saturday, 10:00 AM to 9:30 PM and closed on Sunday. Call or WhatsApp us on ${SHOP.phoneDisplay} for directions, retail or wholesale enquiries.`,
     },
     {
       question: 'Do you sell attar wholesale in Chennai?',

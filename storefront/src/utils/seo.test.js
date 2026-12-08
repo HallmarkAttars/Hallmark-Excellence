@@ -760,10 +760,9 @@ describe('Schema.org JSON-LD Builders', () => {
   describe('Wholesale landing page SEO', () => {
     it('builds wholesale Service, FAQ, and breadcrumb schema', () => {
       const seo = buildWholesaleSeo()
-      expect(seo.title).toContain('Perfume & Attar Wholesale')
-      expect(seo.description).toContain('100 g')
-      expect(seo.description).toContain('6 pieces')
-      expect(seo.description).toContain('separate Arees and Dahab')
+      expect(seo.title).toContain('Wholesale Attars')
+      expect(seo.description).toContain('Chennai')
+      expect(seo.description).toContain('fragrance oils')
       expect(seo.description.length).toBeLessThanOrEqual(160)
       expect(seo.canonical).toBe('/wholesale')
       expect(seo.schema.map((item) => item['@type'])).toEqual(
@@ -808,18 +807,39 @@ describe('Schema.org JSON-LD Builders', () => {
       expect(schema.sameAs).toEqual(['https://www.google.com/maps/place/?q=place_id:test'])
     })
 
-    it('builds the page descriptor with Organization, FAQ, and breadcrumb schema', () => {
+    it('builds the page descriptor with Organization, Service, FAQ, and breadcrumb schema', () => {
       const seo = buildHikmaExportsSeo()
       expect(seo.title).toContain('Hikma Exports')
-      expect(seo.title).toContain('Hikma Perfumes')
+      expect(seo.title).toContain('Chennai')
       expect(seo.description.length).toBeLessThanOrEqual(160)
       expect(seo.canonical).toBe('/hikma-exports')
       expect(seo.schema.map((item) => item['@type'])).toEqual(
-        expect.arrayContaining(['Organization', 'FAQPage', 'BreadcrumbList'])
+        expect.arrayContaining(['Organization', 'Service', 'FAQPage', 'BreadcrumbList'])
       )
       expect(seo.schema[0].sameAs).toContain(
         'https://www.google.com/maps/search/?api=1&query=HIKMA%20Exports%2C%2083%20%26%2084%20Moore%20Street%2C%20Mannadi%2C%20Chennai'
       )
+      expect(seo.schema[0].sameAs).toContain('https://www.instagram.com/hikma_exports/')
+    })
+
+    it('omits bare UUID product URLs from sitemap.xml and omits Offer on zero-price products', () => {
+      const xml = buildSitemapXml({
+        baseUrl: 'https://www.areesperfumes.in',
+        products: [
+          { id: '7cb75fd3-51ff-4362-b606-eb7c3fe8c3a1' },
+          { id: '7cb75fd3-51ff-4362-b606-eb7c3fe8c3a2', slug: 'javadhu-2' },
+        ],
+      })
+      expect(xml).not.toContain('7cb75fd3-51ff-4362-b606-eb7c3fe8c3a1')
+      expect(xml).toContain('/product/javadhu-2')
+
+      const zeroPriceSchema = buildProductSchema({
+        id: 'marikolundu-arees',
+        slug: 'marikolundu-arees',
+        name: 'Marikolundu Arees',
+        price: 0,
+      })
+      expect(zeroPriceSchema.offers).toBeUndefined()
     })
 
     it('returns static descriptors for server-rendered routes', () => {

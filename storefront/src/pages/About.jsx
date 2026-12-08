@@ -64,9 +64,9 @@ export default function About() {
             {' · '}
             <Link to="/brand/dahab">Dahab</Link>
             {' · '}
-            <Link to="/hikma-exports">Hikma Exports</Link>
+            <Link to="/hikma-exports">Hikma Exports — Chennai Fragrance Exporter</Link>
             {' · '}
-            <Link to="/wholesale">Wholesale &amp; export</Link>
+            <Link to="/wholesale">Wholesale supply</Link>
           </p>
         </section>
 

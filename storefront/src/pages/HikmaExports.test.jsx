@@ -17,13 +17,13 @@ describe('HikmaExports page', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /Hikma Exports: Perfume Wholesaler & Exporter in Chennai/i,
+        name: /Hikma Exports — Chennai B2B Attar, Fragrance Oil & Packaging Exporter/i,
       })
     ).toBeTruthy()
     expect(screen.getByRole('link', { name: /Wholesale Enquiry/i }).getAttribute('href')).toBe('/wholesale')
     expect(screen.getByRole('heading', { name: /Hikma Exports FAQs/i })).toBeTruthy()
-    expect(screen.getByText('100g - 10kg')).toBeTruthy()
-    expect(screen.getByText('From 6 pieces, per brand')).toBeTruthy()
-    expect(screen.getByText('GST-registered business with IEC')).toBeTruthy()
+    expect(screen.getByText(/100g - 10kg/i)).toBeTruthy()
+    expect(screen.getByText(/Arees 8ml from 12 pieces; Dahab 6ml from 6 pieces/i)).toBeTruthy()
+    expect(screen.getByText(/GST-registered business with IEC/i)).toBeTruthy()
   })
 })

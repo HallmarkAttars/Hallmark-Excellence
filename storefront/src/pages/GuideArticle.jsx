@@ -58,11 +58,18 @@ export default function GuideArticle() {
 
       <div className="container guide-article-container">
         <div className="guide-article-body">
-          {guide.shopCta && (
+          {(guide.shopCta || guide.wholesaleCta) && (
             <div className="guide-shop-callout">
-              <Link className="btn btn-primary" to={guide.shopCta.to}>
-                {guide.shopCta.label}
-              </Link>
+              {guide.shopCta && (
+                <Link className="btn btn-primary" to={guide.shopCta.to}>
+                  {guide.shopCta.label}
+                </Link>
+              )}
+              {guide.wholesaleCta && (
+                <Link className="btn btn-secondary" to={guide.wholesaleCta.to}>
+                  {guide.wholesaleCta.label}
+                </Link>
+              )}
             </div>
           )}
 

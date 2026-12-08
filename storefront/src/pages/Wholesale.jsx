@@ -79,7 +79,7 @@ export default function Wholesale() {
         <ul className="wholesale-trust-row" aria-label="Trade credentials">
           <li><strong>GST</strong> GST-registered business</li>
           <li><strong>IEC</strong> Export documentation on request</li>
-          <li><strong>Chennai</strong> Dispatch from Mannadi, George Town</li>
+          <li><strong>Chennai</strong> Dispatch across India &amp; export hub</li>
         </ul>
         <section className="wholesale-overview">
           <div className="wholesale-intro-card">
