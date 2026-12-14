@@ -111,7 +111,7 @@ export const BUSINESS = {
   googleReviewFallbackUrl:
     'https://www.google.com/maps?cid=18135458823893370996',
   social: [
-    { key: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/aree___s?igsh=a2sxMHk4NzN2bDdo' },
+    { key: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/hikma_exports/' },
     { key: 'facebook', label: 'Facebook', href: '#' },
     // href '#' → Footer resolves the WhatsApp icon to the shared WHATSAPP_URL
   // (utils/whatsapp.js) so one constant carries number + pre-filled text.
@@ -594,7 +594,9 @@ export const HIKMA_EXPORTS = {
   sameAs: [
     WHOLESALE_CONTACT.googleMapsUrl,
     'https://www.instagram.com/hikma_exports/',
-    BUSINESS.socialByKey('instagram').href,
+    'https://www.linkedin.com/in/hikmaexports-wholeseler-of-arees-dahab-brands-perfume-makers/',
+    'https://www.reddit.com/user/Hikma-Exports775/',
+    'https://www.facebook.com/p/Arees-perfumes-100063628376890',
   ],
 }
 

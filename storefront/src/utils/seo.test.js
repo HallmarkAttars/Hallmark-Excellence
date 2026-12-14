@@ -379,8 +379,8 @@ describe('Schema.org JSON-LD Builders', () => {
       expect(schema.telephone).toBe('+919840750467')
       expect(schema.email).toBe('hikmaexports@gmail.com')
       expect(schema.sameAs).toContain(BUSINESS.googlePlaceUrl)
-      expect(schema.sameAs).toContain('https://www.instagram.com/aree___s')
-      expect(schema.sameAs.join(' ')).not.toContain('linkedin')
+      expect(schema.sameAs).toContain('https://www.instagram.com/hikma_exports/')
+      expect(schema.sameAs).toContain('https://www.linkedin.com/in/hikmaexports-wholeseler-of-arees-dahab-brands-perfume-makers/')
       expect(schema.logo).toBe(BRAND_LOGO)
       expect(schema.slogan).toContain('Chennai')
       expect(schema.knowsAbout).toEqual(
@@ -429,8 +429,8 @@ describe('Schema.org JSON-LD Builders', () => {
       expect(schema.openingHoursSpecification[0].opens).toBe('10:00')
       expect(schema.openingHoursSpecification[0].closes).toBe('21:30')
       expect(schema.sameAs).toContain(BUSINESS.googlePlaceUrl)
-      expect(schema.sameAs).toContain('https://www.instagram.com/aree___s')
-      expect(schema.sameAs.join(' ')).not.toContain('linkedin')
+      expect(schema.sameAs).toContain('https://www.instagram.com/hikma_exports/')
+      expect(schema.sameAs).toContain('https://www.linkedin.com/in/hikmaexports-wholeseler-of-arees-dahab-brands-perfume-makers/')
     })
   })
 

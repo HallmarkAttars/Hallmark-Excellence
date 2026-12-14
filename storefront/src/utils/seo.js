@@ -277,22 +277,23 @@ export function buildRobotsTxt(baseUrl) {
 // Schema.org JSON-LD Structured Data Builders
 // --------------------------------------------------------------------------
 
-function cleanProfileUrl(value) {
-  if (!value) return ''
-  return String(value).split('?')[0].split('#')[0]
-}
-
 function localBusinessSameAs() {
   return [
     BUSINESS.googlePlaceUrl,
-    cleanProfileUrl(BUSINESS.socialByKey('instagram')?.href),
+    'https://www.instagram.com/hikma_exports/',
+    'https://www.linkedin.com/in/hikmaexports-wholeseler-of-arees-dahab-brands-perfume-makers/',
+    'https://www.reddit.com/user/Hikma-Exports775/',
+    'https://www.facebook.com/p/Arees-perfumes-100063628376890',
   ].filter(Boolean)
 }
 
 function organizationSameAs() {
   return [
     BUSINESS.googlePlaceUrl,
-    cleanProfileUrl(BUSINESS.socialByKey('instagram')?.href),
+    'https://www.instagram.com/hikma_exports/',
+    'https://www.linkedin.com/in/hikmaexports-wholeseler-of-arees-dahab-brands-perfume-makers/',
+    'https://www.reddit.com/user/Hikma-Exports775/',
+    'https://www.facebook.com/p/Arees-perfumes-100063628376890',
   ].filter(Boolean)
 }
 

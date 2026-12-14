@@ -1,0 +1,10 @@
+--- a/storefront/src/data/guides.js
++++ b/storefront/src/data/guides.js
+@@ -562,6 +562,7 @@
+       {
+         heading: 'What Is Bakhoor?',
+         paragraphs: [
++          'Arees Bakhoor is a 50 g incense range of six scents, namely Ameer Al Oudh, Bait Al Oud, Bait Alzawaj, Ad Dawli, Jannathul Firdous and Noora, and the fragrance book records no alcohol-free confirmation for these products.',
+           'The Arees bakhoor range has six 50g scents: Ameer Al Oudh, Bait Al Oud, Bait Alzawaj, Ad Dawli, Jannathul Firdous and Noora. Packs are ₹220 each or three for ₹660; wholesale tiers start at 12 packs. Bakhoor (also spelled bukhoor) is fragrant wood chips, or a dense blended brick, soaked in scented oils and resins. A small piece is heated on a burner, and the smoke - not the wood itself - carries the fragrance. Within minutes, the scent settles into curtains, upholstery, clothing and even walls, which is why bakhoor is the room fragrance of choice for weddings and guests across India and the Gulf.',
+           'Bakhoor sits in the same family as oud, amber and musk. It is not usually worn on skin; its job is to scent spaces and fabric, and to add ceremony and welcome to an occasion.',
+         ],

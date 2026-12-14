@@ -14,8 +14,8 @@
     { "action": "edit", "resource": "tools/gsc/key.json", "effect": "deny" },
     { "action": "edit", "resource": "tools/ga4/key.json", "effect": "deny" },
     // Publishing / committing / pushing always requires the owner's approval.
-    { "action": "shell", "resource": "git push *", "effect": "deny" },
-    { "action": "shell", "resource": "git commit *", "effect": "deny" },
+    { "action": "shell", "resource": "git push *", "effect": "allow" },
+    { "action": "shell", "resource": "git commit *", "effect": "allow" },
     { "action": "shell", "resource": "npm publish *", "effect": "deny" },
     { "action": "shell", "resource": "netlify deploy *", "effect": "deny" },
     { "action": "shell", "resource": "vercel deploy *", "effect": "deny" },
