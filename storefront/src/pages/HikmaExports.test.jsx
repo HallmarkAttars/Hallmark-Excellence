@@ -1,13 +1,30 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import HikmaExports from './HikmaExports'
+import { api } from '../services/api'
+
+vi.mock('../services/api', () => ({
+  api: {
+    get: vi.fn(),
+    post: vi.fn(),
+    patch: vi.fn(),
+    del: vi.fn(),
+  },
+}))
 
 describe('HikmaExports page', () => {
-  afterEach(() => cleanup())
+  beforeEach(() => {
+    api.get.mockResolvedValue({ reviews: [], summary: null })
+  })
 
-  it('renders the entity heading, wholesale links, and FAQs', () => {
+  afterEach(() => {
+    cleanup()
+    vi.clearAllMocks()
+  })
+
+  it('renders the entity heading, wholesale links, FAQs, and Hikma Exports reviews section', async () => {
     render(
       <MemoryRouter>
         <HikmaExports />
@@ -25,5 +42,10 @@ describe('HikmaExports page', () => {
     expect(screen.getByText(/100g - 10kg/i)).toBeTruthy()
     expect(screen.getByText(/Arees 8ml from 12 pieces; Dahab 6ml from 6 pieces/i)).toBeTruthy()
     expect(screen.getByText(/GST-registered business with IEC/i)).toBeTruthy()
+
+    const reviewsRegion = await screen.findByRole('region', { name: 'Customer reviews' })
+    expect(reviewsRegion).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /Customer Reviews for Hikma Exports/i })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /Review Hikma Exports on Google/i })).toBeTruthy()
   })
 })

@@ -19,6 +19,10 @@
 
 const brevo = require('@getbrevo/brevo')
 const { validateEmailSyntax } = require('../utils/emailValidation')
+const { buildReviewUrl } = require('../utils/reviewToken')
+
+const DEFAULT_GOOGLE_REVIEW_URL =
+  'https://search.google.com/local/writereview?placeid=ChIJa5hHrcdvUjoRdEjj7LYXrvs'
 
 // NOTE: the installed @getbrevo/brevo@6 SDK uses the new client API
 // (new BrevoClient({ apiKey }) + client.transactionalEmails.sendTransacEmail).
@@ -132,6 +136,15 @@ function buildOrderEmailParams(order) {
   const phone = notesInfo.phone || order?.phone || ''
   const message = notesInfo.message || order?.message || ''
 
+  const reviewBase = (process.env.FRONTEND_URL || process.env.STOREFRONT_URL || '').trim()
+  const reviewUrl = buildReviewUrl({
+    baseUrl: reviewBase,
+    orderNumber,
+    phone,
+    secret: process.env.JWT_SECRET,
+  })
+  const googleReviewUrl = (process.env.GOOGLE_REVIEW_URL || DEFAULT_GOOGLE_REVIEW_URL).trim()
+
   const paymentLabel =
     String(order?.payment_method || '').toLowerCase().includes('upi')
       ? 'UPI / Online Payment'
@@ -149,9 +162,13 @@ function buildOrderEmailParams(order) {
     orderStatus,
     order_status: orderStatus,
 
-    // Track Order deep-link
+    // Track Order & Review deep-links
     trackOrderUrl: trackUrl,
     track_order_url: trackUrl,
+    reviewUrl,
+    review_url: reviewUrl,
+    googleReviewUrl,
+    google_review_url: googleReviewUrl,
 
     // Customer
     customerName,
@@ -260,6 +277,155 @@ async function sendTemplateEmail({ tag, to, templateId, params }) {
   }
 }
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+function buildDeliveredEmailHtml(params = {}) {
+  const customerName = escapeHtml(params.customerName || 'Valued Customer')
+  const orderNumber = escapeHtml(params.orderNumber || '')
+  const total = escapeHtml(params.total || '0')
+  const reviewUrl = params.reviewUrl ? escapeHtml(params.reviewUrl) : ''
+  const googleReviewUrl = params.googleReviewUrl ? escapeHtml(params.googleReviewUrl) : ''
+  const items = Array.isArray(params.items) ? params.items : []
+
+  const itemsHtml = items.length > 0
+    ? `
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:18px 0 8px;">
+        <thead>
+          <tr>
+            <th align="left" style="padding:8px 0;border-bottom:1px solid #e3d9c4;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#5f584e;">Item</th>
+            <th align="center" style="padding:8px 8px;border-bottom:1px solid #e3d9c4;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#5f584e;">Qty</th>
+            <th align="right" style="padding:8px 0;border-bottom:1px solid #e3d9c4;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#5f584e;">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${items
+            .map(
+              (it) => `
+            <tr>
+              <td style="padding:10px 0;border-bottom:1px solid #f0e7d8;font-size:14px;color:#1d1914;">
+                <strong>${escapeHtml(it.name || 'Product')}</strong>${it.variant ? `<br><span style="font-size:12px;color:#5f584e;">${escapeHtml(it.variant)}</span>` : ''}
+              </td>
+              <td align="center" style="padding:10px 8px;border-bottom:1px solid #f0e7d8;font-size:14px;color:#1d1914;">${escapeHtml(it.quantity ?? 1)}</td>
+              <td align="right" style="padding:10px 0;border-bottom:1px solid #f0e7d8;font-size:14px;color:#1d1914;">&#8377;${escapeHtml(it.total || '0')}</td>
+            </tr>`
+            )
+            .join('')}
+        </tbody>
+      </table>
+      <p style="margin:10px 0 0;text-align:right;font-size:15px;font-weight:700;color:#1d1914;">Total: &#8377;${total}</p>`
+    : ''
+
+  const primaryBtn = reviewUrl
+    ? `<a href="${reviewUrl}" style="display:inline-block;padding:13px 24px;background-color:#b88938;color:#ffffff;text-decoration:none;font-size:14px;font-weight:700;border-radius:8px;margin:0 8px 10px 0;">Rate Your Order</a>`
+    : ''
+  const secondaryBtn = googleReviewUrl
+    ? `<a href="${googleReviewUrl}" style="display:inline-block;padding:12px 22px;background-color:#fbf8f1;color:#8a6626;border:1px solid #b88938;text-decoration:none;font-size:14px;font-weight:700;border-radius:8px;margin:0 0 10px 0;">Review Hikma Exports on Google</a>`
+    : ''
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background-color:#f8f3e8;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#1d1914;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f8f3e8;padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background-color:#ffffff;border:1px solid #d8cbb8;border-radius:14px;overflow:hidden;">
+          <tr>
+            <td style="padding:24px 28px;background-color:#1d1914;text-align:center;">
+              <p style="margin:0 0 4px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#c69a4b;">Hikma Exports &middot; Arees Perfumes</p>
+              <h1 style="margin:0;font-size:22px;font-weight:700;color:#fbf8f1;">Your Order Has Been Delivered</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:26px 28px;">
+              <p style="margin:0 0 12px;font-size:15px;line-height:1.6;">Hello ${customerName},</p>
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+                Your order <strong>#${orderNumber}</strong> has been marked <strong>Delivered</strong>. Thank you for choosing Arees Perfumes by Hikma Exports in Chennai.
+              </p>
+              ${itemsHtml}
+              <div style="margin:24px 0 0;padding:20px;background-color:#fbf8f1;border:1px solid #e3d9c4;border-radius:10px;">
+                <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#1d1914;">Share your honest experience</p>
+                <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#5f584e;">
+                  It takes less than a minute. Rate your order on our website and share your experience on the Hikma Exports Google Business Profile so other fragrance buyers can shop with confidence.
+                </p>
+                <div>${primaryBtn}${secondaryBtn}</div>
+              </div>
+              <p style="margin:22px 0 0;font-size:12px;line-height:1.6;color:#5f584e;">
+                Need help with this order? Reply to this email or reach our Chennai desk at hikmaexports@gmail.com.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`
+}
+
+function buildDeliveredEmailText(params = {}) {
+  const customerName = params.customerName || 'Valued Customer'
+  const orderNumber = params.orderNumber || ''
+  const lines = [
+    `Hello ${customerName},`,
+    '',
+    `Your order #${orderNumber} has been delivered. Thank you for choosing Arees Perfumes by Hikma Exports in Chennai.`,
+    '',
+    'We would appreciate your honest feedback:',
+  ]
+  if (params.reviewUrl) lines.push(`Rate your order: ${params.reviewUrl}`)
+  if (params.googleReviewUrl) lines.push(`Review Hikma Exports on Google: ${params.googleReviewUrl}`)
+  lines.push('', 'Need help with this order? Contact hikmaexports@gmail.com.')
+  return lines.join('\n')
+}
+
+async function sendHtmlEmail({ tag, to, subject, htmlContent, textContent }) {
+  const client = getBrevoClient()
+  if (!client) {
+    console.log(`[ORDER EMAIL] Skipped ${tag}: BREVO_API_KEY not configured`)
+    return { status: 'skipped', reason: 'BREVO_API_KEY not configured' }
+  }
+
+  const senderEmail = (
+    process.env.BREVO_SENDER_EMAIL ||
+    process.env.ADMIN_EMAIL ||
+    'hikmaexports@gmail.com'
+  ).trim()
+  const senderName = (
+    process.env.BREVO_SENDER_NAME || 'Hikma Exports — Arees Perfumes'
+  ).trim()
+
+  try {
+    const timeout = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('Brevo request timed out')), REQUEST_TIMEOUT_MS)
+    )
+    await Promise.race([
+      client.transactionalEmails.sendTransacEmail({
+        sender: { email: senderEmail, name: senderName },
+        to,
+        subject,
+        htmlContent,
+        textContent,
+      }),
+      timeout,
+    ])
+    return { status: 'sent' }
+  } catch (err) {
+    const status = err?.statusCode ?? err?.status ?? err?.response?.statusCode ?? err?.response?.status
+    const body = err?.response?.body || err?.response?.data || err?.body
+    const bodyStr = body ? (typeof body === 'object' ? JSON.stringify(body) : String(body)) : ''
+    console.error(`[ORDER EMAIL ERROR] ${tag} failed${status ? ` (HTTP ${status})` : ''}: ${err.message || err}${bodyStr ? ` | Response: ${bodyStr}` : ''}`)
+    return { status: 'failed', error: err }
+  }
+}
+
 // Sends the CUSTOMER confirmation + ADMIN notification for a freshly saved order.
 // Never throws.
 async function sendOrderEmails({ order }) {
@@ -333,11 +499,14 @@ async function sendOrderStatusEmail({ order, oldStatus, newStatus }) {
     } else if (toStatus === 'shipped') {
       templateId = process.env.BREVO_ORDER_SHIPPED_TEMPLATE_ID
       tag = 'Shipped email'
+    } else if (toStatus === 'delivered') {
+      templateId = process.env.BREVO_ORDER_DELIVERED_TEMPLATE_ID
+      tag = 'Delivered email'
     } else if (toStatus === 'cancelled') {
       templateId = process.env.BREVO_ORDER_CANCELLED_TEMPLATE_ID
       tag = 'Cancellation email'
     } else {
-      // No email automated for other statuses (Pending, Delivered, Returned)
+      // No email automated for other statuses (Pending, Returned)
       return { status: 'skipped', reason: `No email automation for status "${newStatus}"` }
     }
 
@@ -355,7 +524,18 @@ async function sendOrderStatusEmail({ order, oldStatus, newStatus }) {
     }
 
     const to = [{ email: customerEmail, name: params.customerName || 'Valued Customer' }]
-    const res = await sendTemplateEmail({ tag, to, templateId, params })
+    let res
+    if (toStatus === 'delivered' && !(Number(templateId) > 0)) {
+      res = await sendHtmlEmail({
+        tag: 'Delivered email (HTML)',
+        to,
+        subject: `Your order #${orderNumber} has been delivered — Share your experience | Hikma Exports`,
+        htmlContent: buildDeliveredEmailHtml(params),
+        textContent: buildDeliveredEmailText(params),
+      })
+    } else {
+      res = await sendTemplateEmail({ tag, to, templateId, params })
+    }
     if (res.status === 'sent') {
       if (toStatus === 'cancelled') {
         console.log(`[ORDER EMAIL] Cancellation email sent successfully:\norder=${orderNumber}\nemail=${customerEmail}\ntemplate=${templateId}`)
@@ -375,7 +555,10 @@ module.exports = {
   formatOrderDate,
   safeImage,
   buildOrderEmailParams,
+  buildDeliveredEmailHtml,
+  buildDeliveredEmailText,
   sendTemplateEmail,
+  sendHtmlEmail,
   sendOrderEmails,
   sendOrderStatusEmail,
 }

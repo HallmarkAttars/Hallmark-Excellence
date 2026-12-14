@@ -70,6 +70,25 @@ describe('validateReviewSubmission', () => {
     expect(r.consentShow).toBe(false)
   })
 
+  it('accepts a valid reviewToken without phone', () => {
+    const r = validateReviewSubmission({
+      orderId: 'ORD-592546',
+      reviewToken: 'abcDEF0123456789_-xyz',
+      rating: 5,
+      consentShow: true,
+    })
+    expect(r.ok).toBe(true)
+    expect(r.phone).toBe('')
+    expect(r.reviewToken).toBe('abcDEF0123456789_-xyz')
+  })
+
+  it.each([
+    ['invalid token characters without phone', { orderId: 'ORD-592546', reviewToken: 'bad token!', rating: 5 }],
+    ['missing both phone and token', { orderId: 'ORD-592546', rating: 5 }],
+  ])('rejects %s', (_label, body) => {
+    expect(validateReviewSubmission(body).ok).toBe(false)
+  })
+
   it.each([
     ['missing rating', { ...valid, rating: undefined }],
     ['rating 0', { ...valid, rating: 0 }],

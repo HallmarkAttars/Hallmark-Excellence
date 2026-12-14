@@ -1,13 +1,13 @@
 // Customer order reviews — POST /api/reviews (public) + admin moderation.
 //
-// Flow: the customer's order must be REAL (order_number exists), DELIVERED
-// (order_status 'delivered' — the storefront form only renders on the
-// Delivered tracking view) and VERIFIED (the submitted phone must match the
-// phone stored on that order). Only then is the review inserted as
-// 'pending'; an admin approves/rejects it later. One review per order
-// (unique order_number, enforced by the DB) — a replayed POST returns 409.
+// Flow: the customer's order must be REAL (order_number exists), CONFIRMED OR
+// DELIVERED (pending, processing, shipped, delivered — never cancelled or
+// returned) and VERIFIED (either the submitted phone matches the stored phone
+// or a valid HMAC reviewToken matches the order+phone). Only then is the review
+// inserted as 'pending'; an admin approves/rejects it later. One review per
+// order (unique order_number, enforced by the DB) — a replayed POST returns 409.
 //
-// The controller never trusts the client for: order existence, delivery
+// The controller never trusts the client for: order existence, order
 // status, customer name (always read from the stored order) or consent
 // (consent is stored, but display eligibility ALSO requires admin approval).
 
@@ -17,6 +17,9 @@ const {
   validateReviewSubmission,
   normalizeStoredPhone,
 } = require('../utils/reviewValidation')
+const { verifyReviewToken } = require('../utils/reviewToken')
+
+const ALLOWED_REVIEW_STATUSES = new Set(['pending', 'processing', 'shipped', 'delivered'])
 
 // Minimal customer-safe projection of the order's notes JSONB — mirrors
 // tracking.controller (notes can hold the phone under `phone` or legacy `0`).
@@ -60,7 +63,7 @@ async function createReview(req, res) {
       return res.status(400).json({ error: input.error })
     }
 
-    // --- Verify the order exists AND is delivered AND owned by this phone ---
+    // --- Verify the order exists AND is owned by this phone or signed token ---
     const { data: order, error: orderError } = await supabase
       .from('orders')
       .select('order_number, notes, order_status')
@@ -72,19 +75,30 @@ async function createReview(req, res) {
       return res.status(500).json({ error: 'Unable to save your review right now. Please try again.' })
     }
 
-    // Same generic message for "no such order" and "wrong phone" so nothing
-    // about other customers' orders can ever be probed.
+    // Same generic message for "no such order", "wrong phone", and "bad token"
+    // so nothing about other customers' orders can ever be probed.
     const orderInfo = extractOrderInfo(order)
     const storedDigits = normalizeStoredPhone(orderInfo.phone)
-    if (!order || storedDigits !== input.phone) {
+    const phoneMatches = Boolean(input.phone && storedDigits && storedDigits === input.phone)
+    const tokenMatches = Boolean(
+      order &&
+      input.reviewToken &&
+      verifyReviewToken({
+        token: input.reviewToken,
+        orderNumber: order.order_number,
+        phone: orderInfo.phone,
+        secret: process.env.JWT_SECRET,
+      })
+    )
+    if (!order || (!phoneMatches && !tokenMatches)) {
       return res.status(403).json({
         error: 'We could not verify this order with the details provided.',
       })
     }
 
-    if (String(order.order_status || '').toLowerCase() !== 'delivered') {
+    if (!ALLOWED_REVIEW_STATUSES.has(String(order.order_status || '').toLowerCase())) {
       return res.status(403).json({
-        error: 'Reviews open once your order is delivered.',
+        error: 'Reviews are only available for confirmed or delivered orders.',
       })
     }
 
@@ -144,7 +158,29 @@ async function listPublicReviews(req, res) {
       // the migration runs, permissions, transient failures) hides the
       // section instead of erroring the home page data layer.
       console.error('[reviews] public list unavailable:', error.message)
-      return res.json({ reviews: [] })
+      return res.json({ reviews: [], summary: null })
+    }
+
+    let summary = null
+    try {
+      const { data: ratingRows, error: ratingErr } = await supabase
+        .from('order_reviews')
+        .select('rating')
+        .eq('status', 'approved')
+      if (!ratingErr && Array.isArray(ratingRows) && ratingRows.length > 0) {
+        const validRatings = ratingRows
+          .map((row) => Number(row.rating))
+          .filter((val) => Number.isFinite(val) && val >= 1 && val <= 5)
+        if (validRatings.length > 0) {
+          const sum = validRatings.reduce((acc, val) => acc + val, 0)
+          summary = {
+            count: validRatings.length,
+            average: Math.round((sum / validRatings.length) * 10) / 10,
+          }
+        }
+      }
+    } catch {
+      summary = null
     }
 
     return res.json({
@@ -154,12 +190,13 @@ async function listPublicReviews(req, res) {
         first_name: String(r.customer_name || 'Customer').trim().split(/\s+/)[0] || 'Customer',
         created_at: r.created_at,
       })),
+      summary,
     })
   } catch (err) {
     // Same graceful degradation as the Postgrest error path above: at most a
     // console log, never a 500 that would break the home page data layer.
     console.error('[reviews] public list fatal:', err?.message || err)
-    return res.json({ reviews: [] })
+    return res.json({ reviews: [], summary: null })
   }
 }
 

@@ -776,3 +776,15 @@
   .track-card-actions { gap: 8px; }
   .track-card-actions .btn { min-height: 44px; }
 }
+
+.track-review-invite-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.track-review-invite-row .track-note {
+  margin: 0;
+}

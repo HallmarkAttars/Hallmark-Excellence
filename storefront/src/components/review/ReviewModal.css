@@ -1,0 +1,134 @@
+/* ReviewModal — native top-layer <dialog> with luxury warm cream/gold framing.
+   Never sets `display` unconditionally on `dialog`; scopes layout to `[open]`. */
+
+dialog.review-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.review-modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(29, 25, 20, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+dialog.review-modal[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(520px, calc(100vw - 24px));
+  max-height: min(88dvh, 760px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #d8cbb8;
+  border-radius: 18px;
+  background: var(--cream-soft, #fbf8f1);
+  color: var(--charcoal, #1d1914);
+  box-shadow: 0 24px 60px rgba(29, 25, 20, 0.24);
+  overflow: hidden;
+  animation: reviewModalEnter 0.22s ease-out;
+}
+
+.review-modal-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.review-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 20px 14px;
+  border-bottom: 1px solid var(--line, rgba(184, 137, 56, 0.18));
+  background: #fff;
+}
+
+.review-modal-meta {
+  min-width: 0;
+}
+
+.review-modal-pill {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gold-soft, #f1e4cc);
+  color: var(--gold-deep, #8a6626);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.review-modal-title {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--charcoal, #1d1914);
+}
+
+.review-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin: -6px -8px 0 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--charcoal-soft, #5f584e);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.review-modal-close:hover {
+  background: var(--cream-soft, #fbf8f1);
+  color: var(--charcoal, #1d1914);
+}
+
+.review-modal-close:focus-visible {
+  outline: 2px solid var(--gold, #b88938);
+  outline-offset: 2px;
+}
+
+.review-modal-body {
+  padding: 18px 20px 22px;
+}
+
+@keyframes reviewModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 520px) {
+  dialog.review-modal[open] {
+    width: calc(100vw - 16px);
+    max-height: 92dvh;
+    border-radius: 16px;
+  }
+
+  .review-modal-header {
+    padding: 16px 16px 12px;
+  }
+
+  .review-modal-body {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.review-modal[open] {
+    animation: none;
+  }
+}

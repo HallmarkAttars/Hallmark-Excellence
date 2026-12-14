@@ -88,8 +88,8 @@ export const BUSINESS = {
   geo: SHOP.geo,
   mapEmbedUrl: MAP_EMBED_URL,
   mapDirectionsUrl: MAP_DIRECTIONS_URL,
-  // Google Business Profile (Arees Attars & Perfumes — 83 & 84 Moore St).
-  // Customers are invited to review this listing after ordering.
+  // Official Hikma Exports Google Business Profile (Chennai).
+  // Customers are invited to review this listing after ordering or delivery.
   //
   // NEVER copy review links out of a Google Search URL. The desktop/mobile
   // "review links" Google surfaces (a search?q=… URL) carry per-session
@@ -106,6 +106,7 @@ export const BUSINESS = {
   // One tap straight to Google's "write a review" form (desktop + mobile).
   googleReviewUrl:
     `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`,
+  googleReviewShortUrl: 'https://g.page/r/CXRI4-y2F677EBM/review',
   // Stable fallback opening the listing (2 extra taps to the review form).
   googleMapsCid: 18135458823893370996,
   googleReviewFallbackUrl:

@@ -10,6 +10,7 @@
 const MIN_RATING = 1
 const MAX_RATING = 5
 const MAX_TEXT_LENGTH = 1000
+const TOKEN_PATTERN = /^[A-Za-z0-9_-]{16,128}$/
 
 // Strict Indian mobile normalization (mirrors tracking.controller):
 // 9876543210 / +919876543210 / +91 98765 43210 / 91-9876543210 → "9876543210".
@@ -37,7 +38,7 @@ function normalizeStoredPhone(raw) {
 }
 
 // Validates one submission body. Returns:
-//   { ok: true,  orderNumber, phone, rating, reviewText, consentShow }
+//   { ok: true,  orderNumber, phone, reviewToken, rating, reviewText, consentShow }
 //   { ok: false, error }
 function validateReviewSubmission(body) {
   const b = body || {}
@@ -48,7 +49,10 @@ function validateReviewSubmission(body) {
   }
 
   const phone = normalizeIndianPhone(b.phone)
-  if (!phone) {
+  const rawToken = String(b.reviewToken ?? b.token ?? '').trim()
+  const reviewToken = TOKEN_PATTERN.test(rawToken) ? rawToken : ''
+
+  if (!phone && !reviewToken) {
     return {
       ok: false,
       error: 'The mobile number used for the order is required to verify the review.',
@@ -72,6 +76,7 @@ function validateReviewSubmission(body) {
     ok: true,
     orderNumber,
     phone,
+    reviewToken,
     rating,
     reviewText: reviewText || null,
     consentShow,

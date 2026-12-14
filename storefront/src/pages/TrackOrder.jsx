@@ -11,7 +11,8 @@ import { TRACK_ORDER_PAGE } from '../data/content'
 import { paymentMethodLabel, itemSizeLabel } from '../utils/invoice'
 import SEO from '../components/seo/SEO'
 import ReviewPrompt from '../components/review/ReviewPrompt'
-import OrderReviewForm from '../components/review/OrderReviewForm'
+import OrderReviewForm, { orderReviewPostedKey } from '../components/review/OrderReviewForm'
+import ReviewModal, { reviewModalDismissedKey } from '../components/review/ReviewModal'
 import posthog from '../posthog'
 import './TrackOrder.css'
 
@@ -273,10 +274,25 @@ function toCustomerMessage(err) {
 
 // One order card — reused for BOTH the single Order-ID result and every card
 // in a multi-order phone lookup, so mobile and desktop render identically.
-function OrderResultCard({ order }) {
+function OrderResultCard({
+  order,
+  verifiedPhone = '',
+  reviewToken = '',
+  onOpenReview,
+  onOrderReviewed,
+}) {
   const stepIndex = stepIndexFor(order.status)
   const isCancelled = (order.status || '').toLowerCase() === 'cancelled'
   const placedAt = formatPlacedAt(order.createdAt)
+  const [submittedComment, setSubmittedComment] = useState('')
+  const isLocallyPosted = (() => {
+    if (order.has_review) return true
+    try {
+      return Boolean(order.orderId && window.localStorage.getItem(orderReviewPostedKey(order.orderId)))
+    } catch {
+      return false
+    }
+  })()
 
   return (
     <section className="track-order-card" aria-label={`Order ${order.orderId}`}>
@@ -358,16 +374,50 @@ function OrderResultCard({ order }) {
         </section>
       )}
 
-      {/* ---------- On-site order review (Phase B) + Google review prompt --
-          THE real post-experience moment: only once the order shows
-          Delivered (never cancelled, never unmapped statuses). Both are
-          inline and never nag twice. The on-site form runs first; the
-          Google CTA below it stays available for copy-paste. */}
-      {!isCancelled && stepIndex === 3 && (
-        <OrderReviewForm order={order} />
+      {/* ---------- Confirmed-order review invite OR Delivered on-site review + Google prompt -- */}
+      {!isCancelled && stepIndex >= 0 && stepIndex < 3 && (
+        <section className="track-card track-review-invite" aria-label="Order feedback">
+          <h3 className="track-card-title">
+            {isLocallyPosted ? 'Review received' : 'How was your ordering experience?'}
+          </h3>
+          {isLocallyPosted ? (
+            <p className="track-note">
+              Thank you for sharing your review with Hikma Exports.
+            </p>
+          ) : (
+            <div className="track-review-invite-row">
+              <p className="track-note">
+                Your order is confirmed. Share quick feedback with Hikma Exports anytime.
+              </p>
+              <button
+                type="button"
+                className="btn btn-gold"
+                onClick={() => onOpenReview?.(order, 'confirmed')}
+              >
+                Rate Your Order
+              </button>
+            </div>
+          )}
+        </section>
       )}
       {!isCancelled && stepIndex === 3 && (
-        <ReviewPrompt placement="delivered" orderId={order.orderId} />
+        <OrderReviewForm
+          order={order}
+          verifiedPhone={verifiedPhone}
+          reviewToken={reviewToken}
+          stage="delivered"
+          onSubmitted={({ reviewText }) => {
+            setSubmittedComment(reviewText || '')
+            onOrderReviewed?.(order.orderId)
+          }}
+        />
+      )}
+      {!isCancelled && stepIndex === 3 && (
+        <ReviewPrompt
+          placement="delivered"
+          orderId={order.orderId}
+          recentComment={submittedComment}
+        />
       )}
 
       {/* ---------- Order summary card ---------- */}
@@ -429,12 +479,16 @@ export default function TrackOrder() {
 
   // Optional prefill — the customer must still enter the phone (never
   // prefilled) and press Find Orders. Sources, in priority order:
-  //   1. ?order_id= query param — the Track Order button in the Brevo
-  //      confirmation email deep-links here with the saved order number.
+  //   1. ?order_id= query param — the Track Order / Delivered email button
+  //      deep-links here with the saved order number (+ optional review=1 & rt=HMAC).
   //   2. router state from the order-success screen.
-  const queryOrderId = normalizeOrderId(new URLSearchParams(location.search).get('order_id'))
+  const searchParams = new URLSearchParams(location.search)
+  const queryOrderId = normalizeOrderId(searchParams.get('order_id'))
+  const isReviewIntent = searchParams.get('review') === '1'
+  const initialToken = (searchParams.get('rt') || '').trim()
   const prefillOrderId = queryOrderId || location.state?.orderNumber || ''
 
+  const [reviewToken] = useState(initialToken)
   const [mode, setMode] = useState('orderId') // 'orderId' | 'phone'
   const [form, setForm] = useState({ orderId: prefillOrderId, phone: '' })
   const [fieldErrors, setFieldErrors] = useState({})
@@ -447,6 +501,9 @@ export default function TrackOrder() {
   // Refresh button and the light visibility-aware recheck, never leaked.
   const [lookup, setLookup] = useState(null) // { type, value }
   const [refreshing, setRefreshing] = useState(false)
+  const [modalState, setModalState] = useState({ open: false, order: null, stage: 'delivered' })
+  const autoLookedUpRef = useRef(false)
+  const autoOpenedOrdersRef = useRef(new Set())
 
   // --- Premium search animation (purely visual — never affects the lookup) --
   // view: 'form' (search card) → 'searching' (spinner) → 'success' (animated
@@ -472,6 +529,76 @@ export default function TrackOrder() {
 
   // Clear any in-flight animation timers when the page unmounts.
   useEffect(() => () => clearAnimTimers(), [])
+
+  // Strip signed review token `rt` from browser address bar once captured in state.
+  useEffect(() => {
+    if (!initialToken || typeof window === 'undefined') return
+    try {
+      const nextParams = new URLSearchParams(window.location.search)
+      if (nextParams.has('rt')) {
+        nextParams.delete('rt')
+        const qs = nextParams.toString()
+        const cleanUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash || ''}`
+        window.history.replaceState({}, '', cleanUrl)
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [initialToken])
+
+  // Auto-lookup when arriving from a Delivered email / review deep-link.
+  useEffect(() => {
+    if (autoLookedUpRef.current) return
+    if (!queryOrderId || (!isReviewIntent && !initialToken)) return
+    autoLookedUpRef.current = true
+    setView('searching')
+    setSearchLabel(queryOrderId)
+    runLookup({ type: 'orderId', value: queryOrderId }, { mode: 'submit' }).then((outcome) => {
+      if (outcome === 'ok') {
+        setLookup({ type: 'orderId', value: queryOrderId })
+        setView('results')
+        window.setTimeout(() => {
+          document.getElementById('order-review')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        }, 120)
+      } else {
+        setView('form')
+      }
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queryOrderId, isReviewIntent, initialToken])
+
+  // Auto-open the Review Popup once per order when results load (never re-opens on 20s polls).
+  useEffect(() => {
+    if (view !== 'results' || !orders.length) return undefined
+    const candidate = orders.find((o) => {
+      const idx = stepIndexFor(o.status)
+      if ((o.status || '').toLowerCase() === 'cancelled' || idx < 0) return false
+      if (o.has_review) return false
+      try {
+        if (window.localStorage.getItem(orderReviewPostedKey(o.orderId))) return false
+      } catch {
+        /* ignore */
+      }
+      return true
+    })
+    if (!candidate || autoOpenedOrdersRef.current.has(candidate.orderId)) return undefined
+
+    const stage = stepIndexFor(candidate.status) === 3 ? 'delivered' : 'confirmed'
+    let dismissed = false
+    try {
+      dismissed = Boolean(window.localStorage.getItem(reviewModalDismissedKey(candidate.orderId, stage)))
+    } catch {
+      /* ignore */
+    }
+    if (dismissed && !isReviewIntent && !reviewToken) return undefined
+
+    autoOpenedOrdersRef.current.add(candidate.orderId)
+    const delay = isReviewIntent || reviewToken ? 180 : 650
+    const timer = window.setTimeout(() => {
+      setModalState({ open: true, order: candidate, stage })
+    }, delay)
+    return () => window.clearTimeout(timer)
+  }, [view, orders, isReviewIntent, reviewToken])
 
   const clearFieldError = (name) => setFieldErrors((fe) => ({ ...fe, [name]: '' }))
 
@@ -712,7 +839,17 @@ export default function TrackOrder() {
                   style={{ animationDelay: `${Math.min(i * 0.12, 0.6)}s` }}
                   key={order.orderId}
                 >
-                  <OrderResultCard order={order} />
+                  <OrderResultCard
+                    order={order}
+                    verifiedPhone={lookup?.type === 'phone' ? lookup.value : ''}
+                    reviewToken={reviewToken}
+                    onOpenReview={(ord, stg) => setModalState({ open: true, order: ord, stage: stg })}
+                    onOrderReviewed={(ordId) =>
+                      setOrders((prev) =>
+                        prev.map((o) => (o.orderId === ordId ? { ...o, has_review: true } : o))
+                      )
+                    }
+                  />
                 </div>
               ))}
 
@@ -829,6 +966,23 @@ export default function TrackOrder() {
             </div>
           ))}
       </div>
+
+      <ReviewModal
+        open={modalState.open}
+        order={modalState.order}
+        stage={modalState.stage}
+        verifiedPhone={lookup?.type === 'phone' ? lookup.value : ''}
+        reviewToken={reviewToken}
+        onDismiss={() => setModalState((s) => ({ ...s, open: false }))}
+        onSubmitted={() => {
+          const ordId = modalState.order?.orderId
+          if (ordId) {
+            setOrders((prev) =>
+              prev.map((o) => (o.orderId === ordId ? { ...o, has_review: true } : o))
+            )
+          }
+        }}
+      />
     </div>
   )
 }

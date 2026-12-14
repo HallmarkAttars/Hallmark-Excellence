@@ -25,6 +25,8 @@ import {
 import { BUSINESS, CONTACT, SHOP } from '../data/content'
 import SEO from '../components/seo/SEO'
 import ReviewPrompt from '../components/review/ReviewPrompt'
+import ReviewModal, { reviewModalDismissedKey } from '../components/review/ReviewModal'
+import { orderReviewPostedKey } from '../components/review/OrderReviewForm'
 import { buildBreadcrumbsSchema } from '../utils/seo'
 import './Contact.css'
 
@@ -216,6 +218,26 @@ export default function Contact() {
   // page can never create a duplicate order because the submit handler is the
   // only place an order is created.
   const orderPlaced = isCheckout && Boolean(result?.orderNumber)
+  const [reviewOpen, setReviewOpen] = useState(false)
+  const [reviewDone, setReviewDone] = useState(false)
+
+  useEffect(() => {
+    if (!orderPlaced || !result?.orderNumber) return undefined
+    const ordId = result.orderNumber
+    try {
+      if (window.localStorage.getItem(orderReviewPostedKey(ordId))) {
+        setReviewDone(true)
+        return undefined
+      }
+      if (window.localStorage.getItem(reviewModalDismissedKey(ordId, 'confirmed'))) {
+        return undefined
+      }
+    } catch {
+      /* storage unavailable */
+    }
+    const timer = window.setTimeout(() => setReviewOpen(true), 1400)
+    return () => window.clearTimeout(timer)
+  }, [orderPlaced, result?.orderNumber])
 
   // The order success view appears via an inline state swap (no route change),
   // so the browser keeps the checkout page's scroll position — a customer who
@@ -514,7 +536,7 @@ export default function Contact() {
         const res = await submitOrder(payload)
         // Clear the cart ONLY after the order was created successfully.
         clearCart()
-        const successResult = { orderNumber: res.orderNumber, order: res.order }
+        const successResult = { orderNumber: res.orderNumber, order: res.order, phone: payload.phone }
         setResult(successResult)
         // GA4 purchase — transaction_id = order number so revenue de-dupes
         // correctly in GA4's reports.
@@ -678,11 +700,34 @@ export default function Contact() {
             >
               Continue Shopping
             </Link>
+            {!reviewDone && (
+              <button
+                type="button"
+                className="btn btn-gold"
+                onClick={() => setReviewOpen(true)}
+              >
+                Rate Your Experience
+              </button>
+            )}
           </div>
 
           {/* Invite the customer to review us on Google — inline, dismissible,
               shown at most once per order, never a modal. */}
           <ReviewPrompt placement="order-success" orderId={orderNumber} />
+
+          <ReviewModal
+            open={reviewOpen}
+            stage="confirmed"
+            order={{
+              orderId: orderNumber,
+              status: orderStatus,
+              customer_name: order?.customer_name || order?.name || form.name,
+              phone: result?.phone || order?.phone || (form.phone ? `+91${form.phone}` : ''),
+            }}
+            verifiedPhone={result?.phone || order?.phone || (form.phone ? `+91${form.phone}` : '')}
+            onDismiss={() => setReviewOpen(false)}
+            onSubmitted={() => setReviewDone(true)}
+          />
         </div>
       </div>
     )

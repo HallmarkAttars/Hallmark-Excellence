@@ -109,6 +109,28 @@ function toSafeTrackingOrder(row) {
   }
 }
 
+async function attachReviewFlags(orders) {
+  if (!Array.isArray(orders) || orders.length === 0) return []
+  const orderNumbers = orders.map((o) => o.orderId).filter(Boolean)
+  const reviewedSet = new Set()
+  if (orderNumbers.length > 0) {
+    try {
+      const { data: revRows, error } = await supabase
+        .from('order_reviews')
+        .select('order_number')
+        .in('order_number', orderNumbers)
+      if (!error && Array.isArray(revRows)) {
+        for (const r of revRows) {
+          if (r?.order_number) reviewedSet.add(r.order_number)
+        }
+      }
+    } catch {
+      // Best-effort flag — never let review lookup break order tracking.
+    }
+  }
+  return orders.map((o) => ({ ...o, has_review: reviewedSet.has(o.orderId) }))
+}
+
 async function trackOrders(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'METHOD_NOT_ALLOWED' })
@@ -154,9 +176,11 @@ async function trackOrders(req, res) {
         return res.status(500).json({ error: 'TRACKING_FAILED' })
       }
 
-      const orders = (data || [])
-        .filter((row) => normalizeStoredPhone(row.phone || parseOrderNotes(row).phone || '') === digits)
-        .map(toSafeTrackingOrder)
+      const orders = await attachReviewFlags(
+        (data || [])
+          .filter((row) => normalizeStoredPhone(row.phone || parseOrderNotes(row).phone || '') === digits)
+          .map(toSafeTrackingOrder)
+      )
 
       return res.json({ orders })
     }
@@ -179,7 +203,8 @@ async function trackOrders(req, res) {
         return res.status(500).json({ error: 'TRACKING_FAILED' })
       }
 
-      return res.json({ orders: data ? [toSafeTrackingOrder(data)] : [] })
+      const orders = data ? await attachReviewFlags([toSafeTrackingOrder(data)]) : []
+      return res.json({ orders })
     }
 
     return res.status(400).json({ error: 'INVALID_TYPE' })

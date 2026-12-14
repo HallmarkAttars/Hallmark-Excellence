@@ -65,14 +65,16 @@ describe('CustomerLove', () => {
     expect(container.firstChild).toBeNull()
   })
 
-  it('renders review cards with first names, stars and text once loaded', async () => {
-    api.get.mockResolvedValue({ reviews: rows() })
+  it('renders review cards with first names, stars, summary badge and text once loaded', async () => {
+    api.get.mockResolvedValue({ reviews: rows(), summary: { count: 2, average: 4.5 } })
     render(<CustomerLove />)
 
     const region = await screen.findByRole('region', { name: 'Customer reviews' })
     expect(region).toBeTruthy()
 
     expect(screen.getByText('Real Words, Real Customers')).toBeTruthy()
+    expect(screen.getByText(/4\.5/)).toBeTruthy()
+    expect(screen.getByText(/Based on 2 verified reviews/)).toBeTruthy()
     expect(screen.getByText(/lasted the whole day/)).toBeTruthy()
     expect(screen.getByText(/bit strong for office/)).toBeTruthy()
 
@@ -88,6 +90,20 @@ describe('CustomerLove', () => {
       el.getAttribute('aria-label')
     )
     expect(aria).toEqual(['5 out of 5 stars', '4 out of 5 stars'])
+  })
+
+  it('renders an honest invite when hideWhenEmpty is false and no reviews exist', async () => {
+    api.get.mockResolvedValue({ reviews: [], summary: null })
+    const { MemoryRouter } = await import('react-router-dom')
+    render(
+      <MemoryRouter>
+        <CustomerLove hideWhenEmpty={false} showGoogleLink />
+      </MemoryRouter>
+    )
+
+    await screen.findByRole('region', { name: 'Customer reviews' })
+    expect(screen.getByRole('link', { name: /Rate Your Order/i })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /Review Hikma Exports on Google/i })).toBeTruthy()
   })
 
   it('hides the whole section if the server returns null payloads', async () => {

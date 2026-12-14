@@ -102,8 +102,8 @@ export default function Reviews() {
       <div className="page-heading">
         <h1>Customer Reviews</h1>
         <p>
-          Reviews submitted by customers from the order tracking page after
-          delivery. Only APPROVED reviews with the customer's display consent may
+          Reviews submitted by customers after placing or receiving an order.
+          Only APPROVED reviews with the customer's display consent may
           appear on the storefront. This moderation protects against spam and
           never selects only positive reviews.
         </p>

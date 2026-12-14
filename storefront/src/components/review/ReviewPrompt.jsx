@@ -4,19 +4,11 @@ import { BUSINESS } from '../../data/content'
 import posthog from '../../posthog'
 import './ReviewPrompt.css'
 
-// Inline, dismissible "review us on Google" prompt.
-//
-// Placement: the order-placed confirmation (Contact.jsx) and the Track
-// Order page when the order shows Delivered — the real post-experience
-// moment. Never a modal, never auto-opened, never incentivised, and the
-// Google rating is NEVER pre-filled (Google policy prohibits gated or
-// incentivised reviews; every customer gets the same honest-review invite).
-//
-// Dismissal is persisted per order so the card can never nag twice; the
-// click flag marks the order as already reviewed. Renders NOTHING when no
-// Google review URL is configured — never a dead link.
-export const reviewDismissedKey = (orderId) =>
-  `arees:review-dismissed:${orderId || 'unknown'}`
+// Inline, dismissible "review Hikma Exports on Google" prompt.
+// Dismissal is scoped per placement so clicking "Not now" on Order Placed
+// never hides the prompt after Delivered. The click flag is shared per order.
+export const reviewDismissedKey = (orderId, placement = 'order-success') =>
+  `arees:review-dismissed:${placement || 'order-success'}:${orderId || 'unknown'}`
 export const reviewClickedKey = (orderId) =>
   `arees:review-clicked:${orderId || 'unknown'}`
 
@@ -47,29 +39,29 @@ const GoogleG = () => (
   </svg>
 )
 
-export default function ReviewPrompt({ placement = 'order-success', orderId }) {
+export default function ReviewPrompt({ placement = 'order-success', orderId, recentComment = '' }) {
   const [hidden, setHidden] = useState(true)
+  const [copied, setCopied] = useState(false)
   const headingId = useId()
   const isDelivered = placement === 'delivered'
 
   useEffect(() => {
-    // Guarded by Google's policy rules above: shown at most once per order.
     try {
       if (!BUSINESS.googleReviewUrl) return undefined
-      if (window.localStorage.getItem(reviewDismissedKey(orderId))) return undefined
+      if (window.localStorage.getItem(reviewDismissedKey(orderId, placement))) return undefined
       if (window.localStorage.getItem(reviewClickedKey(orderId))) return undefined
       setHidden(false)
     } catch {
       /* storage unavailable (private mode) — card simply never shows */
     }
     return undefined
-  }, [orderId])
+  }, [orderId, placement])
 
   if (hidden) return null
 
   const dismiss = () => {
     try {
-      window.localStorage.setItem(reviewDismissedKey(orderId), '1')
+      window.localStorage.setItem(reviewDismissedKey(orderId, placement), '1')
     } catch {
       /* ignore */
     }
@@ -82,11 +74,21 @@ export default function ReviewPrompt({ placement = 'order-success', orderId }) {
     } catch {
       /* ignore */
     }
-    // Best-effort GA4 event — gtag is only loaded on desktop (async loader).
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'google_review_click', { placement, source })
     }
     posthog.capture('google_review_started', { placement, source })
+  }
+
+  const copyComment = async () => {
+    if (!recentComment || !navigator.clipboard?.writeText) return
+    try {
+      await navigator.clipboard.writeText(recentComment)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 3000)
+    } catch {
+      /* ignore */
+    }
   }
 
   const fallbackUrl =
@@ -103,6 +105,7 @@ export default function ReviewPrompt({ placement = 'order-success', orderId }) {
       <span className="review-prompt-google">
         <GoogleG />
         <span>Google review</span>
+        <span className="review-prompt-entity">· Hikma Exports</span>
       </span>
       <h3 id={headingId} className="review-prompt-heading">
         {isDelivered
@@ -111,8 +114,8 @@ export default function ReviewPrompt({ placement = 'order-success', orderId }) {
       </h3>
       <p className="review-prompt-copy">
         {isDelivered
-          ? 'Your honest review helps other fragrance lovers in Chennai find a fragrance house they can trust. It only takes a minute.'
-          : 'Your order is confirmed. When it arrives, your honest Google review helps other fragrance lovers in Chennai find us.'}
+          ? 'Your honest review helps other fragrance lovers in Chennai find Hikma Exports — a fragrance house they can trust. It only takes a minute.'
+          : 'Your order is confirmed. When it arrives, your honest review on the Hikma Exports Google Business Profile helps other fragrance lovers in Chennai find us.'}
       </p>
       <div className="review-prompt-actions">
         <a
@@ -125,6 +128,15 @@ export default function ReviewPrompt({ placement = 'order-success', orderId }) {
         >
           Write a Google review
         </a>
+        {recentComment && (
+          <button
+            type="button"
+            className="btn btn-outline review-prompt-copy-btn"
+            onClick={copyComment}
+          >
+            {copied ? 'Copied!' : 'Copy my review'}
+          </button>
+        )}
         {fallbackUrl && (
           <a
             className="review-prompt-fallback"

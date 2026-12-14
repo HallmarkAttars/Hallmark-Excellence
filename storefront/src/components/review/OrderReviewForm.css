@@ -1,6 +1,5 @@
-/* OrderReviewForm — on-site "rate your experience" card on the Delivered
-   tracking view. Same cream/gold language as ReviewPrompt and the other
-   track-card surfaces. Self-contained: never edits TrackOrder.css. */
+/* OrderReviewForm — luxury warm cream/gold 2-step review card.
+   Step 1: Verified save to database. Step 2: Hikma Exports Google Profile hand-off. */
 .order-review-card {
   margin-top: 24px;
   padding: 24px 20px;
@@ -9,12 +8,63 @@
   border-radius: 14px;
 }
 
-.order-review-heading {
-  margin: 0 0 14px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+.order-review-card.is-compact {
+  margin-top: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+/* ---------- 2-step progress strip ---------- */
+.order-review-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 14px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--charcoal-soft, #5f584e);
+}
+
+.order-review-step {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(184, 137, 56, 0.08);
+  border: 1px solid rgba(184, 137, 56, 0.2);
+}
+
+.order-review-step.is-active {
+  background: var(--gold-soft, #f1e4cc);
   color: var(--charcoal, #1d1914);
+  border-color: var(--gold, #b88938);
+}
+
+.order-review-step.is-done {
+  background: rgba(45, 118, 79, 0.1);
+  color: #1f5c3a;
+  border-color: rgba(45, 118, 79, 0.28);
+}
+
+.order-review-step-sep {
+  opacity: 0.55;
+}
+
+.order-review-heading {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--charcoal, #1d1914);
+}
+
+.order-review-subtitle {
+  margin: 0 0 14px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--charcoal-soft, #5f584e);
 }
 
 /* ---------- Star radiogroup ---------- */
@@ -32,10 +82,10 @@
   padding: 0;
   background: none;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   color: #d8cbb8;
   cursor: pointer;
-  transition: color 0.15s ease, transform 0.15s ease;
+  transition: color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
 }
 
 .order-review-star.is-on {
@@ -43,7 +93,8 @@
 }
 
 .order-review-star:hover {
-  transform: scale(1.08);
+  transform: scale(1.1);
+  background: rgba(184, 137, 56, 0.1);
 }
 
 .order-review-star:focus-visible {
@@ -52,9 +103,46 @@
 }
 
 .order-review-star-label {
-  margin: 2px 0 0;
-  font-size: 0.8rem;
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--gold-soft, #f1e4cc);
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--gold-deep, #8a6626);
+}
+
+/* ---------- Topic chips ---------- */
+.order-review-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.order-review-topic-chip {
+  min-height: 32px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #d8cbb8;
+  background: #fff;
+  color: var(--charcoal-soft, #5f584e);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.order-review-topic-chip:hover {
+  border-color: var(--gold, #b88938);
+  color: var(--gold-deep, #8a6626);
+  background: var(--cream-soft, #fbf8f1);
+}
+
+.order-review-topic-chip:focus-visible {
+  outline: 2px solid var(--gold, #b88938);
+  outline-offset: 2px;
 }
 
 /* ---------- Fields ---------- */
@@ -87,12 +175,19 @@
   outline-offset: 1px;
 }
 
+.order-review-char-count {
+  margin: 4px 0 0;
+  text-align: right;
+  font-size: 0.72rem;
+  color: var(--charcoal-soft, #5f584e);
+}
+
 /* ---------- Consent ---------- */
 .order-review-consent {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   cursor: pointer;
 }
 
@@ -123,13 +218,14 @@
   min-height: 44px;
 }
 
-/* ---------- Thank-you state ---------- */
+/* ---------- Thank-you & Step 2 Google hand-off ---------- */
 .order-review-card.is-thanks {
-  text-align: center;
+  text-align: left;
 }
 
 .order-review-thanks-heading {
   margin: 0 0 6px;
+  font-size: 1.08rem;
   font-weight: 700;
   color: var(--charcoal, #1d1914);
 }
@@ -141,14 +237,74 @@
   color: var(--charcoal-soft, #5f584e);
 }
 
+.order-review-google-box {
+  margin-top: 16px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #d8cbb8;
+  border-radius: 12px;
+}
+
+.order-review-google-title {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--charcoal, #1d1914);
+}
+
+.order-review-google-sub {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--charcoal-soft, #5f584e);
+}
+
+.order-review-quote {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--gold, #b88938);
+  background: var(--cream-soft, #fbf8f1);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--charcoal, #1d1914);
+}
+
+.order-review-google-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-review-google-btn {
+  width: 100%;
+  min-height: 44px;
+  text-align: center;
+}
+
+.order-review-google-fallback {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold-deep, #8a6626);
+  text-underline-offset: 3px;
+}
+
+.order-review-done-btn {
+  width: 100%;
+  margin-top: 14px;
+  min-height: 44px;
+}
+
 @media (min-width: 768px) {
-  .order-review-card {
+  .order-review-card:not(.is-compact) {
     padding: 26px 32px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .order-review-star,
+  .order-review-topic-chip,
   .order-review-submit {
     transition: none;
   }

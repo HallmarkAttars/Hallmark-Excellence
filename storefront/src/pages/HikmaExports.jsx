@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import SEO from '../components/seo/SEO'
+import CustomerLove from '../components/home/CustomerLove'
 import { IMAGES } from '../config/assets'
 import { BUSINESS, HIKMA_EXPORTS, WHOLESALE_CONTACT } from '../data/content'
 import { buildHikmaExportsSeo } from '../utils/seo'
@@ -90,6 +91,15 @@ export default function HikmaExports() {
             <Link to="/about">About Arees and Dahab</Link>
           </div>
         </section>
+
+        <CustomerLove
+          eyebrow="Verified Customer Reviews"
+          title="Customer Reviews for Hikma Exports"
+          subtitle="Honest feedback from confirmed and delivered orders placed with Hikma Exports (Arees & Dahab)."
+          showGoogleLink
+          hideWhenEmpty={false}
+          embedded
+        />
 
         <section className="hikma-contact" aria-labelledby="hikma-contact-heading">
           <h2 id="hikma-contact-heading">Contact Hikma Exports</h2>

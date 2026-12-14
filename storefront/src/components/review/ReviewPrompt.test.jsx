@@ -93,7 +93,7 @@ describe('ReviewPrompt — order success placement', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: 'Not now' }))
 
-    expect(window.localStorage.getItem(reviewDismissedKey('ORD-123'))).toBe('1')
+    expect(window.localStorage.getItem(reviewDismissedKey('ORD-123', 'order-success'))).toBe('1')
     unmount()
     renderPrompt(<ReviewPrompt placement="order-success" orderId="ORD-123" />)
 
@@ -102,6 +102,19 @@ describe('ReviewPrompt — order success placement', () => {
         name: 'Write a Google review (opens in a new tab)',
       })
     ).toBeNull()
+  })
+
+  it('dismissing order-success does not hide the delivered placement for the same order', () => {
+    renderPrompt(<ReviewPrompt placement="order-success" orderId="ORD-123" />)
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }))
+    cleanup()
+
+    renderPrompt(<ReviewPrompt placement="delivered" orderId="ORD-123" />)
+    expect(
+      screen.getByRole('link', {
+        name: 'Write a Google review (opens in a new tab)',
+      })
+    ).toBeTruthy()
   })
 
   it('only dismisses for its own order id', () => {
@@ -252,5 +265,16 @@ describe('ReviewPrompt — delivered placement (Track Order)', () => {
         name: 'Write a Google review (opens in a new tab)',
       })
     ).toBeTruthy()
+  })
+
+  it('copies recentComment when Copy my review button is clicked', () => {
+    Object.assign(navigator, {
+      clipboard: { writeText: vi.fn().mockResolvedValue(undefined) },
+    })
+    renderPrompt(
+      <ReviewPrompt placement="delivered" orderId="ORD-123" recentComment="Great oud scent!" />
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Copy my review' }))
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('Great oud scent!')
   })
 })
