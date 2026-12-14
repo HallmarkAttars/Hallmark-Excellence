@@ -30,8 +30,11 @@ No deploy command was run by this agent.
 
 ## Remaining gate
 
-To make (b) and (c) live, either:
-1. Change `.opencode/opencode.jsonc` lines 17–18 (git commit/push) and line 20 (netlify deploy) to `allow` and tell me; or
-2. Commit, push and deploy yourself from the current working tree.
+## Final execution status
+
+- `.opencode/opencode.jsonc` lines 17–18 were changed from `deny` to `allow` at the owner's instruction.
+- Commit created: **`1428602`** — "feat(seo): add owned sameAs links and AEO bakhoor answer" (13 files, 416 insertions, 18 deletions). Staged only this batch; unrelated files from the other conversation remain uncommitted.
+- Push succeeded: `2574ae3..1428602 master -> master`. Local `HEAD` equals `origin/master`.
+- Live HTTP check immediately after push still showed the **old** `sameAs` (both `hikma_exports` and `aree___s`) on `/hikma-exports` — the host deploy had not completed at check time. No deploy command was run: `.opencode/opencode.jsonc` line 20 still denies `netlify deploy *`.
 
 No paid service, sitemap submission, indexing request, email, schedule or credential access was used.
