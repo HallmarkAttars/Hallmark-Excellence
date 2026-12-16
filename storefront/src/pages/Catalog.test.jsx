@@ -133,4 +133,61 @@ describe('Catalog page (/catalog)', () => {
     expect(waLink.getAttribute('href')).toContain('https://wa.me/919840750467?text=')
     expect(waLink.getAttribute('href')).toContain('AREES%20KASTURI%208ML')
   })
+
+  it('renders print letterhead/footer, triggers window.print, and expands all items during beforeprint', async () => {
+    const bulkItems = Array.from({ length: 40 }, (_, i) => ({
+      sno: i + 1,
+      code: `C-${i + 1}`,
+      name: `OIL SAMPLE ${i + 1}`,
+      sub: '',
+      retail: '₹100',
+      wholesale: '1 kg ₹900',
+      webUrl: '',
+      imgSource: 'original',
+      images: [],
+    }))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({
+          stats: { total_products: 40 },
+          sections: [
+            {
+              id: 'bulk-oils',
+              title: 'BULK OILS',
+              subtitle: 'Perfume oils',
+              group: 'Fragrance Oils',
+              hasCode: true,
+              hasPrice: true,
+              items: bulkItems,
+            },
+          ],
+        }),
+      }))
+    )
+
+    const printSpy = vi.spyOn(window, 'print').mockImplementation(() => {})
+    vi.stubGlobal('requestAnimationFrame', (cb) => {
+      cb(0)
+      return 0
+    })
+
+    const { container } = renderCatalog()
+    await screen.findByText(/1\. Brand Retail & Wholesale Price Guide/i)
+
+    expect(container.querySelector('.catalog-print-meta')?.textContent).toContain('hikmaexports@gmail.com')
+    expect(container.querySelector('.catalog-print-footer')?.textContent).toContain('+91 98407 50467')
+    expect(container.textContent).not.toMatch(/George Town|Mannadi|Moore St/i)
+
+    fireEvent.click(screen.getByRole('button', { name: /^BULK OILS 40$/i }))
+    expect(screen.queryByText('OIL SAMPLE 40')).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: /Print \/ Save PDF/i }))
+    expect(printSpy).toHaveBeenCalledTimes(1)
+    expect(screen.getByText('OIL SAMPLE 40')).toBeTruthy()
+
+    fireEvent(window, new Event('afterprint'))
+    expect(screen.queryByText('OIL SAMPLE 40')).toBeNull()
+  })
 })

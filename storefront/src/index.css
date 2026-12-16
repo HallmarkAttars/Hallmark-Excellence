@@ -402,3 +402,26 @@ a, button { -webkit-tap-highlight-color: transparent; }
   text-transform: uppercase;
   color: var(--charcoal-soft);
 }
+
+/* ---------- Global print chrome suppression ---------- */
+@media print {
+  .mobile-bottom-nav,
+  .navbar,
+  .announcement-bar,
+  .footer,
+  .sticky-whatsapp,
+  .back-to-top,
+  .catalog-outage,
+  .skip-link,
+  .route-transition-bar,
+  .cart-toast {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    padding-bottom: 0 !important;
+    margin: 0 !important;
+  }
+}

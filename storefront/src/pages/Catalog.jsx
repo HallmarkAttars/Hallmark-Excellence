@@ -163,6 +163,7 @@ export default function Catalog() {
   const [lightboxItem, setLightboxItem] = useState(null) // { sectionTitle, item }
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [visibleLimit, setVisibleLimit] = useState(BATCH_SIZE)
+  const [isPrinting, setIsPrinting] = useState(false)
 
   const searchRef = useRef(null)
   const heroRef = useRef(null)
@@ -269,7 +270,8 @@ export default function Catalog() {
       totalMatching += sec.matchedItems.filter((i) => !i.isDivider).length
     }
 
-    let remaining = visibleLimit
+    const effectiveLimit = isPrinting ? Number.POSITIVE_INFINITY : visibleLimit
+    let remaining = effectiveLimit
     let renderedCount = 0
     const sliced = []
     for (const sec of matched) {
@@ -297,9 +299,50 @@ export default function Catalog() {
     return {
       visibleSections: sliced,
       totalMatchingProducts: totalMatching,
-      hasMoreProducts: totalMatching > visibleLimit,
+      hasMoreProducts: totalMatching > effectiveLimit,
     }
-  }, [sections, activeTab, query, visibleLimit])
+  }, [sections, activeTab, query, visibleLimit, isPrinting])
+
+  useEffect(() => {
+    const onBeforePrint = () => setIsPrinting(true)
+    const onAfterPrint = () => setIsPrinting(false)
+    window.addEventListener('beforeprint', onBeforePrint)
+    window.addEventListener('afterprint', onAfterPrint)
+    return () => {
+      window.removeEventListener('beforeprint', onBeforePrint)
+      window.removeEventListener('afterprint', onAfterPrint)
+    }
+  }, [])
+
+  const handlePrint = () => {
+    setIsPrinting(true)
+    if (typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          window.print()
+        })
+      })
+    } else {
+      setTimeout(() => window.print(), 80)
+    }
+  }
+
+  const activePrintLabel = useMemo(() => {
+    if (query) return `Search: "${searchInput.trim()}"`
+    if (activeTab === 'overview') return 'Price List & Collection Index'
+    if (activeTab === 'all') return 'All Collections'
+    return sections.find((s) => s.id === activeTab)?.title || 'Product Catalogue'
+  }, [query, searchInput, activeTab, sections])
+
+  const printedDate = useMemo(
+    () =>
+      new Intl.DateTimeFormat('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }).format(new Date()),
+    []
+  )
 
   useEffect(() => {
     if (!hasMoreProducts) return undefined
@@ -435,6 +478,9 @@ export default function Catalog() {
                 <a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a>
               </span>
             </p>
+            <p className="catalog-print-meta">
+              {activePrintLabel} · Printed: {printedDate} · {BUSINESS.email} · www.areesperfumes.in/catalog
+            </p>
           </div>
 
           <div className="catalog-hero-actions catalog-no-print">
@@ -467,7 +513,7 @@ export default function Catalog() {
             <button
               type="button"
               className="catalog-btn catalog-btn-ghost"
-              onClick={() => window.print()}
+              onClick={handlePrint}
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <polyline points="6 9 6 2 18 2 18 9" />
@@ -785,7 +831,7 @@ export default function Catalog() {
                                               srcSet={cloudinarySrcSet(src, [120, 160, 240], { quality: 'good' })}
                                               sizes="78px"
                                               alt={it.name}
-                                              loading={eager ? 'eager' : 'lazy'}
+                                              loading={isPrinting || eager ? 'eager' : 'lazy'}
                                               fetchpriority={eager ? 'high' : undefined}
                                               decoding="async"
                                             />
@@ -866,7 +912,7 @@ export default function Catalog() {
                                           srcSet={cloudinarySrcSet(src, [240, 360, 480], { quality: 'good' })}
                                           sizes="(max-width: 640px) 46vw, 240px"
                                           alt={it.name}
-                                          loading={eager ? 'eager' : 'lazy'}
+                                          loading={isPrinting || eager ? 'eager' : 'lazy'}
                                           fetchpriority={eager ? 'high' : undefined}
                                           decoding="async"
                                         />
@@ -915,6 +961,14 @@ export default function Catalog() {
               </div>
             )}
           </div>
+        )}
+
+        {!loading && !loadError && (
+          <footer className="catalog-print-footer">
+            Prices subject to market revision. For retail, wholesale &amp; export orders — Hikma
+            Exports (Chennai): {BUSINESS.phoneDisplay} · {BUSINESS.email} · {BUSINESS.wholesaleHours} ·{' '}
+            https://www.areesperfumes.in/catalog
+          </footer>
         )}
       </div>
 
