@@ -30,6 +30,7 @@ const TrackOrder = lazy(() => import('./pages/TrackOrder'))
 const ViewOrder = lazy(() => import('./pages/ViewOrder'))
 const Wholesale = lazy(() => import('./pages/Wholesale'))
 const HikmaExports = lazy(() => import('./pages/HikmaExports'))
+const Catalog = lazy(() => import('./pages/Catalog'))
 const Retail = lazy(() => import('./pages/Retail'))
 const SouthIndia = lazy(() => import('./pages/SouthIndia'))
 const Guides = lazy(() => import('./pages/Guides'))
@@ -94,6 +95,7 @@ function PageContent() {
             <Route path="/wholesale" element={<Wholesale />} />
             <Route path="/wholesale-attars" element={<Wholesale />} />
             <Route path="/hikma-exports" element={<HikmaExports />} />
+            <Route path="/catalog" element={<Catalog />} />
             <Route path="/retail" element={<Retail />} />
             <Route path="/retail-attars" element={<Retail />} />
             <Route path="/attar-perfume-shop-south-india" element={<SouthIndia />} />

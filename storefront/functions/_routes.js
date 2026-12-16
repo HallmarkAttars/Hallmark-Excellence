@@ -26,6 +26,7 @@ const PAGE_ROUTES = {
   '/checkout': { type: 'utility', slug: 'checkout' },
   '/track-order': { type: 'utility', slug: 'track-order' },
   '/view-order': { type: 'utility', slug: 'view-order' },
+  '/catalog': { type: 'utility', slug: 'catalog' },
 }
 
 // Keys are the decoded paths; `resolveRedirect` checks both the raw and the

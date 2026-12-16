@@ -171,6 +171,10 @@ const UTILITY_PAGE_SEO = {
     title: 'Shipping & Returns | Arees Perfumes',
     description: 'Delivery, dispatch, international shipping, returns and refund rules for online retail orders from Arees Perfumes and Hikma Exports in Chennai.',
   },
+  catalog: {
+    title: 'Product Catalogue & Price Sheet | Hikma Exports — Arees Perfumes',
+    description: 'Interactive retail and wholesale product catalogue for Hikma Exports (Arees & Dahab) in Chennai — attars, perfume oils, bakhoor and perfumery packaging.',
+  },
 }
 
 export function buildUtilitySeo(slug) {
