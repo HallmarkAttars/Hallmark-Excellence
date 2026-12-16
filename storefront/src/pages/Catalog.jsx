@@ -6,6 +6,16 @@ import { cloudinarySrc, cloudinarySrcSet } from '../utils/productImage'
 import { buildWholesaleWhatsAppUrl, trackWhatsAppLead } from '../utils/whatsapp'
 import './Catalog.css'
 
+const BATCH_SIZE = 36
+
+function catalogImg(url, { width, quality = 'good', sharpen = false } = {}) {
+  const transformed = cloudinarySrc(url, { width, quality })
+  if (!sharpen || !transformed || typeof transformed !== 'string') return transformed
+  return transformed.includes('/image/upload/f_auto,')
+    ? transformed.replace('/image/upload/f_auto,', '/image/upload/f_auto,e_sharpen:40,')
+    : transformed
+}
+
 const PRICE_GUIDE_ROWS = [
   {
     sno: 1,
@@ -152,9 +162,11 @@ export default function Catalog() {
   const [cart, setCart] = useState([])
   const [lightboxItem, setLightboxItem] = useState(null) // { sectionTitle, item }
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [visibleLimit, setVisibleLimit] = useState(BATCH_SIZE)
 
   const searchRef = useRef(null)
   const heroRef = useRef(null)
+  const loadMoreRef = useRef(null)
   const lightboxTitleId = useId()
   const drawerTitleId = useId()
 
@@ -217,18 +229,22 @@ export default function Catalog() {
 
   const query = searchInput.trim().toLowerCase()
 
-  const visibleSections = useMemo(() => {
-    if (!sections.length) return []
+  useEffect(() => {
+    setVisibleLimit(BATCH_SIZE)
+  }, [activeTab, query])
+
+  const { visibleSections, totalMatchingProducts, hasMoreProducts } = useMemo(() => {
+    if (!sections.length) return { visibleSections: [], totalMatchingProducts: 0, hasMoreProducts: false }
     const target = query
       ? sections
       : activeTab === 'all'
         ? sections
         : sections.filter((s) => s.id === activeTab)
 
-    return target
+    const matched = target
       .map((sec) => {
-        if (!query) return { ...sec, filteredItems: sec.items }
-        const filteredItems = []
+        if (!query) return { ...sec, matchedItems: sec.items }
+        const matchedItems = []
         let pendingDivider = null
         for (const it of sec.items) {
           if (it.isDivider) {
@@ -238,16 +254,68 @@ export default function Catalog() {
           const hay = `${sec.title} ${it.code || ''} ${it.name || ''} ${it.sub || ''} ${it.retail || ''} ${it.wholesale || ''}`.toLowerCase()
           if (hay.includes(query)) {
             if (pendingDivider) {
-              filteredItems.push(pendingDivider)
+              matchedItems.push(pendingDivider)
               pendingDivider = null
             }
-            filteredItems.push(it)
+            matchedItems.push(it)
           }
         }
-        return { ...sec, filteredItems }
+        return { ...sec, matchedItems }
       })
-      .filter((sec) => !query || sec.filteredItems.some((i) => !i.isDivider))
-  }, [sections, activeTab, query])
+      .filter((sec) => !query || sec.matchedItems.some((i) => !i.isDivider))
+
+    let totalMatching = 0
+    for (const sec of matched) {
+      totalMatching += sec.matchedItems.filter((i) => !i.isDivider).length
+    }
+
+    let remaining = visibleLimit
+    let renderedCount = 0
+    const sliced = []
+    for (const sec of matched) {
+      if (remaining <= 0) break
+      const filteredItems = []
+      let pendingDivider = null
+      for (const it of sec.matchedItems) {
+        if (it.isDivider) {
+          pendingDivider = it
+          continue
+        }
+        if (remaining <= 0) break
+        if (pendingDivider) {
+          filteredItems.push(pendingDivider)
+          pendingDivider = null
+        }
+        filteredItems.push({ ...it, _renderIdx: renderedCount++ })
+        remaining--
+      }
+      if (filteredItems.some((i) => !i.isDivider)) {
+        sliced.push({ ...sec, filteredItems })
+      }
+    }
+
+    return {
+      visibleSections: sliced,
+      totalMatchingProducts: totalMatching,
+      hasMoreProducts: totalMatching > visibleLimit,
+    }
+  }, [sections, activeTab, query, visibleLimit])
+
+  useEffect(() => {
+    if (!hasMoreProducts) return undefined
+    const el = loadMoreRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisibleLimit((prev) => prev + BATCH_SIZE)
+        }
+      },
+      { rootMargin: '500px 0px' }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [hasMoreProducts])
 
   const cartKeySet = useMemo(() => new Set(cart.map((c) => c.key)), [cart])
 
@@ -706,17 +774,23 @@ export default function Catalog() {
                                           setLightboxItem({ sectionTitle: sec.title, item: it })
                                         }
                                       >
-                                        {imgs.map((src, i) => (
-                                          <img
-                                            key={i}
-                                            src={cloudinarySrc(src, { width: 240, quality: 'best' })}
-                                            srcSet={cloudinarySrcSet(src, [160, 240, 360], { quality: 'best' })}
-                                            sizes="80px"
-                                            alt={it.name}
-                                            loading="lazy"
-                                            decoding="async"
-                                          />
-                                        ))}
+                                        {imgs.map((src, i) => {
+                                          const eager = it._renderIdx < 6 && i === 0
+                                          return (
+                                            <img
+                                              key={i}
+                                              width={78}
+                                              height={78}
+                                              src={catalogImg(src, { width: 160, quality: 'good', sharpen: true })}
+                                              srcSet={cloudinarySrcSet(src, [120, 160, 240], { quality: 'good' })}
+                                              sizes="78px"
+                                              alt={it.name}
+                                              loading={eager ? 'eager' : 'lazy'}
+                                              fetchpriority={eager ? 'high' : undefined}
+                                              decoding="async"
+                                            />
+                                          )
+                                        })}
                                       </button>
                                     ) : (
                                       <span className="catalog-img-empty">No Photo</span>
@@ -781,17 +855,23 @@ export default function Catalog() {
                                 >
                                   {isNew && <span className="catalog-p-card-badge">New</span>}
                                   {imgs.length > 0 ? (
-                                    imgs.map((src, i) => (
-                                      <img
-                                        key={i}
-                                        src={cloudinarySrc(src, { width: 640, quality: 'best' })}
-                                        srcSet={cloudinarySrcSet(src, [360, 640, 960], { quality: 'best' })}
-                                        sizes="(max-width: 640px) 48vw, 260px"
-                                        alt={it.name}
-                                        loading="lazy"
-                                        decoding="async"
-                                      />
-                                    ))
+                                    imgs.map((src, i) => {
+                                      const eager = it._renderIdx < 6 && i === 0
+                                      return (
+                                        <img
+                                          key={i}
+                                          width={240}
+                                          height={240}
+                                          src={catalogImg(src, { width: 360, quality: 'good', sharpen: true })}
+                                          srcSet={cloudinarySrcSet(src, [240, 360, 480], { quality: 'good' })}
+                                          sizes="(max-width: 640px) 46vw, 240px"
+                                          alt={it.name}
+                                          loading={eager ? 'eager' : 'lazy'}
+                                          fetchpriority={eager ? 'high' : undefined}
+                                          decoding="async"
+                                        />
+                                      )
+                                    })
                                   ) : (
                                     <span className="catalog-img-empty">No Photo</span>
                                   )}
@@ -821,6 +901,18 @@ export default function Catalog() {
                   </section>
                 )
               })
+            )}
+
+            {hasMoreProducts && (
+              <div className="catalog-load-more catalog-no-print" ref={loadMoreRef}>
+                <button
+                  type="button"
+                  className="catalog-btn catalog-btn-enquiry"
+                  onClick={() => setVisibleLimit((prev) => prev + BATCH_SIZE)}
+                >
+                  Load More Products ({totalMatchingProducts - visibleLimit} remaining)
+                </button>
+              </div>
             )}
           </div>
         )}
@@ -872,7 +964,7 @@ export default function Catalog() {
               {(lightboxItem.item.images || []).map((src, idx) => (
                 <img
                   key={idx}
-                  src={cloudinarySrc(src, { width: 1400, quality: 'best' })}
+                  src={catalogImg(src, { width: 1000, quality: 'best' })}
                   alt={`${lightboxItem.item.name} photo ${idx + 1}`}
                   decoding="async"
                 />
