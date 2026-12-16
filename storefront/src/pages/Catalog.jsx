@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/seo/SEO'
 import { BUSINESS } from '../data/content'
+import { cloudinarySrc, cloudinarySrcSet } from '../utils/productImage'
 import { buildWholesaleWhatsAppUrl, trackWhatsAppLead } from '../utils/whatsapp'
 import './Catalog.css'
 
@@ -179,7 +180,7 @@ export default function Catalog() {
     loadCatalog()
   }, [])
 
-  // Keyboard shortcuts: `/` or `Ctrl+K` focuses search; `Esc` clears search when focused.
+  // Keyboard shortcuts: `/` or `Ctrl+K` focuses search.
   useEffect(() => {
     const onKeyDown = (e) => {
       const tag = document.activeElement?.tagName || ''
@@ -349,31 +350,37 @@ export default function Catalog() {
         robots="noindex,follow"
       />
 
-      {/* ---------- Compact Catalogue Header ---------- */}
+      {/* ---------- Slim Single-Band Catalogue Header ---------- */}
       <header className="catalog-hero" ref={heroRef}>
-        <div className="container catalog-hero-inner">
+        <div className="catalog-hero-inner">
           <div className="catalog-hero-copy">
-            <p className="catalog-eyebrow">Hikma Exports · Chennai · Digital Catalogue</p>
+            <div className="catalog-hero-headrow">
+              <span className="catalog-eyebrow">Hikma Exports · Chennai</span>
+              <span className="catalog-hero-badge">GST &amp; IEC Certified</span>
+            </div>
             <h1 className="catalog-title">Product Catalogue &amp; Price Sheet</h1>
-            <p className="catalog-subtitle">
-              Browse alcohol-free attars, fragrance oils, bakhoor and perfumery packaging.
-              Compare retail &amp; wholesale rates or build a quick WhatsApp enquiry.
-            </p>
             <p className="catalog-contact-line">
-              WhatsApp &amp; Trade Desk:{' '}
-              <a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a>
+              <span>{totalProducts || 611} products · Retail &amp; Wholesale</span>
               <span aria-hidden="true"> · </span>
-              <span>GST Registered &amp; IEC Export Ready</span>
+              <span>
+                Trade Desk:{' '}
+                <a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a>
+              </span>
             </p>
           </div>
 
           <div className="catalog-hero-actions catalog-no-print">
             <button
               type="button"
-              className="btn catalog-btn-enquiry"
+              className="catalog-btn catalog-btn-enquiry"
               onClick={() => setDrawerOpen(true)}
             >
-              Enquiry List ({cart.length})
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                <rect x="9" y="3" width="6" height="4" rx="1" />
+                <path d="M9 12h6M9 16h4" />
+              </svg>
+              <span>Enquiry List ({cart.length})</span>
             </button>
             <a
               href={buildWholesaleWhatsAppUrl(
@@ -381,17 +388,25 @@ export default function Catalog() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn catalog-btn-wa"
+              className="catalog-btn catalog-btn-wa"
               onClick={() => trackWhatsAppLead('catalog_header')}
             >
-              WhatsApp Trade Desk
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span>WhatsApp Trade Desk</span>
             </a>
             <button
               type="button"
-              className="btn catalog-btn-ghost"
+              className="catalog-btn catalog-btn-ghost"
               onClick={() => window.print()}
             >
-              Print / Save PDF
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              <span>Print / Save PDF</span>
             </button>
           </div>
         </div>
@@ -399,7 +414,7 @@ export default function Catalog() {
 
       {/* ---------- Sticky Search, View Switcher & Section Tabs ---------- */}
       <div className="catalog-toolbar catalog-no-print">
-        <div className="container catalog-toolbar-inner">
+        <div className="catalog-toolbar-inner">
           <div className="catalog-controls-row">
             <div className="catalog-search-wrap" role="search">
               <svg className="catalog-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -489,8 +504,8 @@ export default function Catalog() {
         </div>
       </div>
 
-      {/* ---------- Main Catalogue Workspace ---------- */}
-      <div className="container catalog-main">
+      {/* ---------- Edge-to-Edge Product Showing Workspace (Zero Margin) ---------- */}
+      <div className="catalog-main">
         {loading && (
           <div className="catalog-status-card" role="status">
             Loading Hikma Exports product catalogue…
@@ -500,7 +515,7 @@ export default function Catalog() {
         {!loading && loadError && (
           <div className="catalog-status-card" role="alert">
             <p>{loadError}</p>
-            <button type="button" className="btn btn-gold" onClick={loadCatalog}>
+            <button type="button" className="catalog-btn catalog-btn-enquiry" onClick={loadCatalog}>
               Retry
             </button>
           </div>
@@ -555,8 +570,8 @@ export default function Catalog() {
                 </span>
               </div>
               <p className="catalog-intro-note">
-                Choose a collection to browse product photos, pack sizes, codes, and wholesale rates,
-                or add items directly to your WhatsApp enquiry list.
+                Choose a collection to browse high-resolution product photos, pack sizes, codes, and
+                wholesale rates, or add items directly to your WhatsApp enquiry list.
               </p>
               <div className="catalog-index-grid">
                 {sections.map((sec) => {
@@ -581,7 +596,7 @@ export default function Catalog() {
                       </div>
                       <div className="catalog-index-foot">
                         <span>{imgCnt} photos</span>
-                        <span>View Collection →</span>
+                        <span className="catalog-index-cta">View Collection →</span>
                       </div>
                     </button>
                   )
@@ -614,7 +629,7 @@ export default function Catalog() {
                 <p>No products matched “{searchInput.trim()}”.</p>
                 <button
                   type="button"
-                  className="btn btn-outline"
+                  className="catalog-btn catalog-btn-outline"
                   onClick={() => setSearchInput('')}
                 >
                   Show all items
@@ -694,9 +709,12 @@ export default function Catalog() {
                                         {imgs.map((src, i) => (
                                           <img
                                             key={i}
-                                            src={src}
+                                            src={cloudinarySrc(src, { width: 240, quality: 'best' })}
+                                            srcSet={cloudinarySrcSet(src, [160, 240, 360], { quality: 'best' })}
+                                            sizes="80px"
                                             alt={it.name}
                                             loading="lazy"
+                                            decoding="async"
                                           />
                                         ))}
                                       </button>
@@ -764,7 +782,15 @@ export default function Catalog() {
                                   {isNew && <span className="catalog-p-card-badge">New</span>}
                                   {imgs.length > 0 ? (
                                     imgs.map((src, i) => (
-                                      <img key={i} src={src} alt={it.name} loading="lazy" />
+                                      <img
+                                        key={i}
+                                        src={cloudinarySrc(src, { width: 640, quality: 'best' })}
+                                        srcSet={cloudinarySrcSet(src, [360, 640, 960], { quality: 'best' })}
+                                        sizes="(max-width: 640px) 48vw, 260px"
+                                        alt={it.name}
+                                        loading="lazy"
+                                        decoding="async"
+                                      />
                                     ))
                                   ) : (
                                     <span className="catalog-img-empty">No Photo</span>
@@ -800,7 +826,7 @@ export default function Catalog() {
         )}
       </div>
 
-      {/* ---------- Floating Quick Enquiry Pill (Mobile & Desktop) ---------- */}
+      {/* ---------- Floating Quick Enquiry Pill ---------- */}
       {cart.length > 0 && (
         <button
           type="button"
@@ -846,8 +872,9 @@ export default function Catalog() {
               {(lightboxItem.item.images || []).map((src, idx) => (
                 <img
                   key={idx}
-                  src={src}
+                  src={cloudinarySrc(src, { width: 1400, quality: 'best' })}
                   alt={`${lightboxItem.item.name} photo ${idx + 1}`}
+                  decoding="async"
                 />
               ))}
             </div>
@@ -922,7 +949,7 @@ export default function Catalog() {
             {cart.length > 0 && (
               <button
                 type="button"
-                className="btn btn-outline"
+                className="catalog-btn catalog-btn-outline"
                 onClick={() => setCart([])}
               >
                 Clear List
@@ -932,7 +959,7 @@ export default function Catalog() {
               href={whatsappEnquiryHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn catalog-btn-wa"
+              className="catalog-btn catalog-btn-wa"
               onClick={() => trackWhatsAppLead('catalog_enquiry_drawer')}
             >
               Send Enquiry on WhatsApp ({cart.length})
