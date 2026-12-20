@@ -105,12 +105,12 @@ describe('index.html baked homepage facts', () => {
     expect(localBusiness.hasMap).toBe(BUSINESS.mapDirectionsUrl)
     expect(localBusiness.sameAs).toContain(BUSINESS.googlePlaceUrl)
     expect(localBusiness.openingHoursSpecification[0].opens).toBe('10:00')
-    expect(localBusiness.openingHoursSpecification[0].closes).toBe('21:30')
+    expect(localBusiness.openingHoursSpecification[0].closes).toBe('21:00')
   })
 
   it('keeps shop and wholesale phone numbers separate in FAQ copy', () => {
     const text = faq.mainEntity[0].acceptedAnswer.text
-    expect(text).toContain('10:00 AM to 9:30 PM')
+    expect(text).toContain('10:00 AM to 9:00 PM')
     expect(text).toContain('closed on Sunday')
     expect(text).toContain(SHOP.phoneDisplay)
     expect(text).toContain('+91 98407 50467')

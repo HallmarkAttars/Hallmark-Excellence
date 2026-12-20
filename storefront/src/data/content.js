@@ -33,7 +33,7 @@ export const SHOP = {
   phoneDisplay: '+91 98407 50467',
   phoneTel: '+919840750467',
   hours: [
-    'Monday - Saturday: 10:00 AM - 9:30 PM',
+    'Monday - Saturday: 10:00 AM - 9:00 PM',
     'Sunday: Closed',
   ],
   hoursSpecification: [
@@ -41,7 +41,7 @@ export const SHOP = {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       opens: '10:00',
-      closes: '21:30',
+      closes: '21:00',
     },
   ],
   address: ADDRESS,
@@ -58,14 +58,14 @@ export const WHOLESALE_CONTACT = {
   phoneDisplay: '+91 98407 50467',
   phoneTel: '+919840750467',
   email: 'hikmaexports@gmail.com',
-  hours: 'Monday - Saturday: 9:00 AM - 9:30 PM',
+  hours: 'Monday - Saturday: 10:00 AM - 9:00 PM',
   closed: 'Sunday: Closed',
   hoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '09:00',
-      closes: '21:30',
+      opens: '10:00',
+      closes: '21:00',
     },
   ],
   googleMapsUrl:
@@ -221,7 +221,7 @@ export const HOME_FAQS = [
     group: 'store-orders',
     question: 'Where is Arees Perfumes located?',
     answer:
-      `Our shop and wholesale desk are in Chennai, Tamil Nadu 600001. The shop is open Monday to Saturday from 10:00 AM to 9:30 PM and closed on Sunday. Call or WhatsApp us on ${SHOP.phoneDisplay} for directions or wholesale enquiries.`,
+      `Our shop and wholesale desk are in Chennai, Tamil Nadu 600001. The shop is open Monday to Saturday from 10:00 AM to 9:00 PM and closed on Sunday. Call or WhatsApp us on ${SHOP.phoneDisplay} for directions or wholesale enquiries.`,
   },
   {
     group: 'store-orders',
@@ -304,9 +304,9 @@ export const COLLECTIONS = {
     button: 'Shop Now',
   },
   'misk-al-arab': {
-    eyebrow: 'Misk Al Arab Collection',
-    lines: ['The essence of purity', 'and tradition'],
-    description: 'Soft, clean musks crafted with care.',
+    eyebrow: 'Arees Bakhoor Collection',
+    lines: ['Traditional bakhoor', 'and scented woods'],
+    description: 'Traditional scented wood chips, incense and bakhoor blends.',
     button: 'Shop Now',
   },
   'oud-al-haramain': {
@@ -380,7 +380,7 @@ export const ABOUT = {
     {
       question: 'Where is Arees Perfumes located?',
       answer:
-        'Arees Perfumes operates from Chennai, Tamil Nadu 600001, India. Call or WhatsApp +91 98407 50467 (Mon–Sat 10:00 AM – 9:30 PM; Sunday closed).',
+        'Arees Perfumes operates from Chennai, Tamil Nadu 600001, India. Call or WhatsApp +91 98407 50467 (Mon–Sat 10:00 AM – 9:00 PM; Sunday closed).',
     },
     {
       question: 'What products does Arees Perfumes offer?',
@@ -416,7 +416,7 @@ export const HIKMA_EXPORTS = {
   eyebrow: 'Hikma Exports',
   title: 'Hikma Exports — Chennai B2B Attar, Fragrance Oil & Packaging Exporter',
   intro:
-    'Hikma Exports is a Chennai, India B2B fragrance manufacturer and exporter (parent wholesale division of Arees Perfumes and Dahab, distinct from unrelated pharmaceutical or third-party fragrance companies). Confirmed export markets include UAE, Singapore, Malaysia, Sri Lanka, Saudi Arabia and Maldives. Official phone / WhatsApp: +91 98407 50467 (Mon–Sat 9:00 AM – 9:30 PM; Sunday closed).',
+    'Hikma Exports is a Chennai, India B2B fragrance manufacturer and exporter (parent wholesale division of Arees Perfumes and Dahab, distinct from unrelated pharmaceutical or third-party fragrance companies). Confirmed export markets include UAE, Singapore, Malaysia, Sri Lanka, Saudi Arabia and Maldives. Official phone / WhatsApp: +91 98407 50467 (Mon–Sat 10:00 AM – 9:00 PM; Sunday closed).',
   // P-018 — answer-first entity block for search engines and AI answers.
   answerHeading: 'What is Hikma Exports?',
   quickFacts: [
@@ -425,7 +425,7 @@ export const HIKMA_EXPORTS = {
     { label: 'Standard lead time', value: 'Confirmed in written quotation by SKU mix, pack size & destination' },
     { label: 'Shipping & payment terms', value: 'Domestic India courier/transport; export shipping & payment terms confirmed per proforma' },
     { label: 'Export certificates & docs', value: 'GST-registered business with IEC; COA / MSDS / IFRA confirmed per SKU on quotation where held' },
-    { label: 'Official phone & desk hours', value: '+91 98407 50467 | Mon–Sat: 9:00 AM – 9:30 PM; Sun closed' },
+    { label: 'Official phone & desk hours', value: '+91 98407 50467 | Mon–Sat: 10:00 AM – 9:00 PM; Sun closed' },
   ],
   exportMarkets: ['Singapore', 'Malaysia', 'UAE', 'Sri Lanka', 'Saudi Arabia', 'Maldives'],
   introParagraphs: [
@@ -460,7 +460,7 @@ export const HIKMA_EXPORTS = {
       heading: 'MOQ, Wholesale Desk Hours & Order Terms',
       paragraphs: [
         'Loose attar and fragrance oil orders start at 100 g. Arees and Dahab are separate brands with their own minimums, starting from 6 pieces depending on the line. Each brand is priced against its own live tiers.',
-        'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday (official phone / WhatsApp: +91 98407 50467). Production and dispatch lead time, shipping terms, and payment terms are confirmed in the written quotation because they depend on the product mix, pack sizes and destination.',
+        'The wholesale desk is available Monday to Saturday from 10:00 AM to 9:00 PM, and is closed on Sunday (official phone / WhatsApp: +91 98407 50467). Production and dispatch lead time, shipping terms, and payment terms are confirmed in the written quotation because they depend on the product mix, pack sizes and destination.',
         'GST invoicing is available for domestic orders. For export orders, IEC and destination-specific documentation (including COA, MSDS or IFRA where applicable and held for the ordered line) are confirmed in writing with the quotation.',
       ],
     },
@@ -559,7 +559,7 @@ export const HIKMA_EXPORTS = {
     {
       question: 'What are the wholesale desk hours and lead time?',
       answer:
-        'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday. Official phone / WhatsApp: +91 98407 50467. Production and dispatch lead time, shipping terms and payment terms are confirmed in the written quotation because they depend on the product mix, quantities and destination.',
+        'The wholesale desk is available Monday to Saturday from 10:00 AM to 9:00 PM, and is closed on Sunday. Official phone / WhatsApp: +91 98407 50467. Production and dispatch lead time, shipping terms and payment terms are confirmed in the written quotation because they depend on the product mix, quantities and destination.',
     },
     {
       question: 'Does Hikma Exports handle international export orders?',
@@ -608,7 +608,7 @@ export const WHOLESALE = {
   eyebrow: 'B2B & Commercial Supply',
   title: 'Wholesale Attars, Bulk Fragrance Oils & Perfumery Packaging from Chennai',
   intro:
-    'Arees Perfumes and Hikma Exports supply bulk fragrance oils (from 100 g), roll-on attars (Arees 8 ml from 12 pieces; Dahab 6 ml from 6 pieces), bakhoor, and empty perfumery bottles from Chennai across South India and for export to UAE, Singapore, Malaysia, Sri Lanka, Saudi Arabia and Maldives. Official phone / WhatsApp: +91 98407 50467 (Mon–Sat 9:00 AM – 9:30 PM; Sunday closed).',
+    'Arees Perfumes and Hikma Exports supply bulk fragrance oils (from 100 g), roll-on attars (Arees 8 ml from 12 pieces; Dahab 6 ml from 6 pieces), bakhoor, and empty perfumery bottles from Chennai across South India and for export to UAE, Singapore, Malaysia, Sri Lanka, Saudi Arabia and Maldives. Official phone / WhatsApp: +91 98407 50467 (Mon–Sat 10:00 AM – 9:00 PM; Sunday closed).',
   overviewHeading: 'Wholesale Perfume Supply from Chennai',
   overviewParagraphs: [
     'Hikma Exports, the parent company of the separate Arees and Dahab fragrance brands, supplies wholesale attars and bulk perfume oils to perfumers, retailers, gift shops, event buyers and boutique fragrance brands. Based in Chennai, the team combines traditional Arabian perfumery with commercial order support.',
@@ -624,7 +624,7 @@ export const WHOLESALE = {
     { label: 'Standard lead time', value: 'Confirmed in written quotation per SKU mix' },
     { label: 'Shipping & payment terms', value: 'India courier/transport; export terms per proforma' },
     { label: 'Export certificates & docs', value: 'GST + IEC; COA/MSDS/IFRA per SKU where held' },
-    { label: 'Official phone & desk hours', value: '+91 98407 50467 | Mon–Sat: 9:00 AM – 9:30 PM; Sun closed' },
+    { label: 'Official phone & desk hours', value: '+91 98407 50467 | Mon–Sat: 10:00 AM – 9:00 PM; Sun closed' },
   ],
   productRange: [
     {
@@ -671,13 +671,14 @@ export const WHOLESALE = {
     },
   ],
   packagingShowcase: {
-    src: '/wholesale/rollon-bottle-range.webp',
+    src: '/wholesale/wholesale-range.webp',
     srcSet:
-      '/wholesale/rollon-bottle-range-900.webp 900w, /wholesale/rollon-bottle-range.webp 1536w',
+      '/wholesale/wholesale-range-900.webp 900w, /wholesale/wholesale-range.webp 1536w',
     sizes: '(max-width: 900px) 92vw, 1000px',
-    alt: 'Arees roll-on bottle range in 2ml to 24ml with patti, gold patti and colour finishes',
+    alt: 'Arees 1kg bulk fragrance oil canisters, Arees 8ml and Dahab 6ml roll-on attars, Arees Bakhoor, and empty roll-on packaging bottles supplied by Hikma Exports',
     caption:
-      'Roll-on bottle formats: patti, 6ml/8ml, super patti, gold patti and colour bottles in 2ml–24ml.',
+      'Wholesale supply range from Chennai: Arees 1kg bulk concentrated oils, Arees 8ml & Dahab 6ml roll-ons, Arees Bakhoor, and 3ml–12ml perfumery bottles.',
+    bottleChartSrc: '/wholesale/rollon-bottle-range.webp',
   },
   tiersNote:
     'Rates below are live per-brand tiers from the catalogue. Arees and Dahab are separate brands and do not combine toward one tier; minimums start from 6 pieces depending on the line. Loose attar and fragrance oil orders start at 100 g. Private-label and larger requirements are quoted individually.',
@@ -720,7 +721,7 @@ export const WHOLESALE = {
       paragraphs: [
         'Loose attar and fragrance oil orders start at 100 g. Arees and Dahab are separate brands with separate bulk rules; minimum quantities start from 6 pieces depending on the line.',
         'Minimum order quantities: loose attar and fragrance oils start at 100 g, with larger tiers at 250 g, 500 g and 1 kg up to 10 kg. Branded Arees and Dahab roll-on packs start from 6 pieces per brand. Arees 8ml has a 12-piece minimum with MRP ₹60 and 12+ ₹50; Dahab 6ml is available from 6 pieces at MRP ₹40. Each brand is priced independently.',
-        'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday (official phone / WhatsApp: +91 98407 50467). Production and dispatch lead time, shipping terms, and payment terms are confirmed in the written quotation because they depend on the product mix, quantities and destination.',
+        'The wholesale desk is available Monday to Saturday from 10:00 AM to 9:00 PM, and is closed on Sunday (official phone / WhatsApp: +91 98407 50467). Production and dispatch lead time, shipping terms, and payment terms are confirmed in the written quotation because they depend on the product mix, quantities and destination.',
         'GST invoicing is available for domestic orders. For export orders, IEC and destination-specific documentation (including COA, MSDS or IFRA where applicable and held for the ordered line) are confirmed in writing with the quotation.',
       ],
     },
@@ -783,7 +784,7 @@ export const WHOLESALE = {
     {
       question: 'What are the wholesale desk hours and lead time?',
       answer:
-        'The wholesale desk is available Monday to Saturday from 9:00 AM to 9:30 PM, and is closed on Sunday. Official phone / WhatsApp: +91 98407 50467. Production and dispatch lead time, shipping terms and payment terms are confirmed in the written quotation because they depend on the product mix, quantities and destination.',
+        'The wholesale desk is available Monday to Saturday from 10:00 AM to 9:00 PM, and is closed on Sunday. Official phone / WhatsApp: +91 98407 50467. Production and dispatch lead time, shipping terms and payment terms are confirmed in the written quotation because they depend on the product mix, quantities and destination.',
     },
     {
       question: 'Can I order both roll-on attars and fragrance oils in bulk?',
@@ -813,7 +814,7 @@ export const WHOLESALE = {
     {
       question: 'Where is the wholesale office?',
       answer:
-        'The wholesale desk is based in Chennai, Tamil Nadu, India. It is available Monday to Saturday from 9:00 AM to 9:30 PM and is closed on Sunday (phone / WhatsApp: +91 98407 50467).',
+        'The wholesale desk is based in Chennai, Tamil Nadu, India. It is available Monday to Saturday from 10:00 AM to 9:00 PM and is closed on Sunday (phone / WhatsApp: +91 98407 50467).',
     },
   ],
 }
@@ -906,7 +907,7 @@ export const SOUTH_INDIA = {
     {
       question: 'Where can I buy attar in Chennai?',
       answer:
-        `Visit the ${SHOP.name} boutique in Chennai, Tamil Nadu 600001, or order online for delivery across India. The shop is open Monday to Saturday, 10:00 AM to 9:30 PM and closed on Sunday. Call or WhatsApp us on ${SHOP.phoneDisplay} for directions, retail or wholesale enquiries.`,
+        `Visit the ${SHOP.name} boutique in Chennai, Tamil Nadu 600001, or order online for delivery across India. The shop is open Monday to Saturday, 10:00 AM to 9:00 PM and closed on Sunday. Call or WhatsApp us on ${SHOP.phoneDisplay} for directions, retail or wholesale enquiries.`,
     },
     {
       question: 'Do you sell attar wholesale in Chennai?',
@@ -967,6 +968,7 @@ export const FOOTER = {
         { label: 'All Attars', to: '/shop' },
         { label: 'Categories', to: '/categories' },
         { label: 'Retail Attars', to: '/retail' },
+        { label: 'Product Catalogue', to: '/catalog' },
       ],
     },
     {
@@ -1002,7 +1004,7 @@ export const FOOTER = {
     {
       heading: 'Legal',
       links: [
-        { label: 'Privacy & Cookies', to: '/privacy-policy' },
+        { label: 'Privacy & Data Protection', to: '/privacy-policy' },
         { label: 'Terms of Service', to: '/terms' },
         { label: 'Shipping & Returns', to: '/shipping-returns' },
       ],

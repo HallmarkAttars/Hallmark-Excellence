@@ -8,8 +8,8 @@
 
 /**
  * Returns the default active variant for a product.
- * Finds active variants (active !== false and price > 0).
- * Prioritizes variant with is_default === true, falling back to first active variant.
+ * Finds active variants (active !== false and positive price) and picks the
+ * lowest-priced buyable pack so PDPs never open on a bulk pack by default.
  */
 export function getDefaultVariant(product) {
   const activeVariants =
@@ -18,14 +18,14 @@ export function getDefaultVariant(product) {
           (variant) =>
             variant &&
             variant.active !== false &&
-            Number(variant.price ?? variant.total_price ?? 0) > 0
+            getVariantPrice(variant) > 0
         )
       : []
 
-  return (
-    activeVariants.find((variant) => variant.is_default === true) ||
-    activeVariants[0] ||
-    null
+  if (activeVariants.length === 0) return null
+
+  return activeVariants.reduce((lowest, current) =>
+    getVariantPrice(current) < getVariantPrice(lowest) ? current : lowest
   )
 }
 

@@ -218,7 +218,7 @@ export const GUIDES = [
       {
         heading: 'How to Verify a Genuine Attar or Fragrance Oil Supplier',
         paragraphs: [
-          'Ask for the exact oil name and fragrance family, written price tiers, pack sizes, and business documents. Our catalogue records family and notes per oil; where notes are absent they are marked MISSING rather than guessed. Designer names in the oil list indicate scent direction only — all oils are Arees interpretations.',
+          'Ask for the exact oil name and fragrance family, written price tiers, pack sizes, and business documents. Our catalogue lists verified scent families and notes per oil; contact our Chennai desk for batch spec details where not shown online. Designer names in the oil list indicate scent direction only — all oils are Arees interpretations.',
           'Check GST registration for domestic orders and IEC documentation for export orders. A written quotation should confirm minimum order quantity, unit price, lead time, packing, shipping terms, payment terms and destination documents.',
           'Confirmed formats: loose attar and fragrance oils from 100 g up to 10 kg, and branded Arees and Dahab roll-on packs from 6 pieces per brand. Alcohol-free is confirmed for the attar, oud and oil lines in our fragrance book; any other claim should be confirmed in writing.',
         ],
@@ -477,9 +477,9 @@ export const GUIDES = [
   {
     slug: 'buy-attar-chennai',
     title: 'Where to Buy Attar in Chennai: A Local Guide',
-    seoTitle: 'Where to Buy Attar in Chennai | Arees Perfumes, Mannadi',
+    seoTitle: 'Where to Buy Attar in Chennai | Arees Perfumes',
     description:
-      'A local guide to buying attar in Chennai, including what to look for, retail versus wholesale, visiting the Mannadi store and testing fragrance on skin.',
+      'A local guide to buying attar in Chennai, including what to look for, retail versus wholesale, visiting our Chennai store and testing fragrance on skin.',
     excerpt:
       'Buying attar in Chennai gives you the chance to smell before you buy. Here is what to expect and how to make the visit useful, whether you are shopping for yourself or your store.',
     category: 'Local Guide',
@@ -509,9 +509,9 @@ export const GUIDES = [
         ],
       },
       {
-        heading: 'Visiting Arees Perfumes in Mannadi',
+        heading: 'Visiting Arees Perfumes in Chennai',
         paragraphs: [
-          'Arees Perfumes is located at 83 & 84, Moore Street, Mannadi, George Town, Chennai, Tamil Nadu 600001. The store is part of the Hikma Exports group, so retail customers and wholesale buyers can enquire at the same address.',
+          'Arees Perfumes is located in Chennai, Tamil Nadu 600001. The store is part of the Hikma Exports group, so retail customers and wholesale buyers can enquire at the same Chennai desk.',
           'Call or message ahead if you need a specific scent, a bulk quotation or a private label discussion. For directions, use the map link on the contact page. If you are travelling, confirm the current opening hours before you visit.',
         ],
       },
@@ -520,12 +520,12 @@ export const GUIDES = [
       {
         question: 'Where is Arees Perfumes in Chennai?',
         answer:
-          'Arees Perfumes is at 83 & 84, Moore Street, Mannadi, George Town, Chennai, Tamil Nadu 600001.',
+          'Arees Perfumes is located in Chennai, Tamil Nadu 600001.',
       },
       {
         question: 'Can I buy wholesale attars at the Chennai store?',
         answer:
-          'Yes. Wholesale enquiries are handled by Hikma Exports from the same Mannadi address. Share your product list, quantities and pack sizes so the team can prepare a quotation.',
+          'Yes. Wholesale enquiries are handled by Hikma Exports from our Chennai desk. Share your product list, quantities and pack sizes so the team can prepare a quotation.',
       },
       {
         question: 'Should I call before visiting?',
@@ -772,7 +772,7 @@ export const GUIDES = [
         heading: 'Choosing Your First Oud',
         paragraphs: [
           'Start with a blended profile rather than pure oud: an oud-floral or oud-musk line teaches you the wood in approachable surroundings. If you enjoy it, move toward drier, more prominent oud profiles. Warm-weather wearers often prefer lighter musk-oud lines; evening and cool weather carry dense amber-oud beautifully.',
-          'Test on your own skin for a full day before committing. Our counters in Mannadi encourage exactly this, and small retail sizes make trying two or three families affordable.',
+          'Test on your own skin for a full day before committing. Our Chennai counter encourages exactly this, and small retail sizes make trying two or three families affordable.',
         ],
       },
       {

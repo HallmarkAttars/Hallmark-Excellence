@@ -407,8 +407,8 @@ describe('ProductDetail Component Pricing & Variant Logic', () => {
     const labels = Array.from(specs.querySelectorAll('.pd-spec-label')).map((el) => el.textContent)
     expect(labels).not.toContain('Brand')
     expect(specs.textContent).toContain('Alcohol-Free Perfume Oil / Attar')
-    expect(specs.textContent).toContain('George Town, Chennai - 600001, Tamil Nadu')
-    expect(specs.textContent).not.toContain('Mannadi')
+    expect(specs.textContent).toContain('Chennai - 600001, Tamil Nadu')
+    expect(specs.textContent).not.toMatch(/Mannadi|George Town/i)
 
     const fulfilment = container.querySelector('.pd-fulfilment')
     expect(fulfilment.textContent).toContain('From our Chennai store')
@@ -426,6 +426,36 @@ describe('ProductDetail Component Pricing & Variant Logic', () => {
     const labels = Array.from(specs.querySelectorAll('.pd-spec-label')).map((el) => el.textContent)
     expect(labels).toContain('Brand')
     expect(container.querySelector('.pd-specs-grid a[href="/brand/arees"]')).toBeTruthy()
+  })
+
+  it('shows non-oil formulation labels for bakhoor and packaging products', async () => {
+    getProductById.mockResolvedValueOnce({
+      ...mockSampleProduct,
+      id: 13,
+      name: 'Noora Bakhoor',
+      category_name: 'Bakhoor',
+      category_slug: 'bakhoor',
+    })
+
+    const { container, unmount } = renderProductDetail()
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: 'Noora Bakhoor' })).toBeTruthy()
+    })
+    expect(container.querySelector('.pd-specs-grid').textContent).toContain('Scented Bakhoor / Incense')
+    unmount()
+
+    getProductById.mockResolvedValueOnce({
+      ...mockSampleProduct,
+      id: 14,
+      name: '30ml Cyril Spray Bottle',
+      category_name: 'Spray Bottles',
+      category_slug: 'spray-bottles',
+    })
+    const pkg = renderProductDetail()
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: '30ml Cyril Spray Bottle' })).toBeTruthy()
+    })
+    expect(pkg.container.querySelector('.pd-specs-grid').textContent).toContain('Perfumery Packaging')
   })
 
   it('shows the selected quantity against its bulk milestone (24 → 120 → 36 → 180 → 60 → 72 → 216 → 96)', async () => {

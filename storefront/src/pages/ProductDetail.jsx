@@ -985,7 +985,17 @@ export default function ProductDetail({ onAddToCart }) {
         <div className="pd-specs-grid">
           <div className="pd-spec-item">
             <span className="pd-spec-label">Fragrance Formulation</span>
-            <span className="pd-spec-value">Alcohol-Free Perfume Oil / Attar</span>
+            <span className="pd-spec-value">
+              {/bottle|packaging|sprayer|empty jar|perfume box|\bcaps?\b/i.test(`${product.name || ''} ${product.category_name || ''}`)
+                ? 'Perfumery Packaging'
+                : /bakhoor|bakur|bukhur|incense/i.test(`${product.name || ''} ${product.category_name || ''}`)
+                  ? 'Scented Bakhoor / Incense'
+                  : /face wash/i.test(`${product.name || ''} ${product.category_name || ''}`)
+                    ? 'Personal Care'
+                    : /\bdpg\b/i.test(product.name || '')
+                      ? 'Carrier Solvent (DPG)'
+                      : 'Alcohol-Free Perfume Oil / Attar'}
+            </span>
           </div>
           {product.brand_name && (
             <div className="pd-spec-item">
@@ -1015,7 +1025,7 @@ export default function ProductDetail({ onAddToCart }) {
           </div>
           <div className="pd-spec-item">
             <span className="pd-spec-label">Boutique Origin</span>
-            <span className="pd-spec-value">George Town, Chennai - 600001, Tamil Nadu</span>
+            <span className="pd-spec-value">Chennai - 600001, Tamil Nadu</span>
           </div>
         </div>
 

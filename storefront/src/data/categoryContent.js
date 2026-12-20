@@ -103,7 +103,7 @@ export const CATEGORY_CONTENT = {
       {
         heading: 'How to Choose a Wholesale Fragrance Oil Supplier',
         paragraphs: [
-          'Ask for the exact oil name, confirmed family, scent notes, pack sizes and written price tiers. Our catalogue records these per oil; where notes are absent they are marked MISSING rather than guessed. Every Arees fragrance oil is an alcohol-free concentrate, as confirmed in the fragrance book.',
+          'Ask for the exact oil name, confirmed family, scent notes, pack sizes and written price tiers. Every Arees fragrance oil is an alcohol-free concentrate; request our batch spec sheet for full scent notes on any SKU where details are not listed online.',
           'Confirmed tier examples: Oud Kuwait 1st ₹3,000 / ₹7,000 / ₹11,000 / ₹20,000 at 100 g / 250 g / 500 g / 1 kg; Musk Rizali Extreme ₹1,400 / ₹3,300 / ₹6,250 / ₹12,000; Nazneen ₹525 / ₹1,100 / ₹1,900 / ₹3,500. Loose oils are supplied from 100 g up to 10 kg.',
           'Ask the Chennai desk to confirm lead time, GST invoice and export documents in writing before you order.',
         ],

@@ -427,7 +427,7 @@ describe('Schema.org JSON-LD Builders', () => {
       expect(schema.geo.latitude).toBeCloseTo(13.094717)
       expect(schema.geo.longitude).toBeCloseTo(80.290871)
       expect(schema.openingHoursSpecification[0].opens).toBe('10:00')
-      expect(schema.openingHoursSpecification[0].closes).toBe('21:30')
+      expect(schema.openingHoursSpecification[0].closes).toBe('21:00')
       expect(schema.sameAs).toContain(BUSINESS.googlePlaceUrl)
       expect(schema.sameAs).toContain('https://www.instagram.com/hikma_exports/')
       expect(schema.sameAs).toContain('https://www.linkedin.com/in/hikmaexports-wholeseler-of-arees-dahab-brands-perfume-makers/')
@@ -796,8 +796,8 @@ describe('Schema.org JSON-LD Builders', () => {
       )
       expect(schema.hasMap).toContain('google.com/maps')
       expect(schema.hasMap).toContain('HIKMA%20Exports')
-      expect(schema.openingHoursSpecification[0].opens).toBe('09:00')
-      expect(schema.openingHoursSpecification[0].closes).toBe('21:30')
+      expect(schema.openingHoursSpecification[0].opens).toBe('10:00')
+      expect(schema.openingHoursSpecification[0].closes).toBe('21:00')
     })
 
     it('accepts a Google Business Profile URL as sameAs', () => {
@@ -884,6 +884,8 @@ describe('Schema.org JSON-LD Builders', () => {
       expect(seo.title).toContain('Guides')
       expect(buildStaticPageSeo('guides').canonical).toBe('/guides')
       expect(STATIC_PAGES).toContain('/guides')
+      expect(STATIC_PAGES).toContain('/catalog')
+      expect(buildStaticPageSeo('catalog').canonical).toBe('/catalog')
     })
 
     it('builds an article descriptor with Article, FAQ and breadcrumb schema', () => {

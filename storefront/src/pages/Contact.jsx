@@ -26,6 +26,7 @@ import { BUSINESS, CONTACT, SHOP } from '../data/content'
 import SEO from '../components/seo/SEO'
 import ReviewPrompt from '../components/review/ReviewPrompt'
 import ReviewModal, { reviewModalDismissedKey } from '../components/review/ReviewModal'
+import WhatsAppOrderModal, { waOrderModalSeenKey } from '../components/whatsapp/WhatsAppOrderModal'
 import { orderReviewPostedKey } from '../components/review/OrderReviewForm'
 import { buildBreadcrumbsSchema } from '../utils/seo'
 import './Contact.css'
@@ -218,11 +219,22 @@ export default function Contact() {
   // page can never create a duplicate order because the submit handler is the
   // only place an order is created.
   const orderPlaced = isCheckout && Boolean(result?.orderNumber)
+  const [waModalOpen, setWaModalOpen] = useState(false)
   const [reviewOpen, setReviewOpen] = useState(false)
   const [reviewDone, setReviewDone] = useState(false)
 
   useEffect(() => {
-    if (!orderPlaced || !result?.orderNumber) return undefined
+    if (!orderPlaced || !result?.orderNumber) return
+    try {
+      if (sessionStorage.getItem(waOrderModalSeenKey(result.orderNumber))) return
+    } catch {
+      /* storage unavailable */
+    }
+    setWaModalOpen(true)
+  }, [orderPlaced, result?.orderNumber])
+
+  useEffect(() => {
+    if (!orderPlaced || !result?.orderNumber || waModalOpen) return undefined
     const ordId = result.orderNumber
     try {
       if (window.localStorage.getItem(orderReviewPostedKey(ordId))) {
@@ -237,7 +249,7 @@ export default function Contact() {
     }
     const timer = window.setTimeout(() => setReviewOpen(true), 1400)
     return () => window.clearTimeout(timer)
-  }, [orderPlaced, result?.orderNumber])
+  }, [orderPlaced, result?.orderNumber, waModalOpen])
 
   // The order success view appears via an inline state swap (no route change),
   // so the browser keeps the checkout page's scroll position — a customer who
@@ -681,6 +693,13 @@ export default function Contact() {
             <Link to="/track-order" state={{ orderNumber }} className="btn btn-gold">
               Track Order
             </Link>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => setWaModalOpen(true)}
+            >
+              Confirm on WhatsApp
+            </button>
             {/* View Order opens the saved order + invoice (state carries the
                 full persisted row — never the cart). */}
             <Link to="/view-order" state={{ order: result.order, orderNumber }} className="btn btn-outline">
@@ -714,6 +733,18 @@ export default function Contact() {
           {/* Invite the customer to review us on Google — inline, dismissible,
               shown at most once per order, never a modal. */}
           <ReviewPrompt placement="order-success" orderId={orderNumber} />
+
+          <WhatsAppOrderModal
+            open={waModalOpen}
+            orderNumber={orderNumber}
+            customerName={order?.customer_name || order?.name || form.name}
+            items={items}
+            orderTotal={orderTotal}
+            itemCount={itemCount}
+            paymentMethod={paymentMethod}
+            orderStatus={orderStatus}
+            onClose={() => setWaModalOpen(false)}
+          />
 
           <ReviewModal
             open={reviewOpen}
@@ -1124,7 +1155,7 @@ export default function Contact() {
                     <LockIcon size={15} /> {submitting ? 'Placing Order…' : 'Place Order'}
                   </button>
                   <p className="checkout-legal-links">
-                    <Link to="/privacy-policy">Privacy &amp; Cookies</Link>
+                    <Link to="/privacy-policy">Privacy &amp; Data Protection</Link>
                     <span aria-hidden="true">·</span>
                     <Link to="/terms">Terms of Service</Link>
                     <span aria-hidden="true">·</span>

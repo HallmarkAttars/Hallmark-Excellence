@@ -132,6 +132,7 @@ function lastmodFromTimestamp(createdAt) {
 export const STATIC_PAGES = [
   '/',
   '/shop',
+  '/catalog',
   '/categories',
   '/brands',
   '/wholesale',
@@ -440,8 +441,8 @@ export function buildHikmaExportsSchema({ origin = CANONICAL_ORIGIN, sameAs = []
       hoursAvailable: {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '09:00',
-        closes: '21:30',
+        opens: '10:00',
+        closes: '21:00',
       },
     },
     brand: [
@@ -507,8 +508,8 @@ export function buildWholesaleServiceSchema({ origin = CANONICAL_ORIGIN } = {}) 
         hoursAvailable: {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-          opens: '09:00',
-          closes: '21:30',
+          opens: '10:00',
+          closes: '21:00',
         },
       },
       serviceUrl: `${origin}/wholesale`,
@@ -561,9 +562,13 @@ export function buildProductSchema(product, origin = CANONICAL_ORIGIN, variant =
   )
   const selectedVariant =
     variant ||
-    activeVariants.find((item) => item.is_default === true) ||
-    activeVariants[0] ||
-    null
+    (activeVariants.length > 0
+      ? activeVariants.reduce((lowest, current) =>
+          Number(current.total_price ?? current.price ?? 0) < Number(lowest.total_price ?? lowest.price ?? 0)
+            ? current
+            : lowest
+        )
+      : null)
 
   const hasKnownStock =
     typeof product.is_in_stock === 'boolean' || product.stock_quantity != null
@@ -1104,9 +1109,47 @@ export function buildGuideSeo(guide, { origin = CANONICAL_ORIGIN } = {}) {
   }
 }
 
+const CATALOG_FAQS = [
+  {
+    question: 'What is the Arees Perfumes catalogue?',
+    answer:
+      'The Arees Perfumes catalogue lists retail and wholesale formats for Arees and Dahab attars, bakhoor, luxury roll-ons and bulk fragrance oils from Chennai.',
+  },
+  {
+    question: 'What is the minimum order quantity?',
+    answer:
+      'Loose attar and fragrance oils start at 100 g. Branded Arees and Dahab roll-on packs start from 6 pieces depending on the line.',
+  },
+  {
+    question: 'Are the catalogue attars alcohol-free?',
+    answer:
+      'Attar, oud and fragrance-oil lines are confirmed alcohol-free concentrates. Bakhoor is a separate 50 g incense range with no alcohol-free confirmation.',
+  },
+  {
+    question: 'Where can I enquire about export orders?',
+    answer:
+      'Export orders are quoted in writing by the Chennai desk. Confirmed destinations include the UAE, Singapore, Malaysia, Sri Lanka, Saudi Arabia and the Maldives.',
+  },
+]
+
 const STATIC_PAGE_SEO = {
   '/hikma-exports': buildHikmaExportsSeo(),
   '/guides': buildGuidesIndexSeo(),
+  '/catalog': {
+    title: 'Product Catalogue & Price Sheet | Hikma Exports — Arees Perfumes',
+    description:
+      'Retail and wholesale catalogue of Arees and Dahab attars, bakhoor, luxury roll-ons and bulk fragrance oils from Chennai, with confirmed price tiers and MOQ.',
+    canonical: '/catalog',
+    type: 'website',
+    schema: [
+      buildOrganizationSchema(),
+      buildBreadcrumbsSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Product Catalogue', path: '/catalog' },
+      ]),
+      buildFAQSchema(CATALOG_FAQS),
+    ].filter(Boolean),
+  },
   '/about': {
     title: 'About Arees Perfumes | Hikma Exports Chennai',
     description:

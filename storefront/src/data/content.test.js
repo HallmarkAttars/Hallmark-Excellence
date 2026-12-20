@@ -17,8 +17,8 @@ describe('entity hierarchy content', () => {
     expect(WHOLESALE_CONTACT.hours).toContain('Monday - Saturday')
     expect(WHOLESALE_CONTACT.closed).toBe('Sunday: Closed')
     expect(WHOLESALE_CONTACT.hoursSpecification[0]).toMatchObject({
-      opens: '09:00',
-      closes: '21:30',
+      opens: '10:00',
+      closes: '21:00',
     })
     expect(HIKMA_EXPORTS.sameAs).toContain(WHOLESALE_CONTACT.googleMapsUrl)
   })

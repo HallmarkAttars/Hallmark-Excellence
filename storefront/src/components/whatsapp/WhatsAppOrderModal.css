@@ -1,0 +1,221 @@
+/* WhatsAppOrderModal — native top-layer <dialog> matching Arees cream/gold tokens.
+   Never sets `display` unconditionally on `dialog`; scopes layout to `[open]`. */
+
+dialog.wa-order-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.wa-order-modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(29, 25, 20, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+dialog.wa-order-modal[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(90dvh, 720px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #d8cbb8;
+  border-radius: 20px;
+  background: var(--cream-soft, #fbf8f1);
+  color: var(--charcoal, #2b2118);
+  box-shadow: 0 24px 60px rgba(29, 25, 20, 0.24);
+  overflow: hidden;
+  animation: waOrderModalEnter 0.22s ease-out;
+}
+
+.wa-order-modal-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 22px 22px;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.wa-order-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--charcoal-soft, #5f584e);
+  cursor: pointer;
+}
+
+.wa-order-modal-close:hover {
+  background: rgba(184, 137, 56, 0.1);
+  color: var(--charcoal, #2b2118);
+}
+
+.wa-order-modal-close:focus-visible,
+.wa-order-modal-cta:focus-visible,
+.wa-order-modal-skip:focus-visible {
+  outline: 2px solid var(--gold, #b88938);
+  outline-offset: 2px;
+}
+
+.wa-order-modal-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+}
+
+.wa-order-modal-title {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--charcoal, #2b2118);
+}
+
+.wa-order-modal-sub {
+  margin: 0 0 16px;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--charcoal-soft, #5f584e);
+}
+
+.wa-order-modal-summary {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid rgba(184, 137, 56, 0.35);
+  border-radius: 12px;
+  background: #f5efe2;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--charcoal, #2b2118);
+}
+
+.wa-order-modal-options {
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wa-order-modal-legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--charcoal, #2b2118);
+}
+
+.wa-order-modal-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #ddd3c2;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--charcoal, #2b2118);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.wa-order-modal-option.is-selected {
+  border-color: var(--gold, #b88938);
+  background: #fbf5e9;
+  font-weight: 600;
+}
+
+.wa-order-modal-option input[type='radio'] {
+  accent-color: var(--gold-deep, #8a6626);
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.wa-order-modal-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #1fb85a;
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.wa-order-modal-cta:hover {
+  background: #19a04d;
+}
+
+.wa-order-modal-skip {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--charcoal-soft, #5f584e);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wa-order-modal-skip:hover {
+  color: var(--charcoal, #2b2118);
+  text-decoration: underline;
+}
+
+@keyframes waOrderModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  dialog.wa-order-modal[open] {
+    width: calc(100vw - 16px);
+    border-radius: 18px;
+  }
+
+  .wa-order-modal-shell {
+    padding: 24px 16px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.wa-order-modal[open] {
+    animation: none;
+  }
+}

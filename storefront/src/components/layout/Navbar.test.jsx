@@ -33,4 +33,15 @@ describe('Navbar', () => {
     expect(screen.getByRole('button', { name: /search products/i })).toBeTruthy()
     expect(screen.getByRole('link', { name: /cart, 2 items/i })).toBeTruthy()
   })
+
+  it('does not mount duplicate mobile nav or search empty state until opened', () => {
+    render(
+      <MemoryRouter>
+        <Navbar />
+      </MemoryRouter>
+    )
+
+    expect(screen.getAllByRole('navigation')).toHaveLength(1)
+    expect(screen.queryByText(/no fragrances found/i)).toBeNull()
+  })
 })

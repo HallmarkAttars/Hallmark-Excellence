@@ -240,9 +240,7 @@ export default function FilterSortControl({
                       </div>
                     </div>
                   ))
-                ) : (
-                  <p className="filter-sort-panel-note">No {filterLabel.toLowerCase()} filters for this collection.</p>
-                )}
+                ) : null}
               </section>
 
               <section className="filter-sort-panel-section">
@@ -322,9 +320,7 @@ export default function FilterSortControl({
                       </div>
                     </div>
                   ))
-                ) : (
-                  <p className="filter-sort-sheet-note">No {filterLabel.toLowerCase()} filters for this collection.</p>
-                )}
+                ) : null}
               </section>
 
               <section className="filter-sort-sheet-section">

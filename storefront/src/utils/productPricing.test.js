@@ -101,6 +101,23 @@ describe('productPricing utility', () => {
     expect(getDisplayPrice(product)).toBe(550)
   })
 
+  it('picks lowest-priced active pack even when a bulk pack is marked is_default or listed first', () => {
+    const product = {
+      id: 7,
+      name: 'Sandal Mysore',
+      price: 0,
+      variants: [
+        { id: 71, display_label: '1000 Gram', total_price: 2700, price: 2700, is_default: true, active: true },
+        { id: 72, display_label: '100 Gram', total_price: 270, price: 270, is_default: false, active: true },
+        { id: 73, display_label: '500 Gram', total_price: 1350, price: 1350, is_default: false, active: true },
+      ],
+    }
+
+    const defaultVariant = getDefaultVariant(product)
+    expect(defaultVariant.id).toBe(72)
+    expect(getDisplayPrice(product)).toBe(270)
+  })
+
   it('handles null, undefined, or empty product gracefully', () => {
     expect(getDefaultVariant(null)).toBeNull()
     expect(getDefaultVariant(undefined)).toBeNull()

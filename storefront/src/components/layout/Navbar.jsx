@@ -181,7 +181,7 @@ export default function Navbar() {
                         <span className="navbar-drop-empty">Loading brands…</span>
                       )}
                       {brandsLoaded && sortedBrands.length === 0 && (
-                        <span className="navbar-drop-empty">No frag</span>
+                        <span className="navbar-drop-empty">No brands found</span>
                       )}
                     </div>
                   </div>
@@ -232,79 +232,84 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile slide-in drawer */}
-      <div
-        className={`navbar-backdrop ${menuOpen ? 'is-visible' : ''}`}
-        onClick={() => setMenuOpen(false)}
-        aria-hidden="true"
-      />
-      <nav
-        className={`navbar-drawer ${menuOpen ? 'is-open' : ''}`}
-        aria-label="Mobile navigation"
-        aria-hidden={!menuOpen}
-      >
-        <div className="navbar-drawer-head">
-          <span className="navbar-drawer-title">Menu</span>
-          <button
-            type="button"
-            className="navbar-icon-btn navbar-drawer-close"
+      {/* Mobile slide-in drawer — mounted only when open to avoid duplicate nav DOM */}
+      {menuOpen && (
+        <>
+          <div
+            className="navbar-backdrop is-visible"
             onClick={() => setMenuOpen(false)}
-            aria-label="Close menu"
+            aria-hidden="true"
+          />
+          <nav
+            className="navbar-drawer is-open"
+            aria-label="Mobile navigation"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-              <path d="M5 5l14 14M19 5 5 19" />
-            </svg>
-          </button>
-        </div>
-
-        <div className="navbar-drawer-links">
-          {NAV_LINKS.map((link) => (
-            <Fragment key={link.to}>
-              <NavLink
-                to={link.to}
-                end={link.end}
-                className={({ isActive }) => `navbar-drawer-link ${isActive ? 'is-active' : ''}`}
+            <div className="navbar-drawer-head">
+              <span className="navbar-drawer-title">Menu</span>
+              <button
+                type="button"
+                className="navbar-icon-btn navbar-drawer-close"
                 onClick={() => setMenuOpen(false)}
+                aria-label="Close menu"
               >
-                {link.label}
-              </NavLink>
-              {link.to === BRANDS_AFTER && (
-                <div className="navbar-drawer-group">
-                  <button
-                    type="button"
-                    className={`navbar-drawer-trigger ${mobileBrandsOpen ? 'is-open' : ''}`}
-                    aria-expanded={mobileBrandsOpen}
-                    onClick={() => setMobileBrandsOpen((o) => !o)}
-                  >
-                    <span>Brands</span>
-                    <span className="navbar-drawer-caret"><ChevronIcon /></span>
-                  </button>
-                  <div className={`navbar-drawer-sublinks ${mobileBrandsOpen ? 'is-open' : ''}`}>
-                    {sortedBrands.map((brand) => (
-                      <NavLink
-                        key={brand.slug}
-                        to={`/brand/${brandPublicSlug(brand.slug)}`}
-                        className={({ isActive }) => `navbar-drawer-sublink ${isActive ? 'is-active' : ''}`}
-                        onClick={() => setMenuOpen(false)}
-                      >
-                        {brand.name}
-                      </NavLink>
-                    ))}
-                    {!brandsLoaded && sortedBrands.length === 0 && (
-                      <span className="navbar-drawer-sublink navbar-drawer-empty">Loading brands…</span>
-                    )}
-                    {brandsLoaded && sortedBrands.length === 0 && (
-                      <span className="navbar-drawer-sublink navbar-drawer-empty">No frag</span>
-                    )}
-                  </div>
-                </div>
-              )}
-            </Fragment>
-          ))}
-        </div>
-      </nav>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                  <path d="M5 5l14 14M19 5 5 19" />
+                </svg>
+              </button>
+            </div>
 
-      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+            <div className="navbar-drawer-links">
+              {NAV_LINKS.map((link) => (
+                <Fragment key={link.to}>
+                  <NavLink
+                    to={link.to}
+                    end={link.end}
+                    className={({ isActive }) => `navbar-drawer-link ${isActive ? 'is-active' : ''}`}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {link.label}
+                  </NavLink>
+                  {link.to === BRANDS_AFTER && (
+                    <div className="navbar-drawer-group">
+                      <button
+                        type="button"
+                        className={`navbar-drawer-trigger ${mobileBrandsOpen ? 'is-open' : ''}`}
+                        aria-expanded={mobileBrandsOpen}
+                        onClick={() => setMobileBrandsOpen((o) => !o)}
+                      >
+                        <span>Brands</span>
+                        <span className="navbar-drawer-caret"><ChevronIcon /></span>
+                      </button>
+                      <div className={`navbar-drawer-sublinks ${mobileBrandsOpen ? 'is-open' : ''}`}>
+                        {sortedBrands.map((brand) => (
+                          <NavLink
+                            key={brand.slug}
+                            to={`/brand/${brandPublicSlug(brand.slug)}`}
+                            className={({ isActive }) => `navbar-drawer-sublink ${isActive ? 'is-active' : ''}`}
+                            onClick={() => setMenuOpen(false)}
+                          >
+                            {brand.name}
+                          </NavLink>
+                        ))}
+                        {!brandsLoaded && sortedBrands.length === 0 && (
+                          <span className="navbar-drawer-sublink navbar-drawer-empty">Loading brands…</span>
+                        )}
+                        {brandsLoaded && sortedBrands.length === 0 && (
+                          <span className="navbar-drawer-sublink navbar-drawer-empty">No brands found</span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </Fragment>
+              ))}
+            </div>
+          </nav>
+        </>
+      )}
+
+      {searchOpen && (
+        <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+      )}
     </>
   )
 }

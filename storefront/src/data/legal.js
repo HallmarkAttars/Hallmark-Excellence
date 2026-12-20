@@ -1,66 +1,83 @@
 export const LEGAL_PAGES = {
   'privacy-policy': {
-    title: 'Privacy & Cookies Policy',
-    metaTitle: 'Privacy & Cookies Policy | Arees Perfumes',
+    title: 'Privacy & Data Protection Policy',
+    metaTitle: 'Privacy & Data Protection Policy | Arees Perfumes',
     metaDescription:
-      'How Arees Perfumes and Hikma Exports collect, use, share and protect the personal, order and analytics data you share on this website.',
-    updated: 'October 2026',
+      'How Arees Perfumes and Hikma Exports collect, store in a secured database, use, share and protect personal, order, enquiry and analytics data.',
+    updated: 'December 2026',
+    entity: 'Hikma Exports',
     intro:
-      'Arees Perfumes is the retail fragrance identity operated by Hikma Exports from Mannadi, George Town, Chennai. This policy explains what we collect, what we do with it, and what you can do when you browse, order, track or contact us on this website.',
+      'Arees Perfumes is the retail fragrance identity operated by Hikma Exports from 83 & 84, Moore St, Mannadi, George Town, Chennai 600001, Tamil Nadu, India. This Privacy & Data Protection Policy explains what information we collect across this website, how it is stored in our secured database, how we protect it, and the choices you have.',
     sections: [
       {
         heading: 'Information we collect',
         paragraphs: [
-          'When you place an order or an enquiry, we collect the details needed to fulfil it: your name, phone or WhatsApp number, email address, full delivery address, area or landmark, product and size choices, order notes, and any photos or messages you send us.',
-          'Our booking and tracking pages keep an order record with your details so that you or our team can find it again. We may store a small description of each enquiry, delivery or resolution interaction behind the order history.',
+          'Retail orders and guest checkout: when you place an order, we collect your full name, mobile or WhatsApp number, email address, complete delivery address (street address, landmark, city, state, PIN code, and India), product/variant/quantity selections, order total in Indian Rupees (INR), order notes, and chosen payment option (Cash On Delivery or Online Payment).',
+          'Order tracking and verified reviews: our tracking lookup accepts your order number or 10-digit mobile number so you can check order status and download an invoice. If you submit an optional post-order review, we store the order number, 1–5 star rating, review comment, order-linked customer name, explicit display permission (consent), a truncated salted SHA-256 hash of your IP address (never the raw IP), and your browser user-agent for moderation and spam prevention.',
+          'Contact, wholesale and export enquiries: when you submit the contact or wholesale/export enquiry form, we collect your name, email address, phone or WhatsApp number, and message. Wholesale and export enquiries may also include your company or shop name, buyer type, optional GSTIN, requested products, and destination.',
+          'PIN code lookup: when you enter a 6-digit Indian PIN code at checkout, only that PIN code is sent through our backend API to India Post (api.postalpincode.in) to auto-fill city and state.',
         ],
         points: [
-          'We do not ask for card or bank details on this website.',
-          'We do not collect passwords for this website.',
-          'We do not create hidden profiles about you from other websites you visit.',
+          'We do not collect or store credit/debit card numbers, CVV, net-banking passwords, or UPI PINs on this website.',
+          'We do not create storefront customer accounts or collect customer passwords.',
+          'We do not create hidden profiles about you from unrelated third-party websites.',
         ],
       },
       {
-        heading: 'How we use the information',
+        heading: 'How we use your information',
         paragraphs: [
-          'We use your details to confirm, pack, ship and track orders; to resolve confusion, damage, delay or refund requests; to provide invoices and payment instructions; to keep records required for accounting or lawful obligations; and to contact you by phone, WhatsApp or email about your order or enquiry.',
-          'We may also use the information to review product demand and service quality inside the business — for example, product mix, address issues, courier performance or repeated customer questions — but never to sell your details to unrelated companies.',
+          'We use your details to confirm, pack, invoice, ship, and track orders; send transactional order confirmations and status updates by email (via Brevo) and optional WhatsApp notifications (via Meta WhatsApp Cloud API); respond to retail, wholesale, and export enquiries; and handle delivery, damage, return, or refund requests.',
+          'Verified customer reviews are kept in moderation and are displayed publicly on the website only when both your explicit display consent is given and an administrator approves the review.',
+          'We also use operational and aggregated data to prevent fraud or automated abuse, diagnose technical errors, and satisfy Indian GST, export, accounting, and legal record-keeping obligations.',
         ],
       },
       {
-        heading: 'Google Analytics, Seorce, cookies and local storage',
+        heading: 'Secured database storage and technical protection',
         paragraphs: [
-          'This website uses Google Analytics to understand traffic and improve the store. Google Analytics may use cookies or browser storage to measure session counts, page views, scroll depth, approximate location, device type and actions during a visit.',
-          'The site also uses Seorce, a search-optimisation and analytics service, to measure visitor behaviour and surface technical or on-page SEO fixes. Seorce receives the web address and referring page of each visit, and recognises repeat visits using browser signals such as screen size, language, timezone and device graphics capabilities instead of cookies. It does not receive your name, address, phone number, order contents or payment details, and order-tracking pages are excluded from it.',
-          'Seorce may also measure engagement such as clicks, scrolling and terms typed into on-site search; obvious email addresses and phone numbers are removed from such text before it is stored.',
-          'We keep personal details such as your name, address, phone number or email out of the analytics tags. The analytics data is used in aggregate to understand how the store is used, not to identify you.',
-          'Your browser may also store small keys during browsing, such as the current cart state or checkout context, so that you can move between pages without losing your selections.',
+          'Order, delivery address, and verified review records are stored in a managed Supabase PostgreSQL database protected by Row Level Security (RLS). Public/browser roles have zero direct read or write access to customer order, address, review, or admin tables.',
+          'Server-only database access: all database reads and writes pass through our dedicated backend API (api.areesperfumes.in) using a server-side service key that is never bundled into or exposed to the browser.',
+          'Transport and application safeguards: the storefront and API run over HTTPS/TLS with Strict-Transport-Security (HSTS), strict CORS origin allowlisting, Content Security Policy (CSP), X-Frame-Options: DENY, and per-IP/per-email rate limiting across checkout, order tracking, review submission, PIN lookup, and admin login endpoints.',
+          'Access control and data minimisation: staff access to the admin panel requires HS256-signed JWT authentication checked against live role and active-account status on every request. The public Track Order lookup returns only order status, timeline timestamps, items, and totals — never raw addresses, emails, internal database IDs, or admin notes. Review spam protection stores only a salted SHA-256 IP hash rather than raw IP addresses.',
+        ],
+      },
+      {
+        heading: 'Analytics, session insights, cookies and browser storage',
+        paragraphs: [
+          'Google Analytics 4: used to measure aggregated site traffic, page views, approximate location, device type, and non-personal ecommerce funnel events (view_item, add_to_cart, begin_checkout, purchase, and generate_lead).',
+          'Microsoft Clarity: used to understand page engagement through heatmaps, session recordings, and scroll depth. Clarity uses first-party cookies with Balanced masking (masking sensitive text and form inputs), bot detection, and non-personal funnel tags/events; order-tracking routes (/track-order and /view-order) are excluded from Clarity route tags.',
+          'PostHog (EU): used for product funnel events and unhandled browser error reporting so we can detect and fix storefront crashes.',
+          'Seorce: used for technical SEO diagnostics and aggregated engagement metrics using browser signals rather than cookies. Order-tracking (/track-order, /view-order), legal, and error pages are excluded server-side, and emails and phone numbers are stripped from on-site search text.',
+          'Browser local storage: your browser stores non-sensitive local keys for your shopping cart, checkout context, and review-prompt dismissal so your selections persist while browsing.',
         ],
         points: [
-          'No consent banner is shown. By continuing to use the site, you accept this analytics disclosure.',
-          'Seorce and Google Analytics keep temporary session information in your browser storage during a visit; closing your browser or clearing site data removes it.',
-          'You can reduce or block these services using your browser settings, privacy tools, or blockers such as the Google Analytics opt-out browser.',
+          'We never intentionally pass personal identifiers such as your name, email address, phone number, or street address into analytics tags.',
+          'No separate cookie banner is shown; by continuing to use the site, you acknowledge this analytics and local storage disclosure.',
+          'You can clear cookies and site data at any time or block analytics scripts using browser privacy settings or opt-out tools.',
         ],
       },
       {
-        heading: 'Sharing your information',
+        heading: 'Service providers and sharing your information',
         paragraphs: [
-          'We share only what is necessary to get your order to you. That can include couriers or delivery partners, payment or handover personnel, IT or hosting providers who operate the website, and legal or official authorities when we are required to provide information.',
-          'We do not sell your personal information to unrelated companies.',
+          'We share information only with service providers needed to operate the website and fulfil your orders or enquiries: Supabase (secured PostgreSQL database), Cloudflare and Render (storefront and API hosting), Formspree (contact and wholesale enquiry form delivery), Brevo (transactional order emails), Meta WhatsApp Cloud API (optional order status updates or WhatsApp chats you initiate), courier and logistics partners (order delivery), and the analytics providers listed above.',
+          'We may also disclose records to legal, tax, or regulatory authorities when required by Indian law.',
+        ],
+        points: [
+          'We never sell, rent, or trade your personal information to third parties.',
         ],
       },
       {
-        heading: 'Security and retention',
+        heading: 'Data retention',
         paragraphs: [
-          'We use HTTPS for the website and restrict who on our team can view order and enquiry records. No system is perfectly secure, and you are responsible for the accuracy and safety of the contact and delivery details you provide.',
-          'We keep order and enquiry records for as long as needed to deliver the order, resolve questions, and satisfy lawful or accounting requirements. If you ask us to erase non-essential details, we will do so where we are able to.',
+          'Order, invoice, and GST/export records are retained for as long as necessary to complete delivery, resolve returns (within our 23-day return window) or disputes, and comply with Indian tax and accounting laws.',
+          'Enquiry messages and verified reviews are kept while operationally needed or until you request deletion or withdraw display consent.',
+          'Cart and browser storage items remain on your device until you clear your cart or browser data.',
         ],
       },
       {
-        heading: 'Your choices and contact',
+        heading: 'Your rights, consent and grievance contact',
         paragraphs: [
-          'If you want to correct your address, change your phone number, cancel an order that has not yet been packed, or ask us to remove non-essential personal details, please contact us with your order information.',
-          'You can also contact us if you want to understand exactly what is stored about a specific order.',
+          'In line with applicable Indian data protection principles, you may contact us to request a summary of the personal details stored for your order or enquiry, correct inaccurate delivery or contact information, request deletion of non-essential personal details (subject to lawful tax/order retention), or withdraw consent for displaying a published review.',
+          'Data controller & contact: Hikma Exports (Arees Perfumes), 83 & 84, Moore St, Mannadi, George Town, Chennai 600001, Tamil Nadu, India. Email: hikmaexports@gmail.com. Phone / WhatsApp: +91 98407 50467 (Monday to Saturday, 10:00 AM to 9:00 PM IST). We aim to acknowledge and respond within 48 hours.',
         ],
       },
     ],
