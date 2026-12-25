@@ -30,11 +30,16 @@ export default function About() {
 
       <div className="container about-content">
         <section className="about-block">
-          <div
+          <img
             className="about-image"
-            style={{ backgroundImage: `url(${IMAGES.aboutImage})` }}
-            role="img"
-            aria-label="Arees Perfumes atelier"
+            src={IMAGES.aboutImage}
+            srcSet={`${IMAGES.aboutImageMobile} 800w, ${IMAGES.aboutImage} 1152w`}
+            sizes="(max-width: 799px) 92vw, 560px"
+            width={1152}
+            height={864}
+            alt="Arees Perfumes and Dahab craft showcase featuring Arees 1kg Oud Kuwait 1st oil canister, Arees Hawas 12ml Luxury Perfume, Arees Sandal 8ml roll-on attar, Dahab Ameer al Oudh 6ml roll-on, and Arees Ameer al Oudh Bakhoor with oud chips and amber resin"
+            loading="eager"
+            decoding="async"
           />
           <div className="about-text">
             <h2>{ABOUT.story.heading}</h2>

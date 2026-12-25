@@ -36,6 +36,11 @@ export const IMAGES = {
     'amber-oud': 'https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=1200&q=70',
   },
 
-  // About page story image — local file in /public
-  aboutImage: '/about-image.jpeg',
+  // About page story image — real Arees & Dahab product craft still life (4:3)
+  aboutImage: '/about/about-arees-craft.webp',
+  aboutImageMobile: '/about/about-arees-craft-800.webp',
+
+  // Hikma Exports portfolio image — real Arees & Dahab company products
+  hikmaExportsImage: '/hikma-exports/hikma-exports-portfolio.webp',
+  hikmaExportsImageMobile: '/hikma-exports/hikma-exports-portfolio-800.webp',
 }
